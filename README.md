@@ -1,22 +1,23 @@
 # תיק עבודות רון · Ron's WorkSpace
 
-**Ron Fairmont · SAP S/4HANA functional (FI/CO, MM)**
+**Ron Fairmont · ERP and information systems: SAP S/4HANA (FI/CO, MM)**
 
-Industrial engineer with hands-on SAP S/4HANA rollout experience and a background in financial analysis. I'm building a career in SAP functional consulting, with FI/CO as my main module and MM as my second.
+**In short:** I'm an industrial engineer looking for information systems roles in ERP: SAP S/4HANA first, and also Oracle and Microsoft Dynamics 365. I've worked on two SAP rollouts in Israel, including S/4HANA FI, CO/FM and MM at the Israel Airports Authority, and I bring a year of hands-on finance experience to the FI/CO side. This repository shows how I work: process walkthroughs, a data migration check, a system I designed and built with Claude, and research on the ERP market.
 
 [LinkedIn](https://www.linkedin.com/in/ronfairmont/)
 
 ## What I bring
 
 - **SAP implementation:** at Ness Technologies (2024 to 2025) I worked on an SAP S/4HANA implementation at the Israel Airports Authority across the MM, CO/FM and FI modules and their business processes. Before that I implemented SAP-ISH across several wards at Clalit Kaplan Hospital and delivered hands-on end-user training to 50 Clalit representatives.
-- **Finance:** as a financial analyst at Zoko Group (2025 to 2026) I analyzed collections, sales and profitability data and prepared the reports managers used for decisions and planning.
+- **Finance:** at Zoko Group (2025 to 2026), in a financial analyst role, I worked on collections, sales and profitability reporting for managers. That is the business side of FI/CO: I know what finance needs the system to produce.
 - **Process and systems design:** B.Sc. in Industrial Engineering and Management, Ariel University, with a specialty in information systems. I model processes with BPMN, UML and flow charts, and designed a project tracking system with Axure as an intern.
-- **Data analysis:** Excel (advanced certification), pivot tables, Power BI, MySQL, and Python with Pandas, Seaborn and Matplotlib, which I used to lead a university research team that built a predictive model.
+- **Data and tools:** SQL (MySQL), Python with Pandas, Excel (advanced certification) and Power BI, which I use for data migration checks, reconciliations and reports. At university I led a research team that built a predictive model in Python.
 
 ## What's in this repository
 
 | Folder | What it is |
 | --- | --- |
+| [s4hana-data-migration-validation](s4hana-data-migration-validation/) | Python and SQL checks for an ECC to S/4HANA vendor migration: duplicates, missing fields, unmigrated records and open-item reconciliation, run on made-up sample data. |
 | [is-problem-flowchart-stuck-invoice](is-problem-flowchart-stuck-invoice/) | A flowchart of a common information systems problem, an invoice that fails in the interface to SAP: how it starts, how it is found, the immediate fix and the path to a permanent fix through design, development, testing and go-live. |
 | [s4hana-procure-to-pay-walkthrough](s4hana-procure-to-pay-walkthrough/) | Procure-to-pay in S/4HANA from requisition to payment: the MM steps, the FI postings each one creates, and the controls I'd check on a rollout. |
 | [cafe-ron-shift-system](cafe-ron-shift-system/) | A shift management system for a small cafe that I defined and built with Claude: roles and permissions, scheduling, end-of-shift reports and a labor cost dashboard. |
@@ -26,7 +27,7 @@ I'll add more work here as I build it.
 
 ## How I work with Claude
 
-I use Claude, Anthropic's AI assistant, as a working partner for research and analysis:
+I use Claude, Anthropic's AI assistant, as a working partner on research, documentation and building tools:
 
 - **Research:** I give it a focused question and constraints, and it gathers and reads recent sources, so I can compare the evidence instead of guessing.
 - **Turning findings into decisions:** I check its reasoning, push back where it doesn't fit, and decide what to act on. The conclusions in this repository are mine.
