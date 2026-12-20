@@ -1,0 +1,2274 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>קפה רון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Karantina:wght@700&display=swap">
+<style>
+/* Layout: sticky top bar with tabs, one centered working column (max 1200px); schedule = 7 day columns that collapse to a stack on phones */
+:root{
+  --bg:#faf5ec; --surface:#fffcf6; --muted:#f1e8da; --line:#e6d9c6; --input:#e0d1bc;
+  --fg:#3b2a20; --fg2:#7d6a5c; --head:#5b3a29;
+  --accent:#c2593a; --accent-fg:#fffaf3; --accent-soft:#f6e0d6;
+  --sage:#7f9070; --sage-soft:#e3e9da; --sage-fg:#45533a;
+  --warn:#b07a12; --warn-soft:#f6ead0; --danger:#b42318; --danger-soft:#f8dcd8;
+  --shadow:0 1px 2px rgba(91,58,41,.06),0 4px 14px rgba(91,58,41,.06);
+  --font:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-display:'Karantina','Heebo',system-ui,sans-serif;
+  --r:12px; --r-sm:8px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1511; --surface:#261d17; --muted:#32271f; --line:#43362b; --input:#4c3d31;
+  --fg:#f3e9dc; --fg2:#b6a390; --head:#f0d8bf;
+  --accent:#e07a57; --accent-fg:#1c1511; --accent-soft:#4a2a1f;
+  --sage:#a3b38f; --sage-soft:#2e3527; --sage-fg:#c9d6b8;
+  --warn:#e4ad44; --warn-soft:#3d3018; --danger:#f07a6e; --danger-soft:#47211d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1511; --surface:#261d17; --muted:#32271f; --line:#43362b; --input:#4c3d31;
+  --fg:#f3e9dc; --fg2:#b6a390; --head:#f0d8bf;
+  --accent:#e07a57; --accent-fg:#1c1511; --accent-soft:#4a2a1f;
+  --sage:#a3b38f; --sage-soft:#2e3527; --sage-fg:#c9d6b8;
+  --warn:#e4ad44; --warn-soft:#3d3018; --danger:#f07a6e; --danger-soft:#47211d;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
+body{direction:rtl}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0;color:var(--head)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--head);font-size:17px;white-space:nowrap}
+.brand-mark{width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;flex-shrink:0}
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;margin-inline:8px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{display:flex;align-items:center;gap:5px;padding:7px 9px;border-radius:var(--r-sm);color:var(--fg2);text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
+.nav a:hover{background:var(--muted);color:var(--fg)}
+.nav a.on{background:var(--accent-soft);color:var(--head)}
+.who{display:flex;align-items:center;gap:8px;background:var(--muted);border-radius:99px;padding:5px 12px 5px 10px;font-size:13px;white-space:nowrap}
+.who small{color:var(--fg2)}
+.iconbtn{width:36px;height:36px;border-radius:var(--r-sm);border:0;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative;color:var(--fg)}
+.iconbtn:hover{background:var(--muted)}
+.dot-count{position:absolute;top:1px;left:1px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:11px;font-weight:700;display:grid;place-items:center}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:31px;line-height:1;letter-spacing:.2px;color:var(--head);padding-top:3px}
+.brand-name em{font-style:normal;color:var(--accent)}
+@media (max-width:860px){.who{display:none}.brand-name{font-size:25px}}
+@media (max-width:700px){.top-in{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.top-in .brand{flex:1}.nav{order:3;flex-basis:100%;margin-inline:0;justify-content:space-between}}
+@media (max-width:860px){.nav a span.lbl{display:none}.nav a{padding:8px 10px}}
+
+main{max-width:1320px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.page-head h1{font-size:28px;font-weight:800}
+.page-head p{margin:4px 0 0;color:var(--fg2)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-h{padding:16px 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card-h h2{font-size:17px;font-weight:700}
+.card-h p{margin:2px 0 0;color:var(--fg2);font-size:13px}
+.card-b{padding:8px 18px 18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.side{grid-template-columns:minmax(0,1fr) 330px}
+.side2{grid-template-columns:300px minmax(0,1fr)}
+@media (max-width:900px){.side,.side2{grid-template-columns:minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.muted{color:var(--fg2)}
+.small{font-size:13px}
+
+.stat{padding:16px 18px}
+.stat .l{color:var(--fg2);font-size:13px}
+.stat .v{font-size:30px;font-weight:800;color:var(--head);line-height:1.2;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .s{color:var(--fg2);font-size:12px;margin-top:2px}
+.meter{height:6px;border-radius:3px;background:var(--muted);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.meter i.over{background:var(--danger)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
+.btn:hover{filter:brightness(1.05)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.ghost:hover{background:var(--muted)}
+.btn.out{background:var(--surface);border-color:var(--input);color:var(--fg)}
+.btn.out:hover{background:var(--muted)}
+.btn.sage{background:var(--sage);color:#fff}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.textdanger{background:transparent;color:var(--danger)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+label.f{display:grid;gap:6px;font-weight:500;font-size:14px}
+input.i,select.i,textarea.i{width:100%;height:40px;border:1px solid var(--input);border-radius:var(--r-sm);background:var(--surface);padding:0 11px}
+textarea.i{height:auto;min-height:72px;padding:9px 11px;resize:vertical}
+input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.ltr{direction:ltr;text-align:right}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}}
+.span2{grid-column:1/-1}
+
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-pending{background:var(--warn-soft);color:var(--warn)}
+.p-approved{background:var(--sage-soft);color:var(--sage-fg)}
+.p-rejected{background:var(--danger-soft);color:var(--danger)}
+.p-muted{background:var(--muted);color:var(--fg2)}
+.p-head{background:var(--head);color:var(--bg)}
+.cdot{width:11px;height:11px;border-radius:50%;flex-shrink:0;display:inline-block}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px;flex-shrink:0}
+.empty{border:1px dashed var(--line);border-radius:var(--r-sm);padding:22px;text-align:center;color:var(--fg2);font-size:14px}
+.err{background:var(--danger-soft);color:var(--danger);border-radius:var(--r-sm);padding:8px 12px;font-size:14px}
+.ok{background:var(--sage-soft);color:var(--sage-fg);border-radius:var(--r-sm);padding:8px 12px;font-size:14px}
+.note{background:var(--muted);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;color:var(--fg2)}
+
+.seg{display:inline-flex;background:var(--muted);border-radius:var(--r-sm);padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:6px;cursor:pointer;color:var(--fg2);font-weight:500;font-size:14px}
+.seg button.on{background:var(--surface);color:var(--head);box-shadow:var(--shadow)}
+
+/* schedule */
+.sched{display:grid;gap:14px;grid-template-columns:200px minmax(0,1fr)}
+.sched.solo{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1000px){.sched{grid-template-columns:minmax(0,1fr)}}
+.roster{padding:12px;position:sticky;top:76px;align-self:start}
+@media (max-width:1000px){.roster{position:static}}
+.roster-list{display:flex;flex-direction:column;gap:6px}
+@media (max-width:1000px){.roster-list{flex-direction:row;flex-wrap:wrap}}
+.rchip{display:flex;align-items:center;gap:8px;padding:6px 10px;white-space:nowrap;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);cursor:grab;font-size:14px;text-align:right}
+.rchip:hover{background:var(--muted)}
+.rchip.sel{border-color:var(--accent);background:var(--accent-soft)}
+.rchip .h{color:var(--fg2);font-size:12px;margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.days{display:grid;gap:10px;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:1240px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:150px}
+.day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.day-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--line)}
+.day-h b{color:var(--head)}
+.day-b{padding:6px;display:flex;flex-direction:column;gap:8px;flex:1}
+.shift{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);padding:7px;transition:background .15s}
+.shift.unstaffed{border-style:dashed;border-color:var(--warn)}
+.shift.drop{border-color:var(--accent);background:var(--accent-soft)}
+.shift.mine{border-color:var(--sage)}
+.shift-t{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.shift-t b{font-size:14px}
+.shift-time{color:var(--fg2);font-size:12px;white-space:nowrap}
+.shift-hrs{color:var(--fg2);font-size:11px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.echip{display:inline-flex;align-items:center;gap:3px;border-radius:99px;padding:2px 7px;font-size:12px;font-weight:600;cursor:default;white-space:nowrap;max-width:100%}
+.echip[draggable="true"]{cursor:grab}
+.echip button{border:0;background:transparent;color:inherit;opacity:.75;cursor:pointer;padding:0;display:grid;place-items:center}
+.echip button:hover{opacity:1}
+.echip.warn{box-shadow:0 0 0 2px var(--warn)}
+.shift-warn{margin-top:6px;font-size:11.5px;color:var(--warn);line-height:1.35}
+.rchip .h.over{color:var(--danger);font-weight:700}
+.over-txt{color:var(--danger);font-weight:700}
+.slotbtns{display:inline-flex;gap:2px;margin-inline-start:4px}
+.slotbtns button{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;padding:0;color:var(--fg)}
+.slotbtns button:hover{background:var(--muted)}
+.pill.click{cursor:pointer;border:0;font-family:inherit}
+.lead-slot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;padding:4px 6px;border-radius:6px;background:var(--muted);min-height:30px}
+.lead-slot.missing{background:var(--warn-soft);outline:1px dashed var(--warn)}
+.lead-slot.drop{outline:2px solid var(--accent);background:var(--accent-soft)}
+.lead-lbl{font-size:11px;font-weight:700;color:var(--head);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.lead-lbl svg{color:var(--warn)}
+.rchip .star{color:var(--warn);display:inline-grid}
+.lead-tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-soft);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.roster-sep{font-size:11px;font-weight:700;color:var(--fg2);margin:6px 2px 0}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.need{font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap;background:var(--muted);color:var(--fg2)}
+.need.short{background:var(--warn-soft);color:var(--warn)}
+.need.ok{background:var(--sage-soft);color:var(--sage-fg)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-6px 0 14px}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--sage-soft);color:var(--fg);border-radius:var(--r-sm);padding:10px 14px;margin-bottom:14px;font-size:14px}
+.radio{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;background:var(--bg)}
+.radio.on{border-color:var(--accent);background:var(--accent-soft)}
+.radio input{margin-top:4px;accent-color:var(--accent)}
+.plan-list{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r-sm)}
+.plan-list div{padding:7px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.plan-list div:last-child{border-bottom:0}
+.att-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.att-row:last-child{border-bottom:0}
+.att-head{font-size:12px;color:var(--fg2);font-weight:600;padding:2px 0}
+@media (max-width:560px){.att-head{display:none}}
+@media (max-width:560px){.att-row{grid-template-columns:1fr 1fr}.att-row .nm{grid-column:1/-1}}
+.flags{display:flex;flex-wrap:wrap;gap:8px}
+.flag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px;background:var(--bg)}
+.flag.on{border-color:var(--danger);background:var(--danger-soft);color:var(--danger);font-weight:600}
+.flag input{display:none}
+.rep-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--bg)}
+@media (max-width:640px){.rep-row{grid-template-columns:1fr auto}.rep-row .rv{display:none}}
+.labor{display:grid;gap:4px}
+.labor-row{display:grid;grid-template-columns:90px minmax(0,1fr) 92px 92px 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.labor-row.head{font-size:12px;color:var(--fg2);font-weight:600;border-bottom:1px solid var(--line)}
+.labor-row.total{font-weight:700;border-bottom:0;border-top:2px solid var(--line)}
+.labor-row .bars{display:grid;gap:3px}
+.labor-row .bars i{display:block;height:8px;border-radius:3px}
+@media (max-width:640px){.labor-row{grid-template-columns:62px minmax(0,1fr) 70px 54px}.labor-row .c-rev{display:none}}
+.umenu{position:relative}
+.umenu-btn{display:flex;align-items:center;gap:8px;border:0;background:var(--muted);border-radius:99px;padding:4px 12px 4px 4px;cursor:pointer;font-size:13px;color:var(--fg);white-space:nowrap}
+.umenu-btn:hover{background:var(--line)}
+.umenu-btn small{color:var(--fg2)}
+@media (max-width:860px){.umenu-btn .nm,.umenu-btn small{display:none}.umenu-btn{padding:4px}}
+.umenu .pop{width:300px}
+.u-sec{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.u-sec:last-child{border-bottom:0}
+.u-act{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;border:0;background:transparent;cursor:pointer;font-size:14px;text-align:right;color:var(--fg)}
+.u-act:hover{background:var(--muted)}
+.u-act.danger{color:var(--danger)}
+.role-pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.role-mgr{background:var(--head);color:var(--bg)}
+.role-lead{background:var(--warn-soft);color:var(--warn)}
+.role-emp{background:var(--sage-soft);color:var(--sage-fg)}
+.preview-bar{background:var(--head);color:var(--bg);font-size:14px}
+.preview-bar .in{max-width:1320px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.preview-bar .btn{background:var(--bg);color:var(--head)}
+.login{min-height:100%;display:grid;place-items:center;padding-block:32px;padding-inline:16px}
+.login-in{width:100%;max-width:440px;display:grid;gap:18px}
+.login-brand{text-align:center;display:grid;justify-items:center;gap:10px}
+.login-brand .brand-mark{width:64px;height:64px}
+.login-brand .brand-name{font-size:54px}
+.login-brand p{margin:0;color:var(--fg2)}
+.login-card{padding:24px;display:grid;gap:16px}
+.login-me{display:flex;align-items:center;gap:12px}
+.login-me img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.can{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+.can li{display:flex;gap:8px;align-items:flex-start}
+.can li svg{color:var(--sage);flex-shrink:0;margin-top:3px}
+@media (max-width:420px){.login-brand .brand-name{font-size:42px}}
+.post{padding:14px 16px;display:grid;gap:8px}
+.post-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.post-h .who2{min-width:0;flex:1}
+.aud{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--fg2);background:var(--muted);border-radius:99px;padding:2px 10px}
+.post-body{white-space:pre-wrap;word-break:break-word;font-size:15px}
+.post.unread{box-shadow:inset -3px 0 0 var(--accent)}
+.replies{display:grid;gap:6px;border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-inline-start:6px}
+.reply{font-size:14px}
+.reply b{color:var(--head)}
+.reply-form{display:flex;gap:8px;align-items:center}
+.reply-form .i{height:36px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;cursor:pointer;font-size:13px;background:var(--bg)}
+.pchip.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.seg .badge{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:var(--accent-fg);font-size:11px;font-weight:700;padding:0 4px;margin-inline-start:6px}
+.tasks{display:grid;gap:2px;margin-top:4px}
+.task{display:flex;align-items:flex-start;gap:10px;padding:8px 6px;border-radius:6px}
+.task:hover{background:var(--muted)}
+.task input{width:19px;height:19px;margin-top:2px;accent-color:var(--sage);flex-shrink:0;cursor:pointer}
+.task input:disabled{cursor:default}
+.task .tt{flex:1;min-width:0}
+.task.done .txt{text-decoration:line-through;color:var(--fg2)}
+.task .meta{font-size:12px;color:var(--fg2)}
+.task .to{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);margin-inline-start:6px;white-space:nowrap}
+.task .to.me{background:var(--accent);color:var(--accent-fg)}
+.prog{height:6px;border-radius:3px;background:var(--muted);overflow:hidden;flex:1;min-width:80px}
+.prog i{display:block;height:100%;background:var(--sage);border-radius:3px}
+.tchip{font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap;background:var(--muted);color:var(--fg2)}
+.tchip.ok{background:var(--sage-soft);color:var(--sage-fg)}
+.tchip.part{background:var(--warn-soft);color:var(--warn)}
+.tpl-list{display:grid;gap:4px}
+.tpl-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);font-size:14px}
+.tpl-item span{flex:1}
+.assign-here{border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:99px;padding:2px 8px;font-size:12px;cursor:pointer}
+.weeknav{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:3px}
+.weeknav .lbl{min-width:120px;text-align:center;font-weight:600;font-size:14px;background:none;border:0;cursor:pointer}
+
+/* tables */
+.tbl-wrap{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:right;font-weight:600;padding:10px 12px;background:var(--muted);white-space:nowrap}
+table.t td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+table.t tr:hover td{background:color-mix(in srgb,var(--muted) 40%,transparent)}
+.linkish{background:none;border:0;cursor:pointer;color:var(--head);font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:0}
+.linkish:hover{text-decoration:underline}
+
+/* messages */
+.inbox{display:grid;grid-template-columns:280px minmax(0,1fr);overflow:hidden}
+@media (max-width:760px){.inbox{grid-template-columns:minmax(0,1fr)}}
+.threads{border-inline-start:1px solid var(--line);max-height:68vh;overflow-y:auto}
+@media (max-width:760px){.threads{border-inline-start:0;border-bottom:1px solid var(--line);max-height:220px}}
+.thread-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;text-align:right}
+.thread-item:hover{background:var(--muted)}
+.thread-item.on{background:var(--accent-soft)}
+.thread-item .txt{min-width:0;flex:1}
+.thread-item .txt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat{display:flex;flex-direction:column;height:64vh;min-height:380px}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.bubble{max-width:78%;border-radius:16px;padding:8px 14px;box-shadow:var(--shadow)}
+.bubble.mine{align-self:flex-start;background:var(--accent);color:var(--accent-fg);border-bottom-right-radius:4px}
+.bubble.theirs{align-self:flex-end;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bubble .meta{font-size:11px;opacity:.75;margin-top:2px}
+.bubble .body{white-space:pre-wrap;word-break:break-word}
+.chat-date{align-self:center;font-size:12px;color:var(--fg2)}
+.composer{border-top:1px solid var(--line);padding:10px;display:grid;gap:8px;background:var(--surface)}
+
+/* modal, popover, toast */
+.scrim{position:fixed;inset:0;background:rgba(40,25,15,.45);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);border-radius:var(--r);border:1px solid var(--line);width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative}
+.modal.wide{max-width:720px}
+.modal h2{font-size:20px;margin-bottom:4px}
+.modal .x{position:absolute;top:14px;left:14px}
+.pop{position:absolute;top:44px;left:0;width:320px;max-width:calc(100vw - 32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:60;overflow:hidden}
+.pop-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.pop-item{display:block;width:100%;text-align:right;padding:11px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}
+.pop-item:hover{background:var(--muted)}
+.pop-item.unread{background:var(--accent-soft)}
+.pop-item small{display:block;color:var(--fg2);font-size:12px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--head);color:var(--bg);padding:10px 18px;border-radius:var(--r-sm);z-index:80;font-size:14px;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
+
+/* charts */
+svg.chart text{fill:var(--fg2);font-family:var(--font);font-size:13px}
+svg.chart .gridline{stroke:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--fg2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+
+.center{min-height:60vh;display:grid;place-items:center;text-align:center}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite;margin:40px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer}
+.swatch.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--fg)}
+</style>
+
+<div id="app"><div class="spin" role="status" aria-label="טוען"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/preact/standalone.umd.js"></script>
+<script>
+const { html, render, useState, useEffect, useMemo, useRef } = htmPreact;
+
+/* ---------------- constants & helpers ---------------- */
+const WEEKDAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const PALETTE = ['#C2410C','#7C5A3A','#5F7F5B','#B45309','#9F1239','#0F766E','#6D28D9','#A16207','#1D4ED8','#BE185D'];
+const STATUS = {pending:'ממתין לאישור', approved:'אושר', rejected:'נדחה'};
+const CATS = {general:'עדכון כללי', availability:'בקשת זמינות', schedule_issue:'בעיה בשיבוץ'};
+const PRESETS = [{title:'בוקר',start:'07:00',end:'15:00'},{title:'ערב',start:'15:00',end:'22:00'},{title:'אמצע',start:'11:00',end:'17:00'}];
+
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => { const r = new Date(d); r.setDate(r.getDate()+n); return r; };
+const weekStart = d => { const r = new Date(d.getFullYear(),d.getMonth(),d.getDate()); r.setDate(r.getDate()-r.getDay()); return r; };
+const weekId = dateStr => iso(weekStart(parse(dateStr)));
+const dm = d => { const x = typeof d==='string'?parse(d):d; return `${x.getDate()}/${x.getMonth()+1}`; };
+const fullDate = s => { if(!s) return '—'; const d=parse(s); return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`; };
+const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const hours = (a,b) => Math.max(0,(mins(b)-mins(a))/60);
+const fh = h => Number.isInteger(h) ? String(h) : h.toFixed(1);
+const money = n => '₪' + Math.round(n).toLocaleString('he-IL');
+const monthKey = s => s.slice(0,7);
+const monthName = k => { const [y,m]=k.split('-').map(Number); return `${MONTHS[m-1]} ${String(y).slice(2)}'`; };
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const readable = hex => { const c=(hex||'#888888').replace('#',''); const r=parseInt(c.slice(0,2),16),g=parseInt(c.slice(2,4),16),b=parseInt(c.slice(4,6),16); return (r*299+g*587+b*114)/1000>150?'#2b1d14':'#ffffff'; };
+const timeAgo = ms => { const s=(Date.now()-ms)/1000; if(s<60) return 'עכשיו'; if(s<3600) return `לפני ${Math.floor(s/60)} דק'`; if(s<86400) return `לפני ${Math.floor(s/3600)} שע'`; return `לפני ${Math.floor(s/86400)} ימים`; };
+const clone = o => JSON.parse(JSON.stringify(o ?? null));
+
+/* ---------------- icons ---------------- */
+const P = {
+  cup:'<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  grid:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  swap:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  left:'<path d="m15 18-6-6 6-6"/>', right:'<path d="m9 18 6-6-6-6"/>', check:'<path d="M20 6 9 17l-5-5"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  star:'<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+};
+const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}></svg>`;
+
+/* ---------------- store ---------------- */
+const S = {
+  status:'loading', db:null, user:null, me:null, isMgr:false,
+  team:{}, weeks:{}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
+  threads:{}, notes:[], loaded:{}, toast:null,
+};
+const listeners = new Set();
+let emitQueued = false;
+function emit(){ if(emitQueued) return; emitQueued = true; requestAnimationFrame(()=>{ emitQueued=false; listeners.forEach(f=>f()); }); }
+function useStore(){ const [,f] = useState(0); useEffect(()=>{ const l=()=>f(x=>x+1); listeners.add(l); return ()=>listeners.delete(l); },[]); return S; }
+const docsToMap = snap => { const o = {}; snap.docs.forEach(d => { if(d.exists) o[d.id] = d.data(); }); return o; };
+
+let toastTimer;
+function toast(msg){ S.toast = msg; emit(); clearTimeout(toastTimer); toastTimer = setTimeout(()=>{ S.toast=null; emit(); }, 4000); }
+function errText(e){
+  const c = e && e.code;
+  if(c==='invalid_argument') return 'אין לך הרשאה לשמור את זה. בקשו מהמנהל לשתף איתכם את האפליקציה עם הרשאת עריכה.';
+  if(c==='quota_exceeded') return 'האחסון של האפליקציה מלא. מחקו נתונים ישנים ונסו שוב.';
+  if(c==='revoked' || c==='not_granted') return 'הגישה לאפליקציה הוסרה. רעננו את הדף.';
+  return 'השמירה לא הצליחה. בדקו את החיבור ונסו שוב.';
+}
+const queues = {};
+function write(path, fn){
+  if(S.previewAs){ toast('זו תצוגת עובד: אפשר להסתכל, שום דבר לא נשמר'); return Promise.reject({code:'preview'}); }
+  const run = async () => { try { return await fn(); } catch(e){ if(e && e.code==='unavailable'){ await new Promise(r=>setTimeout(r,400+Math.random()*600)); return await fn(); } throw e; } };
+  const p = (queues[path] || Promise.resolve()).catch(()=>{}).then(run);
+  queues[path] = p;
+  return p.catch(e => { toast(errText(e)); throw e; });
+}
+
+/* key for per-person documents: the linked account id, or the employee id for people without an account */
+const empKey = e => e ? (e.userId || e.id) : null;
+const teamList = () => Object.entries(S.team).map(([id,e])=>({...e,id})).sort((a,b)=>(a.name||'').localeCompare(b.name||'','he'));
+const myEmp = () => S.previewAs ? empById(S.previewAs) : (S.me && S.me.id ? teamList().find(e => e.userId === S.me.id) || null : null);
+/* the per-person folder key for the signed-in employee (or the employee being previewed) */
+const meKey = () => S.previewAs ? empKey(empById(S.previewAs)) : S.me?.id;
+const roleOf = () => S.isMgr ? 'mgr' : myEmp()?.isLead ? 'lead' : 'emp';
+const ROLE_LABEL = {mgr:'מנהל', lead:'אחראי/ת משמרת', emp:'עובד/ת'};
+
+/* ---------------- sign in / sign out ----------------
+   Identity comes from the viewer's Claude account. Signing in opens the app on this device;
+   signing out closes it until the next sign-in. */
+const SESSION_KEY = 'ron-cafe-session';
+function readSession(){
+  for(const get of [() => localStorage, () => sessionStorage]){ try { const v = JSON.parse(get().getItem(SESSION_KEY) || 'null'); if(v) return v; } catch {} }
+  return S.memSession || null;
+}
+function signIn(remember){
+  const v = {uid: S.me?.id || 'guest', at: Date.now()};
+  S.memSession = v;
+  try { (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(v)); } catch {}
+  S.signedIn = true; S.justSignedOut = false;
+  if(location.hash) location.hash = 'dashboard';
+  emit();
+}
+function signOut(){
+  S.memSession = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch {}
+  try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+  S.previewAs = null; S.isMgr = S.realMgr;
+  S.signedIn = false; S.justSignedOut = true;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  emit();
+}
+function setPreview(empId){
+  S.previewAs = empId || null;
+  S.isMgr = S.realMgr && !S.previewAs;
+  location.hash = 'dashboard';
+  emit();
+}
+const empById = id => S.team[id] ? {...S.team[id], id} : null;
+const empName = id => S.team[id]?.name || 'עובד/ת לשעבר';
+const empColor = id => S.team[id]?.color || '#9a8c80';
+const wageOf = id => Number(S.details.byEmp?.[id]?.wage || 0);
+
+/* all shifts flattened, each with its week id */
+function allShifts(){
+  const out = [];
+  for(const [wid, w] of Object.entries(S.weeks)) for(const s of (w.shifts||[])) out.push({...s, week:wid});
+  return out.sort((a,b)=> a.date===b.date ? a.start.localeCompare(b.start) : a.date.localeCompare(b.date));
+}
+
+/* ---------------- boot & subscriptions ---------------- */
+const threadSubs = {};
+function subThread(key){
+  if(threadSubs[key] || !key) return;
+  threadSubs[key] = S.db.collection(`threads/${key}/msgs`).onSnapshot(snap => {
+    const msgs = [], meta = {};
+    snap.docs.forEach(d => { if(!d.exists) return; if(d.id==='_meta') Object.assign(meta, d.data()); else msgs.push({...d.data(), id:d.id}); });
+    msgs.sort((a,b)=>a.at-b.at);
+    S.threads[key] = {msgs, meta}; emit();
+  }, () => {});
+}
+async function boot(){
+  let tries = 0;
+  while(!(window.claude && window.claude.use) && tries < 30){ await new Promise(r=>setTimeout(r,100)); tries++; }
+  if(!(window.claude && window.claude.use)){ S.status='nocap'; emit(); return; }
+  const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+  if(!db || !user){ S.status='nocap'; emit(); return; }
+  S.db = db; S.user = user;
+  S.me = await user.me();
+  S.isMgr = S.realMgr = !!S.me.isOwner;
+  S.signedIn = readSession()?.uid === (S.me.id || 'guest');
+  const mark = k => { S.loaded[k] = true; if(S.status==='loading' && S.loaded.team && S.loaded.weeks) S.status='ready'; emit(); };
+  const fail = k => () => { mark(k); };
+  db.collection('team').onSnapshot(s => { S.team = docsToMap(s); mark('team'); syncThreads(); }, fail('team'));
+  db.collection('weeks').onSnapshot(s => { S.weeks = docsToMap(s); mark('weeks'); syncReports(); syncBoard(); }, fail('weeks'));
+  db.doc('meta/tasks').onSnapshot(d => { S.taskTpl = d.exists ? d.data() : {}; emit(); }, ()=>{});
+  db.doc('meta/owner').onSnapshot(d => {
+    S.ownerUid = d.exists ? d.data().uid : null;
+    // the manager's id is published so the team can read the manager's announcements
+    if(S.realMgr && S.me.id && S.ownerUid !== S.me.id) S.db.doc('meta/owner').set({uid:S.me.id}).catch(()=>{});
+    syncBoard(); emit();
+  }, ()=>{});
+  db.collection('avail').onSnapshot(s => { S.avail = docsToMap(s); mark('avail'); }, fail('avail'));
+  db.collection('swaps').onSnapshot(s => { S.swaps = docsToMap(s); mark('swaps'); }, fail('swaps'));
+  if(S.isMgr){
+    db.doc('mgr/details').onSnapshot(d => { S.details = d.exists ? d.data() : {}; emit(); }, ()=>{});
+    db.doc('mgr/finance').onSnapshot(d => { S.finance = d.exists ? d.data() : {}; emit(); }, ()=>{});
+    db.collection('join').onSnapshot(s => { S.joins = docsToMap(s); emit(); }, ()=>{});
+    db.doc('meta/demo').onSnapshot(d => { S.demo = d.exists ? d.data() : null; emit(); }, ()=>{});
+  } else if(S.me.id){
+    db.doc(`join/${S.me.id}`).onSnapshot(d => { S.myJoin = d.exists ? d.data() : null; emit(); }, ()=>{});
+    db.collection(`notes/${S.me.id}/items`).onSnapshot(s => {
+      S.notes = s.docs.filter(d=>d.exists).map(d=>({...d.data(), id:d.id})).sort((a,b)=>b.at-a.at); emit();
+    }, ()=>{});
+  }
+  setTimeout(()=>{ if(S.status==='loading'){ S.status='ready'; emit(); } }, 8000);
+}
+function syncThreads(){
+  if(S.isMgr) teamList().forEach(e => subThread(empKey(e)));
+  else if(S.me?.id) subThread(S.me.id);
+  syncReports();
+  syncBoard();
+}
+const reportSubs = {};
+function subReports(key){
+  if(reportSubs[key] || !key || !S.db) return;
+  reportSubs[key] = S.db.collection(`reports/${key}/items`).onSnapshot(snap => {
+    S.repByKey[key] = snap.docs.filter(d=>d.exists).map(d => ({...d.data(), id:d.id, key})); emit();
+  }, () => {});
+}
+/* reports live under reports/<lead's key>/items/<shiftId>: the lead writes their own folder, the manager reads them all */
+function syncReports(){
+  if(!S.db) return;
+  const leadIds = new Set(allShifts().map(x => x.lead).filter(Boolean));
+  if(S.isMgr){
+    subReports(S.me.id);
+    teamList().forEach(e => { if(e.isLead || leadIds.has(e.id)) subReports(empKey(e)); });
+  } else if(S.me?.id){
+    const e = myEmp();
+    if(e && (e.isLead || leadIds.has(e.id))) subReports(S.me.id);
+  }
+}
+/* ---------------- team messages (board) ----------------
+   Each person writes only in board/<their key>/posts, so the sender of a message can't be faked.
+   Leads and the manager post to everyone, to one shift's crew, or to chosen people; recipients reply. */
+const boardSubs = {};
+function subBoard(key){
+  if(boardSubs[key] || !key || !S.db) return;
+  boardSubs[key] = S.db.collection(`board/${key}/posts`).onSnapshot(snap => {
+    S.board[key] = snap.docs.filter(d=>d.exists).map(d => ({...d.data(), id:d.id})); emit();
+  }, () => {});
+}
+const seenSubs = {};
+function subSeen(key){
+  if(seenSubs[key] || !key || !S.db) return;
+  seenSubs[key] = S.db.doc(`board/${key}/state/seen`).onSnapshot(d => { S.boardSeen[key] = d.exists ? (d.data().at||0) : 0; emit(); }, ()=>{});
+}
+const isLeadEmp = e => !!e && (e.isLead || allShifts().some(x => x.lead===e.id));
+function syncBoard(){
+  if(!S.db) return;
+  const both = k => { subBoard(k); subChecks(k); };
+  if(S.ownerUid) both(S.ownerUid);
+  const me = S.realMgr ? null : myEmp();
+  const wide = S.realMgr || isLeadEmp(me);   // managers and leads also need replies and ticks from everyone
+  teamList().forEach(e => { if(wide || isLeadEmp(e)) both(empKey(e)); });
+  const mine = S.realMgr ? S.me.id : S.me?.id;
+  if(mine){ both(mine); subSeen(mine); }
+}
+/* ---------------- shift tasks ----------------
+   A checklist per shift: the template for that shift type (meta/tasks) plus one-off tasks on the shift.
+   Ticks live in checks/<person>/shifts/<shiftId>; a tick counts only from the manager, the shift lead,
+   or the person a task is assigned to. */
+const checkSubs = {};
+function subChecks(key){
+  if(checkSubs[key] || !key || !S.db) return;
+  checkSubs[key] = S.db.collection(`checks/${key}/shifts`).onSnapshot(snap => {
+    const m = {}; snap.docs.forEach(d => { if(d.exists) m[d.id] = d.data(); }); S.checks[key] = m; emit();
+  }, () => {});
+}
+function tasksOf(x){
+  const tpl = (S.taskTpl.templates || {})[x.title] || [];
+  return [...tpl.map(t => ({...t, tpl:true})), ...(x.extraTasks || [])];
+}
+function taskState(x){
+  const tasks = tasksOf(x), st = {};
+  for(const [key, map] of Object.entries(S.checks)){
+    const d = map?.[x.id]; if(!d) continue;
+    const who = keyAuthor(key); if(!who) continue;
+    for(const t of tasks){
+      const v = d.done?.[t.id]; if(!v) continue;
+      const ok = who.mgr || (who.emp && (who.emp.id===x.lead || (t.to && t.to===who.emp.id)));
+      if(ok && (!st[t.id] || v.at > st[t.id].at)) st[t.id] = {...v, by: who.mgr ? null : who.emp.id};
+    }
+  }
+  const done = tasks.filter(t => st[t.id]?.done).length;
+  return {tasks, st, done, total: tasks.length};
+}
+function canTick(x, t){ if(S.isMgr) return true; const e = myEmp(); return !!e && (x.lead===e.id || (!!t.to && t.to===e.id)); }
+async function tickTask(x, t, val){
+  const key = myBoardKey(); if(!key) return;
+  const path = `checks/${key}/shifts/${x.id}`;
+  const cur = clone(S.checks[key]?.[x.id] || {done:{}});
+  cur.done = {...(cur.done||{}), [t.id]: {done: !!val, at: Date.now()}};
+  cur.date = x.date; cur.week = x.week || weekId(x.date);
+  await setDoc(path, cur);
+  S.checks[key] = {...(S.checks[key]||{}), [x.id]: cur}; subChecks(key); emit();
+}
+function openTasksEnded(days=7){
+  const from = iso(addDays(new Date(), -days));
+  return allShifts().filter(x => x.date>=from && shiftEnded(x)).reduce((n,x) => { const t = taskState(x); return n + (t.total - t.done); }, 0);
+}
+function myOpenAssigned(){
+  const e = myEmp(); if(!e) return [];
+  const from = iso(addDays(new Date(), -1));
+  return allShifts().filter(x => x.date>=from && (x.assignees||[]).includes(e.id)).flatMap(x => { const ts = taskState(x); return ts.tasks.filter(t => t.to===e.id && !ts.st[t.id]?.done).map(t => ({x, t})); });
+}
+
+const myBoardKey = () => S.previewAs ? empKey(empById(S.previewAs)) : S.me?.id;
+function keyAuthor(key){
+  if(key && key===S.ownerUid) return {mgr:true, name:'המנהל', color:'#5b3a29', role:'mgr'};
+  const e = teamList().find(x => empKey(x)===key);
+  return e ? {emp:e, name:e.name, color:e.color, role: e.isLead ? 'lead' : 'emp'} : null;
+}
+function audienceLabel(a){
+  if(!a || a.type==='all') return 'לכל הצוות';
+  const names = (a.people||[]).map(id => empName(id).split(' ')[0]);
+  if(a.type==='shift') return `לצוות ${a.shiftLabel || 'משמרת'}`;
+  return 'ל' + (names.length > 3 ? names.slice(0,3).join(', ') + ` ועוד ${names.length-3}` : names.join(', '));
+}
+/* every valid post, newest first, with the replies the current viewer may see */
+function boardView(){
+  const viewerKey = myBoardKey(), viewerEmp = S.isMgr ? null : myEmp(), isMgrView = S.isMgr;
+  const posts = [], replies = [];
+  for(const [key, list] of Object.entries(S.board)){
+    const au = keyAuthor(key); if(!au) continue;
+    for(const d of list){
+      if(d.kind==='post' && (au.mgr || isLeadEmp(au.emp))) posts.push({...d, key, au});
+      else if(d.kind==='reply') replies.push({...d, key, au});
+    }
+  }
+  const forMe = p => p.audience?.type==='all' || (viewerEmp && (p.audience?.people||[]).includes(viewerEmp.id));
+  const out = [];
+  for(const p of posts){
+    const mine = p.key===viewerKey;
+    if(!(isMgrView || mine || forMe(p))) continue;
+    const okReplier = r => r.au.mgr || r.key===p.key || p.audience?.type==='all' || (p.audience?.people||[]).includes(r.au.emp?.id);
+    const rs = replies.filter(r => r.postKey===p.key && r.postId===p.id && okReplier(r) && (isMgrView || mine || r.key===viewerKey)).sort((a,b)=>a.at-b.at);
+    out.push({...p, mine, forMe: forMe(p), replies: rs});
+  }
+  return out.sort((a,b)=>b.at-a.at);
+}
+function boardUnread(){
+  const seen = S.boardSeen[myBoardKey()] || 0;
+  let n = 0;
+  for(const p of boardView()){
+    if(!p.mine && p.forMe && p.at > seen) n++;
+    if(p.mine) n += p.replies.filter(r => r.key!==p.key && r.at > seen).length;
+  }
+  return n;
+}
+const canPost = () => S.isMgr || isLeadEmp(myEmp());
+
+function reportOf(shiftId){
+  let best = null;
+  for(const list of Object.values(S.repByKey)) for(const r of list) if(r.id===shiftId && (!best || (r.at||0) > (best.at||0))) best = r;
+  return best;
+}
+const nowHM = () => { const n = new Date(); return `${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+const shiftStarted = x => x.date < iso(new Date()) || (x.date===iso(new Date()) && x.start <= nowHM());
+const shiftEnded = x => x.date < iso(new Date()) || (x.date===iso(new Date()) && x.end <= nowHM());
+function missingReports(leadEmpId){
+  const from = iso(addDays(new Date(), -14));
+  return allShifts().filter(x => x.lead && x.date>=from && shiftEnded(x) && !reportOf(x.id) && (!leadEmpId || x.lead===leadEmpId));
+}
+function shiftCost(x){
+  const r = reportOf(x.id);
+  let cost = 0, h = 0;
+  (x.assignees||[]).forEach(a => {
+    const at = r?.att?.[a];
+    const hh = at ? (at.status==='absent' ? 0 : hours(at.start||x.start, at.end||x.end)) : hours(x.start, x.end);
+    h += hh; cost += hh * wageOf(a);
+  });
+  return {cost, hours:h, report:r, revenue: r ? Number(r.revenue||0) : null, tips: r ? Number(r.tips||0) : 0};
+}
+const FLAGS = ['תקלה בציוד','חוסר במלאי','תלונת לקוח','אירוע בטיחות'];
+const ATT = {ok:'הגיע/ה', late:'איחר/ה', absent:'לא הגיע/ה'};
+
+/* ---------------- data actions ---------------- */
+function notify(emp, body, page){
+  if(!emp || !emp.userId) return;
+  const ref = S.db.collection(`notes/${emp.userId}/items`).doc();
+  write(ref.path, () => ref.set({body, page, at:Date.now(), read:false})).catch(()=>{});
+}
+function updateWeek(wid, mutate){
+  return write('weeks/'+wid, async () => {
+    const cur = clone(S.weeks[wid]?.shifts || []);
+    const next = mutate(cur);
+    const doc = {...(S.weeks[wid]||{}), shifts: next};
+    await S.db.doc('weeks/'+wid).set(doc);
+    S.weeks[wid] = doc; emit();
+  });
+}
+function setDoc(path, data){ return write(path, () => S.db.doc(path).set(data)); }
+function shiftLabel(s){ if(!s) return 'משמרת'; const d=parse(s.date); return `${s.title} · יום ${WEEKDAYS[d.getDay()]} ${dm(d)} · ${s.start}–${s.end}`; }
+function findShift(wid, sid){ return (S.weeks[wid]?.shifts||[]).find(s=>s.id===sid) || null; }
+
+/* ---------------- conflicts & quota ---------------- */
+function availIssue(empId, shift){
+  const e = empById(empId); if(!e) return null;
+  const doc = S.avail[empKey(e)];
+  if(!doc || !(doc.slots||[]).length) return null; // no availability submitted: nothing to compare against
+  const wd = parse(shift.date).getDay();
+  const ok = doc.slots.some(x => x.status!=='rejected' && x.weekday===wd && x.start<=shift.start && x.end>=shift.end);
+  return ok ? null : 'מחוץ לזמינות';
+}
+function overlapIssue(empId, shift, list){
+  return list.some(o => o.id!==shift.id && o.date===shift.date && (o.assignees||[]).includes(empId) && o.start<shift.end && shift.start<o.end) ? 'משמרת חופפת' : null;
+}
+function issuesFor(empId, shift, list){ return [availIssue(empId, shift), overlapIssue(empId, shift, list)].filter(Boolean); }
+function weekHoursOf(empId, list){ return list.filter(x=>(x.assignees||[]).includes(empId)).reduce((a,x)=>a+hours(x.start,x.end),0); }
+function overQuota(empId, list){ const max = Number(S.team[empId]?.maxHours||0); const h = weekHoursOf(empId, list); return max && h > max ? {h, max} : null; }
+const DEFAULT_NEED = 3;
+const needOf = x => Number(x.need ?? DEFAULT_NEED);
+/* every warning in one week, for the dashboard summary */
+function weekWarnings(wid){
+  const list = S.weeks[wid]?.shifts || [];
+  let outside = 0, overlap = 0;
+  list.forEach(x => (x.assignees||[]).forEach(a => { if(availIssue(a,x)) outside++; if(overlapIssue(a,x,list)) overlap++; }));
+  const over = teamList().filter(e => overQuota(e.id, list)).map(e => e.name);
+  const today = iso(new Date());
+  const noLead = list.filter(x => x.date>=today && !x.lead).length;
+  const shortList = list.filter(x => x.date>=today && (x.assignees||[]).length < needOf(x));
+  const short = shortList.reduce((a,x)=>a + needOf(x) - (x.assignees||[]).length, 0);
+  return {outside, overlap, over, noLead, short, shortShifts:shortList.length};
+}
+function pendingSlots(){
+  return teamList().flatMap(e => (S.avail[empKey(e)]?.slots||[]).filter(x=>x.status==='pending').map(x => ({...x, emp:e, key:empKey(e)})));
+}
+async function setSlotStatus(key, ids, status){
+  const doc = clone(S.avail[key] || {slots:[]});
+  const changed = doc.slots.filter(x => ids.includes(x.id) && x.status!==status);
+  if(!changed.length) return;
+  doc.slots = doc.slots.map(x => ids.includes(x.id) ? {...x, status} : x);
+  await setDoc('avail/'+key, doc);
+  const emp = teamList().find(e => empKey(e)===key);
+  const word = status==='approved' ? 'אושרה' : status==='rejected' ? 'נדחתה' : 'הוחזרה לבדיקה';
+  const body = changed.length===1 ? `הזמינות שלך ליום ${WEEKDAYS[changed[0].weekday]} ${changed[0].start}–${changed[0].end} ${word}` : `${changed.length} משבצות זמינות שהגשת ${status==='approved'?'אושרו':status==='rejected'?'נדחו':'הוחזרו לבדיקה'}`;
+  notify(emp, body, 'availability');
+}
+
+/* ---------------- planning: auto-fill, copy, publish ---------------- */
+function covers(e, x){
+  const doc = S.avail[empKey(e)];
+  if(!doc || !(doc.slots||[]).length) return false; // auto-fill only uses people who submitted availability
+  const wd = parse(x.date).getDay();
+  return doc.slots.some(sl => sl.status!=='rejected' && sl.weekday===wd && sl.start<=x.start && sl.end>=x.end);
+}
+/* Fill each future shift: a lead first, then people up to the shift's need.
+   Rules: inside availability, one shift per day per person, never over the weekly quota.
+   Fairness: whoever has the fewest hours (relative to quota) goes first; Friday/Saturday shifts are spread out. */
+function planWeek(wid, mode){
+  const today = iso(new Date());
+  const team = teamList();
+  const shifts = clone(S.weeks[wid]?.shifts || []).map(x => ({...x, assignees:[...(x.assignees||[])], lead:x.lead||null}));
+  const before = Object.fromEntries(shifts.map(x => [x.id, [...x.assignees]]));
+  if(mode==='rebuild') shifts.forEach(x => { if(x.date>=today){ x.assignees = []; x.lead = null; } });
+  const hrs = {}, wkend = {};
+  const count = (e, x, sign) => { hrs[e] = (hrs[e]||0) + sign*hours(x.start,x.end); if([5,6].includes(parse(x.date).getDay())) wkend[e] = (wkend[e]||0) + sign; };
+  shifts.forEach(x => x.assignees.forEach(a => count(a, x, 1)));
+  const sameDay = (e, x) => shifts.some(o => o.date===x.date && o.id!==x.id && o.assignees.includes(e));
+  const fits = (e, x) => !x.assignees.includes(e.id) && covers(e, x) && !sameDay(e.id, x) && (!e.maxHours || (hrs[e.id]||0) + hours(x.start,x.end) <= Number(e.maxHours));
+  const weekend = x => [5,6].includes(parse(x.date).getDay());
+  const score = (e, x) => (hrs[e.id]||0) / Number(e.maxHours||40) + (weekend(x) ? 0.25*(wkend[e.id]||0) : 0);
+  const best = (list, x) => list.filter(e => fits(e, x)).sort((a,b) => score(a,x)-score(b,x) || a.name.localeCompare(b.name,'he'))[0];
+  const order = shifts.filter(x => x.date>=today).sort((a,b)=> a.date===b.date ? a.start.localeCompare(b.start) : a.date.localeCompare(b.date));
+  const short = [];
+  for(const x of order){
+    if(!x.lead){
+      const already = x.assignees.find(a => S.team[a]?.isLead);
+      const pick = already ? null : best(team.filter(e=>e.isLead), x);
+      if(already) x.lead = already;
+      else if(pick){ x.assignees.push(pick.id); x.lead = pick.id; count(pick.id, x, 1); }
+    }
+    while(x.assignees.length < needOf(x)){
+      const pick = best(team.filter(e=>!e.isLead), x) || best(team.filter(e=>e.isLead), x);
+      if(!pick) break;
+      x.assignees.push(pick.id); count(pick.id, x, 1);
+    }
+    const miss = needOf(x) - x.assignees.length;
+    if(miss > 0 || !x.lead) short.push({x, miss: Math.max(0, miss), noLead: !x.lead});
+  }
+  const added = [];
+  shifts.forEach(x => x.assignees.forEach(a => { if(!before[x.id].includes(a)) added.push({x, a, lead: x.lead===a}); }));
+  const removed = shifts.reduce((n,x) => n + before[x.id].filter(a => !x.assignees.includes(a)).length, 0);
+  return {shifts, added, removed, short};
+}
+async function copyWeek(fromWid, withPeople){
+  const toWid = iso(addDays(parse(fromWid), 7));
+  const src = S.weeks[fromWid]?.shifts || [];
+  const next = src.map(x => {
+    const as = withPeople ? (x.assignees||[]).filter(a => S.team[a]) : [];
+    return {id:uid(), date:iso(addDays(parse(x.date),7)), title:x.title, start:x.start, end:x.end, notes:x.notes||'',
+      need: needOf(x), assignees: as, lead: withPeople && as.includes(x.lead) ? x.lead : null};
+  });
+  await setDoc('weeks/'+toWid, {shifts: next});
+  return toWid;
+}
+async function publishWeek(wid){
+  const list = S.weeks[wid]?.shifts || [];
+  const ws = parse(wid), label = `${dm(ws)}–${dm(addDays(ws,6))}`;
+  let sent = 0;
+  for(const e of teamList()){
+    if(!e.userId) continue;
+    const mine = list.filter(x => (x.assignees||[]).includes(e.id));
+    const h = mine.reduce((a,x)=>a+hours(x.start,x.end),0);
+    const leads = mine.filter(x => x.lead===e.id).length;
+    notify(e, mine.length ? `הסידור לשבוע ${label} פורסם: ${mine.length} משמרות, ${fh(h)} שעות${leads ? ` (${leads} כאחראי/ת)` : ''}` : `הסידור לשבוע ${label} פורסם. אין לך משמרות השבוע.`, 'schedule');
+    sent++;
+  }
+  await setDoc('weeks/'+wid, {...(S.weeks[wid]||{}), shifts:list, publishedAt: Date.now()});
+  return sent;
+}
+
+/* ---------------- routing ---------------- */
+const ROUTES = [
+  {id:'dashboard', label:'סיכום', icon:'grid'},
+  {id:'schedule', label:'משמרות', icon:'cal'},
+  {id:'tasks', label:'משימות', icon:'list'},
+  {id:'availability', label:'זמינות', icon:'clock'},
+  {id:'swaps', label:'החלפות', icon:'swap'},
+  {id:'messages', label:'הודעות', icon:'msg'},
+  {id:'reports', label:'דוחות', icon:'clip', lead:true},
+  {id:'employees', label:'עובדים', icon:'users', mgr:true},
+  {id:'kpis', label:'דשבורד', icon:'chart', mgr:true},
+];
+function canSee(r){
+  if(r.mgr) return S.isMgr;
+  if(r.lead){ if(S.isMgr) return true; const e = myEmp(); return !!e && (e.isLead || allShifts().some(x => x.lead===e.id)); }
+  return true;
+}
+function useRoute(){
+  const get = () => { const h = (location.hash||'').replace('#',''); return ROUTES.some(r=>r.id===h) ? h : 'dashboard'; };
+  const [r, setR] = useState(get());
+  useEffect(()=>{ const f=()=>{ setR(get()); window.scrollTo(0,0); }; addEventListener('hashchange', f); return ()=>removeEventListener('hashchange', f); },[]);
+  return r;
+}
+const go = id => { location.hash = id; };
+
+/* ---------------- shared UI ---------------- */
+const Pill = ({status}) => html`<span class=${'pill p-'+status}>${STATUS[status]}</span>`;
+const Empty = ({children}) => html`<div class="empty">${children}</div>`;
+const Avatar = ({name,color,size=34}) => html`<span class="avatar" style=${{background:color,width:size+'px',height:size+'px',color:readable(color)}}>${(name||'?').charAt(0)}</span>`;
+function Modal({onClose, wide, children}){
+  useEffect(()=>{ const f=e=>{ if(e.key==='Escape') onClose(); }; addEventListener('keydown',f); return ()=>removeEventListener('keydown',f); },[]);
+  return html`<div class="scrim" onClick=${e=>{ if(e.target===e.currentTarget) onClose(); }}>
+    <div class=${'modal'+(wide?' wide':'')} role="dialog" aria-modal="true">
+      <button class="iconbtn x" onClick=${onClose} aria-label="סגירה"><${Ic} n="x"/></button>
+      ${children}
+    </div></div>`;
+}
+/* two-step confirm (the viewer blocks confirm()) */
+function ConfirmBtn({label, confirmLabel, onConfirm, cls='btn sm out', icon}){
+  const [arm, setArm] = useState(false);
+  useEffect(()=>{ if(!arm) return; const t=setTimeout(()=>setArm(false),4000); return ()=>clearTimeout(t); },[arm]);
+  return html`<button class=${arm?'btn sm danger':cls} onClick=${e=>{ e.stopPropagation(); if(arm){ setArm(false); onConfirm(); } else setArm(true); }}>
+    ${icon && !arm ? html`<${Ic} n=${icon} s=${15}/>` : null}${arm ? (confirmLabel||'לחצו שוב לאישור') : label}</button>`;
+}
+function PageHead({title, desc, children}){
+  return html`<div class="page-head"><div><h1>${title}</h1>${desc && html`<p>${desc}</p>`}</div>${children ? html`<div class="row">${children}</div>` : null}</div>`;
+}
+
+/* ---------------- header + bell ---------------- */
+function Bell(){
+  const s = useStore();
+  const [open, setOpen] = useState(false);
+  const ref = useRef();
+  useEffect(()=>{ if(!open) return; const f=e=>{ if(ref.current && !ref.current.contains(e.target)) setOpen(false); }; document.addEventListener('pointerdown',f); return ()=>document.removeEventListener('pointerdown',f); },[open]);
+  let items = [];
+  if(s.isMgr){
+    const pend = Object.values(s.swaps).flatMap(d=>d.requests||[]).filter(r=>r.status==='pending');
+    if(pend.length) items.push({body:`${pend.length} בקשות החלפה ממתינות לאישור`, page:'swaps', unread:true});
+    teamList().forEach(e => { const t = s.threads[empKey(e)]; if(!t) return; const n = t.msgs.filter(m=>m.from==='emp' && m.at > (t.meta.mgrReadAt||0)).length; if(n) items.push({body:`${n} הודעות חדשות מ${e.name}`, page:'messages', emp:e.id, unread:true}); });
+    const mr = missingReports().length;
+    if(mr) items.push({body:`${mr} דוחות סוף משמרת חסרים`, page:'reports', unread:true});
+    const bu = boardUnread();
+    if(bu) items.push({body:`${bu} הודעות צוות חדשות`, page:'messages', tab:'team', unread:true});
+    const ot = openTasksEnded(3);
+    if(ot) items.push({body:`${ot} משימות לא בוצעו במשמרות שהסתיימו`, page:'tasks', unread:true});
+    const since = iso(addDays(new Date(), -3));
+    allShifts().filter(x => x.date>=since).forEach(x => { const r = reportOf(x.id); if(r && (r.flags||[]).length) items.push({body:`דוח ${x.title} ${dm(x.date)}: ${r.flags.join(', ')}`, page:'reports', unread:true}); });
+    const pa = pendingSlots().length;
+    if(pa) items.push({body:`${pa} משבצות זמינות ממתינות לאישור`, page:'availability', unread:true});
+    const j = Object.keys(s.joins).length;
+    if(j) items.push({body:`${j} בקשות הצטרפות לצוות`, page:'employees', unread:true});
+  } else {
+    items = (s.previewAs ? [] : s.notes).slice(0,30).map(n=>({...n, unread:!n.read}));
+    const me = myEmp(); const mr = me ? missingReports(me.id).length : 0;
+    if(mr) items.unshift({body:`יש לך ${mr} דוחות סוף משמרת למילוי`, page:'reports', unread:true});
+    const bu = boardUnread();
+    if(bu) items.unshift({body:`${bu} הודעות צוות חדשות`, page:'messages', tab:'team', unread:true});
+    const mt = myOpenAssigned().length;
+    if(mt) items.unshift({body:`יש לך ${mt} משימות פתוחות`, page:'tasks', unread:true});
+  }
+  const unread = items.filter(i=>i.unread).length;
+  const openItem = it => {
+    setOpen(false);
+    if(!s.isMgr && !s.previewAs && it.id && !it.read) write(`notes/${s.me.id}/items/${it.id}`, ()=>s.db.doc(`notes/${s.me.id}/items/${it.id}`).update({read:true})).catch(()=>{});
+    if(it.emp) msgSel.value = it.emp;
+    if(it.tab) msgTab.value = it.tab;
+    go(it.page || 'dashboard');
+  };
+  const markAll = async () => {
+    const list = s.notes;
+    for(const n of list.filter(n=>!n.read)) await write(`notes/${s.me.id}/items/${n.id}`, ()=>s.db.doc(`notes/${s.me.id}/items/${n.id}`).update({read:true})).catch(()=>{});
+    for(const n of list.slice(40)) await write(`notes/${s.me.id}/items/${n.id}`, ()=>s.db.doc(`notes/${s.me.id}/items/${n.id}`).delete()).catch(()=>{});
+  };
+  return html`<div style="position:relative" ref=${ref}>
+    <button class="iconbtn" onClick=${()=>setOpen(!open)} aria-label="התראות" aria-expanded=${open}>
+      <${Ic} n="bell"/>${unread ? html`<span class="dot-count">${unread>9?'9+':unread}</span>` : null}
+    </button>
+    ${open && html`<div class="pop">
+      <div class="pop-h"><span>התראות</span>${!s.isMgr && unread ? html`<button class="btn sm ghost" onClick=${markAll}><${Ic} n="check" s=${15}/>סמן הכל כנקרא</button>` : null}</div>
+      <div style="max-height:380px;overflow-y:auto">
+        ${items.length===0 ? html`<p class="muted small" style="padding:20px;text-align:center;margin:0">אין התראות חדשות</p>` :
+          items.map(it => html`<button class=${'pop-item'+(it.unread?' unread':'')} onClick=${()=>openItem(it)}>${it.body}${it.at ? html`<small>${timeAgo(it.at)}</small>` : null}</button>`)}
+      </div></div>`}
+  </div>`;
+}
+function UserMenu(){
+  const s = useStore();
+  const [open, setOpen] = useState(false);
+  const [confirmOut, setConfirmOut] = useState(false);
+  const ref = useRef();
+  useEffect(()=>{ if(!open) return; const f=e=>{ if(ref.current && !ref.current.contains(e.target)){ setOpen(false); setConfirmOut(false); } }; document.addEventListener('pointerdown',f); return ()=>document.removeEventListener('pointerdown',f); },[open]);
+  const emp = myEmp(), role = roleOf();
+  const name = role==='mgr' ? (s.me.name || 'מנהל') : (emp?.name || s.me.name || '');
+  const color = role==='mgr' ? s.me.color : (emp?.color || s.me.color);
+  const mk = monthKey(iso(new Date()));
+  const mine = emp ? allShifts().filter(x => monthKey(x.date)===mk && (x.assignees||[]).includes(emp.id)) : [];
+  return html`<div class="umenu" ref=${ref}>
+    <button class="umenu-btn" onClick=${()=>setOpen(!open)} aria-expanded=${open} aria-label="החשבון שלי">
+      <${Avatar} name=${name} color=${color} size=${28}/><b class="nm">${name}</b><small>${ROLE_LABEL[role]}</small>
+    </button>
+    ${open && html`<div class="pop">
+      <div class="u-sec"><div class="row" style="flex-wrap:nowrap"><${Avatar} name=${name} color=${color} size=${40}/><div style="min-width:0"><b>${name}</b><div><span class=${'role-pill role-'+role}>${ROLE_LABEL[role]}</span></div></div></div>
+        ${emp && html`<div class="muted small" style="margin-top:10px">${emp.position ? emp.position+' · ' : ''}החודש: ${fh(mine.reduce((a,x)=>a+hours(x.start,x.end),0))} שעות ב-${mine.length} משמרות${emp.maxHours ? ` · מכסה שבועית ${fh(Number(emp.maxHours))}` : ''}</div>`}
+        <div class="muted small" style="margin-top:6px">מחובר/ת דרך חשבון Claude${s.me.name ? `: ${s.me.name}` : ''}</div></div>
+      ${s.realMgr && html`<div class="u-sec"><b class="small">תצוגת עובד</b><div class="muted small" style="margin:2px 0 8px">לראות בדיוק מה עובד/ת רואה, בלי לשנות כלום</div>
+        <select class="i" id="preview-as" value=${s.previewAs||''} onChange=${e=>{ setOpen(false); setPreview(e.target.value); }}>
+          <option value="">תצוגת מנהל (הרגילה)</option>${teamList().map(e => html`<option value=${e.id}>${e.name}${e.isLead ? ' (אחראי/ת)' : ''}</option>`)}</select></div>`}
+      ${confirmOut ? html`<div class="u-sec"><div class="small" style="margin-bottom:8px">להתנתק מהאפליקציה במכשיר הזה?</div><div class="row"><button class="btn sm danger" onClick=${()=>{ setOpen(false); signOut(); }}>כן, התנתקות</button><button class="btn sm ghost" onClick=${()=>setConfirmOut(false)}>ביטול</button></div></div>`
+        : html`<button class="u-act danger" onClick=${()=>setConfirmOut(true)}><${Ic} n="logout" s=${17}/>התנתקות</button>`}
+    </div>`}
+  </div>`;
+}
+function PreviewBar(){
+  const s = useStore();
+  if(!s.previewAs) return null;
+  return html`<div class="preview-bar"><div class="in"><span class="row" style="gap:6px"><${Ic} n="eye" s=${16}/>תצוגת עובד: <b>${empName(s.previewAs)}</b> · כך נראית האפליקציה אצלו/ה. שום שינוי לא נשמר.</span>
+    <button class="btn sm" onClick=${()=>setPreview(null)}>חזרה לתצוגת מנהל</button></div></div>`;
+}
+function Header({route}){
+  const s = useStore();
+  return html`<header class="top"><div class="top-in">
+    <a class="brand" href="#dashboard" style="text-decoration:none"><span class="brand-mark"><${Ic} n="cup" s=${19}/></span><span class="brand-name">קפה <em>רון</em></span></a>
+    <nav class="nav" aria-label="ניווט">
+      ${ROUTES.filter(canSee).map(r => html`<a href=${'#'+r.id} class=${route===r.id?'on':''} aria-current=${route===r.id?'page':null} title=${r.label}><${Ic} n=${r.icon} s=${17}/><span class="lbl">${r.label}</span></a>`)}
+    </nav>
+    <${Bell}/>
+    <${UserMenu}/>
+  </div><${PreviewBar}/></header>`;
+}
+
+/* ---------------- dashboard ---------------- */
+function Dashboard(){
+  const s = useStore();
+  const emp = myEmp();
+  const now = new Date(), ws = weekStart(now), wFrom = iso(ws), wTo = iso(addDays(ws,6));
+  const mk = monthKey(iso(now)), today = iso(now);
+  const shifts = allShifts();
+  const mine = emp ? shifts.filter(x => (x.assignees||[]).includes(emp.id)) : [];
+  const wk = mine.filter(x=>x.date>=wFrom && x.date<=wTo);
+  const mo = mine.filter(x=>monthKey(x.date)===mk);
+  const wH = wk.reduce((a,x)=>a+hours(x.start,x.end),0), mH = mo.reduce((a,x)=>a+hours(x.start,x.end),0);
+  const upcoming = mine.filter(x=>x.date>=today).slice(0,6);
+  const max = Number(emp?.maxHours||0);
+  const weekAll = shifts.filter(x=>x.date>=wFrom && x.date<=wTo);
+  const ww = s.isMgr ? weekWarnings(wFrom) : null;
+  const pend = Object.values(s.swaps).flatMap(d=>d.requests||[]).filter(r=>r.status==='pending').length;
+  const unreadMsgs = teamList().reduce((a,e)=>{ const t=s.threads[empKey(e)]; return a + (t ? t.msgs.filter(m=>m.from==='emp' && m.at>(t.meta.mgrReadAt||0)).length : 0); },0);
+  const firstName = (s.isMgr ? s.me.name : emp?.name || s.me.name || '').split(' ')[0];
+
+  return html`<div>
+    <${PageHead} title=${firstName ? `שלום, ${firstName}` : 'שלום'} desc=${`השבוע: ${dm(ws)}–${dm(addDays(ws,6))}`}/>
+    ${s.isMgr ? html`
+      <div class="grid g4">
+        <div class="card stat"><div class="l">משמרות השבוע</div><div class="v">${weekAll.length}</div><div class="s">${weekAll.reduce((a,x)=>a+(x.assignees||[]).length,0)} שיבוצים</div></div>
+        <button class="card stat" style="text-align:right;cursor:pointer" onClick=${()=>go('schedule')}><div class="l">חוסרים בשיבוץ</div><div class="v" style=${{color:ww.short?'var(--warn)':''}}>${ww.short}</div><div class="s">${ww.short ? `אנשים חסרים ב-${ww.shortShifts} משמרות` : 'כל המשמרות מאוישות'}</div></button>
+        <button class="card stat" style="text-align:right;cursor:pointer" onClick=${()=>go('swaps')}><div class="l">בקשות החלפה ממתינות</div><div class="v" style=${{color:pend?'var(--accent)':''}}>${pend}</div><div class="s">לאישור או דחייה</div></button>
+        <button class="card stat" style="text-align:right;cursor:pointer" onClick=${()=>go('messages')}><div class="l">הודעות שלא נקראו</div><div class="v" style=${{color:unreadMsgs?'var(--accent)':''}}>${unreadMsgs}</div><div class="s">מהצוות</div></button>
+      </div>
+      <${MgrAlerts} wid=${wFrom}/>
+      ${openTasksEnded() ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>${openTasksEnded()} משימות לא סומנו כבוצעו במשמרות שהסתיימו השבוע.</span><button class="btn sm" onClick=${()=>go('tasks')}>למשימות</button></div>` : null}
+      ${missingReports().length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>${missingReports().length} דוחות סוף משמרת עוד לא הוגשו.</span><button class="btn sm" onClick=${()=>go('reports')}>לדוחות</button></div>` : null}
+      ${Object.keys(s.joins).length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <span>${Object.keys(s.joins).length} אנשים ביקשו להצטרף לצוות.</span><button class="btn sm" onClick=${()=>go('employees')}>לטיפול</button></div>` : null}
+      <${WeekTable} shifts=${weekAll} ws=${ws}/>
+    ` : html`
+      <div class="grid g4">
+        <div class="card stat"><div class="l">השעות שלי השבוע</div><div class="v">${fh(wH)}</div>
+          ${max ? html`<div class="s">מתוך מכסה של ${fh(max)}</div><div class="meter"><i class=${wH>max?'over':''} style=${{width:Math.min(100,wH/max*100)+'%'}}></i></div>` : null}</div>
+        <div class="card stat"><div class="l">משמרות השבוע</div><div class="v">${wk.length}</div></div>
+        <div class="card stat"><div class="l">שעות החודש</div><div class="v">${fh(mH)}</div><div class="s">${mo.length} משמרות</div></div>
+        <div class="card stat"><div class="l">המשמרת הבאה</div><div class="v" style="font-size:24px">${upcoming[0] ? 'יום '+WEEKDAYS[parse(upcoming[0].date).getDay()] : '—'}</div><div class="s">${upcoming[0] ? `${dm(upcoming[0].date)} · ${upcoming[0].start}` : 'אין משמרות קרובות'}</div></div>
+      </div>
+      ${emp && missingReports(emp.id).length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
+        <span><b style="color:var(--warn)">דוח סוף משמרת:</b> יש לך ${missingReports(emp.id).length} דוחות למילוי.</span><button class="btn sm" onClick=${()=>go('reports')}>למילוי</button></div>` : null}
+      ${emp && allShifts().some(x => x.lead===emp.id && x.date===today && !shiftEnded(x)) ? html`<div class="note" style="margin-top:16px">את/ה אחראי/ת משמרת היום. בסוף המשמרת מלאו דוח קצר בדף "דוחות משמרת".</div>` : null}
+      ${emp && html`<${MyTodayTasks} emp=${emp}/>`}
+      <div class="card" style="margin-top:16px">
+        <div class="card-h"><h2>המשמרות הקרובות שלי</h2><button class="btn sm out" onClick=${()=>go('schedule')}><${Ic} n="cal" s=${15}/>ללוח המשמרות</button></div>
+        <div class="card-b">${upcoming.length===0 ? html`<${Empty}>אין משמרות קרובות</${Empty}>` : html`<div class="stack">
+          ${upcoming.map(x => html`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px">
+            <div><b>יום ${WEEKDAYS[parse(x.date).getDay()]} · ${dm(x.date)}</b> ${x.lead===emp.id ? html`<span class="lead-tag"><${Ic} n="star" s=${11}/>אחראי/ת משמרת</span>` : null}
+              <div class="muted small">${x.title}${x.lead && x.lead!==emp.id ? ' · אחראי/ת: '+empName(x.lead) : ''}${x.notes ? ' · '+x.notes : ''}</div></div>
+            <span class="row muted small"><${Ic} n="clock" s=${15}/><span class="num">${x.start}–${x.end}</span></span></div>`)}
+        </div>`}</div>
+      </div>`}
+  </div>`;
+}
+function MgrAlerts({wid}){
+  const w = weekWarnings(wid);
+  const pa = pendingSlots().length;
+  const parts = [];
+  if(w.outside) parts.push(`${w.outside} שיבוצים מחוץ לזמינות`);
+  if(w.overlap) parts.push(`${w.overlap} שיבוצים במשמרות חופפות`);
+  if(w.over.length) parts.push(`מעל מכסת השעות: ${w.over.join(', ')}`);
+  if(w.noLead) parts.push(`${w.noLead} משמרות בלי אחראי/ת`);
+  if(w.short) parts.push(`חסרים ${w.short} אנשים ב-${w.shortShifts} משמרות`);
+  return html`${parts.length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
+      <span><b style="color:var(--warn)">לבדיקה השבוע:</b> ${parts.join(' · ')}</span><button class="btn sm" onClick=${()=>go('schedule')}>ללוח</button></div>` : null}
+    ${pa ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span>${pa} משבצות זמינות ממתינות לאישור שלך.</span><button class="btn sm" onClick=${()=>go('availability')}>לאישור</button></div>` : null}`;
+}
+function WeekTable({shifts, ws}){
+  return html`<div class="card" style="margin-top:16px">
+    <div class="card-h"><div><h2>השבוע במבט אחד</h2><p>מי עובד מתי · ★ אחראי/ת משמרת</p></div><button class="btn sm out" onClick=${()=>go('schedule')}><${Ic} n="cal" s=${15}/>לעריכה בלוח</button></div>
+    <div class="card-b"><div class="days">
+      ${[0,1,2,3,4,5,6].map(i => { const d = iso(addDays(ws,i)); const list = shifts.filter(x=>x.date===d);
+        return html`<div><div class="small" style="font-weight:700;color:var(--head)">${WEEKDAYS[i]} <span class="muted" style="font-weight:400">${dm(d)}</span></div>
+          ${list.length===0 ? html`<div class="muted small">—</div>` : list.map(x => html`<div class="small" style="margin-top:4px"><span class="muted">${x.title}:</span> ${(x.assignees||[]).length ? html`${x.lead ? html`<b title="אחראי/ת משמרת">★ ${empName(x.lead)}</b>${(x.assignees||[]).length>1 ? ', ' : ''}` : null}${(x.assignees||[]).filter(a=>a!==x.lead).map(empName).join(', ')}` : html`<span style="color:var(--warn)">לא מאויש</span>`}</div>`)}
+        </div>`; })}
+    </div></div></div>`;
+}
+
+/* ---------------- schedule ---------------- */
+const DRAG = 'text/plain';
+function Schedule(){
+  const s = useStore();
+  const [offset, setOffset] = useState(0);
+  const [sel, setSel] = useState(null);
+  const [drop, setDrop] = useState(null);
+  const [edit, setEdit] = useState(null);
+  const [onlyMine, setOnlyMine] = useState(true);
+  const [tool, setTool] = useState(null); // 'copy' | 'auto' | 'publish'
+  const [undo, setUndo] = useState(null);
+  const emp = myEmp();
+  const ws = addDays(weekStart(new Date()), offset*7);
+  const wid = iso(ws);
+  const days = [0,1,2,3,4,5,6].map(i=>iso(addDays(ws,i)));
+  const shifts = (S.weeks[wid]?.shifts || []).slice().sort((a,b)=>a.date===b.date?a.start.localeCompare(b.start):a.date.localeCompare(b.date));
+  const today = iso(new Date());
+  const team = teamList();
+  const hrs = {};
+  shifts.forEach(x => (x.assignees||[]).forEach(a => hrs[a] = (hrs[a]||0) + hours(x.start,x.end)));
+  const visible = (!s.isMgr && onlyMine && emp) ? shifts.filter(x=>(x.assignees||[]).includes(emp.id)) : shifts;
+  const roster = team.slice().sort((a,b)=>(b.isLead?1:0)-(a.isLead?1:0));
+  const [dropLead, setDropLead] = useState(null);
+
+  const shiftWord = sh => `"${sh.title}" ביום ${WEEKDAYS[parse(sh.date).getDay()]} ${dm(sh.date)} (${sh.start}–${sh.end})`;
+  const afterAssign = (empId, shift, asLead) => {
+    const list = S.weeks[wid]?.shifts || [];
+    const now = list.find(x=>x.id===shift.id) || shift;
+    const warn = issuesFor(empId, now, list);
+    const oq = overQuota(empId, list);
+    if(oq) warn.push(`מעל מכסת השעות (${fh(oq.h)}/${fh(oq.max)})`);
+    const head = asLead ? `${empName(empId)} אחראי/ת המשמרת` : `${empName(empId)} שובץ/ה`;
+    if(warn.length) toast(`${head}. שימו לב: ${warn.join(', ')}`);
+    else if(asLead) toast(head);
+  };
+  /* lead is always one of the shift's assignees, so hours, wages and conflicts count them as usual */
+  const setLead = (shift, empId, fromShiftId) => {
+    if(shift.lead===empId) return;
+    const isNew = !(shift.assignees||[]).includes(empId);
+    updateWeek(wid, list => list.map(x => {
+      if(x.id===shift.id){ const a0 = x.assignees||[]; return {...x, lead:empId, assignees: a0.includes(empId) ? a0 : [...a0, empId]}; }
+      if(x.id===fromShiftId) return {...x, assignees:(x.assignees||[]).filter(a=>a!==empId), lead: x.lead===empId ? null : (x.lead||null)};
+      return x;
+    })).then(()=>{
+      if(isNew && fromShiftId!==shift.id) notify(empById(empId), `שובצת כאחראי/ת משמרת ${shiftWord(shift)}`, 'schedule');
+      afterAssign(empId, shift, true);
+    }).catch(()=>{});
+  };
+  const assign = (shift, empId, fromShiftId) => {
+    if((shift.assignees||[]).includes(empId)){
+      if(fromShiftId===shift.id && shift.lead===empId) updateWeek(wid, l => l.map(x => x.id===shift.id ? {...x, lead:null} : x)).catch(()=>{}); // dragged out of the lead slot: stays on the shift as a regular worker
+      else if(fromShiftId!==shift.id) toast('העובד כבר משובץ למשמרת הזו');
+      return;
+    }
+    if(!shift.lead && S.team[empId]?.isLead) return setLead(shift, empId, fromShiftId);
+    updateWeek(wid, list => list.map(x => {
+      if(x.id===fromShiftId) return {...x, assignees:(x.assignees||[]).filter(a=>a!==empId), lead: x.lead===empId ? null : (x.lead||null)};
+      if(x.id===shift.id) return {...x, assignees:[...(x.assignees||[]), empId]};
+      return x;
+    })).then(()=>{
+      if(!fromShiftId) notify(empById(empId), `שובצת למשמרת ${shiftWord(shift)}`, 'schedule');
+      afterAssign(empId, shift, false);
+    }).catch(()=>{});
+  };
+  const unassign = (shift, empId) => updateWeek(wid, list => list.map(x => x.id===shift.id ? {...x, assignees:(x.assignees||[]).filter(a=>a!==empId), lead: x.lead===empId ? null : (x.lead||null)} : x)).catch(()=>{});
+  const readDrag = e => { try { return JSON.parse(e.dataTransfer.getData(DRAG)); } catch { return null; } };
+  const onDrop = (e, shift) => { e.preventDefault(); setDrop(null); const p = readDrag(e); if(p && p.emp) assign(shift, p.emp, p.from); };
+  const onDropLead = (e, shift) => { e.preventDefault(); e.stopPropagation(); setDrop(null); setDropLead(null); const p = readDrag(e); if(p && p.emp) setLead(shift, p.emp, p.from); };
+  const chip = (x, a, iss) => html`<span class=${'echip'+(iss[a]&&iss[a].length?' warn':'')} title=${iss[a]&&iss[a].length ? iss[a].join(', ') : null} draggable=${s.isMgr?'true':'false'} style=${{background:empColor(a),color:readable(empColor(a))}}
+      onDragStart=${s.isMgr ? (ev=>ev.dataTransfer.setData(DRAG, JSON.stringify({emp:a, from:x.id}))) : null}>
+    ${empName(a)}${s.isMgr && html`<button onClick=${()=>unassign(x,a)} aria-label=${'הסרת '+empName(a)}><${Ic} n="x" s=${12}/></button>`}</span>`;
+
+  return html`<div>
+    <${PageHead} title="לוח משמרות" desc=${s.isMgr ? 'גררו עובד מהרשימה אל משמרת כדי לשבץ אותו. בטלפון: לחצו על עובד ואז על "שבץ כאן".' : 'המשמרות שלך והסידור של הצוות'}>
+      ${!s.isMgr && emp ? html`<div class="seg"><button class=${onlyMine?'on':''} onClick=${()=>setOnlyMine(true)}>המשמרות שלי</button><button class=${!onlyMine?'on':''} onClick=${()=>setOnlyMine(false)}>כל הצוות</button></div>` : null}
+      <div class="weeknav">
+        <button class="iconbtn" onClick=${()=>setOffset(offset-1)} aria-label="שבוע קודם"><${Ic} n="right"/></button>
+        <button class="lbl" onClick=${()=>setOffset(0)} title="חזרה לשבוע הנוכחי"><span class="num">${dm(addDays(ws,6))} – ${dm(ws)}</span></button>
+        <button class="iconbtn" onClick=${()=>setOffset(offset+1)} aria-label="שבוע הבא"><${Ic} n="left"/></button>
+      </div>
+    </${PageHead}>
+    ${s.isMgr && html`<div class="toolbar">
+      <button class="btn sm" onClick=${()=>setTool('auto')}><${Ic} n="star" s=${15}/>מילוי אוטומטי</button>
+      <button class="btn sm out" onClick=${()=>setTool('copy')} disabled=${!shifts.length}><${Ic} n="cal" s=${15}/>העתקה לשבוע הבא</button>
+      <button class="btn sm out" onClick=${()=>setTool('publish')} disabled=${!shifts.length}><${Ic} n="send" s=${15}/>שליחת הסידור לצוות</button>
+      ${S.weeks[wid]?.publishedAt ? html`<span class="muted small">נשלח לצוות ${dm(new Date(S.weeks[wid].publishedAt))} ${pad(new Date(S.weeks[wid].publishedAt).getHours())}:${pad(new Date(S.weeks[wid].publishedAt).getMinutes())}</span>` : shifts.length ? html`<span class="muted small">עוד לא נשלח לצוות</span>` : null}
+    </div>`}
+    ${undo && undo.wid===wid && html`<div class="banner"><span>${undo.label}</span><span class="row">
+      <button class="btn sm out" onClick=${()=>{ const u = undo; setUndo(null); updateWeek(u.wid, () => u.shifts).then(()=>toast('השינוי בוטל')).catch(()=>{}); }}>ביטול השינוי</button>
+      <button class="btn sm ghost" onClick=${()=>setUndo(null)}>סגירה</button></span></div>`}
+    ${s.isMgr && !shifts.length && html`<div class="note" style="margin-bottom:14px">אין עדיין משמרות בשבוע הזה. חזרו לשבוע הקודם ולחצו "העתקה לשבוע הבא", או הוסיפו משמרות עם + בכל יום.</div>`}
+
+    <div class=${'sched'+(s.isMgr?'':' solo')}>
+      ${s.isMgr && html`<aside class="card roster">
+        <div style="font-weight:700;color:var(--head);margin-bottom:2px">עובדים</div>
+        <div class="muted small" style="margin-bottom:10px">שעות השבוע / מכסה. אדום = מעל המכסה. מסגרת כתומה על שם במשמרת = מחוץ לזמינות או משמרת חופפת. גררו אל שורת "אחראי/ת" כדי לקבוע אחראי משמרת.</div>
+        ${team.length===0 ? html`<div class="muted small">עוד אין עובדים. הוסיפו בדף "עובדים".</div>` : html`<div class="roster-list">
+          ${roster.map((e,i) => html`${i===0 && e.isLead ? html`<div class="roster-sep">אחראי משמרת</div>` : null}${i>0 && roster[i-1].isLead && !e.isLead ? html`<div class="roster-sep">צוות</div>` : null}<button class=${'rchip'+(sel===e.id?' sel':'')} draggable="true"
+              onDragStart=${ev=>{ ev.dataTransfer.setData(DRAG, JSON.stringify({emp:e.id})); ev.dataTransfer.effectAllowed='copyMove'; }}
+              onClick=${()=>setSel(sel===e.id?null:e.id)} aria-pressed=${sel===e.id}>
+            <span class="cdot" style=${{background:e.color}}></span><span>${e.name}</span>${e.isLead ? html`<span class="star" title="אחראי/ת משמרת"><${Ic} n="star" s=${13}/></span>` : null}
+            <span class=${'h'+(e.maxHours && (hrs[e.id]||0) > Number(e.maxHours) ? ' over' : '')} title=${e.maxHours && (hrs[e.id]||0) > Number(e.maxHours) ? 'מעל מכסת השעות השבועית' : ''}>${fh(hrs[e.id]||0)}${e.maxHours ? '/'+fh(Number(e.maxHours)) : ''} ש'</span></button>`)}
+        </div>`}
+      </aside>`}
+
+      <div class="days">
+        ${days.map(d => { const list = visible.filter(x=>x.date===d); const dd = parse(d);
+          return html`<section class=${'day'+(d===today?' today':'')} aria-label=${'יום '+WEEKDAYS[dd.getDay()]}>
+            <div class="day-h"><div><b>${WEEKDAYS[dd.getDay()]}</b><div class="muted small">${dm(dd)}</div></div>
+              ${s.isMgr && html`<button class="iconbtn" style="width:30px;height:30px" onClick=${()=>setEdit({date:d})} aria-label="הוספת משמרת"><${Ic} n="plus" s=${17}/></button>`}</div>
+            <div class="day-b">
+              ${list.length===0 && html`<div class="muted small" style="text-align:center;padding:12px 0">אין משמרות</div>`}
+              ${list.map(x => { const as = x.assignees||[]; const isMine = emp && as.includes(emp.id);
+                const iss = s.isMgr ? Object.fromEntries(as.map(a => [a, issuesFor(a, x, shifts)])) : {};
+                const need = needOf(x), future = x.date>=today;
+                return html`<div class=${'shift'+(s.isMgr && future && as.length<need?' unstaffed':'')+(drop===x.id?' drop':'')+(!s.isMgr && isMine?' mine':'')}
+                    onDragOver=${s.isMgr ? (e=>{ e.preventDefault(); if(drop!==x.id) setDrop(x.id); }) : null}
+                    onDragLeave=${s.isMgr ? (()=>setDrop(null)) : null}
+                    onDrop=${s.isMgr ? (e=>onDrop(e,x)) : null}>
+                  <div class="shift-t"><div><b>${x.title}</b>${s.isMgr ? html` <span class=${'need'+(!future?'':as.length<need?' short':' ok')} title=${`משובצים ${as.length} מתוך ${need} נדרשים`}>${as.length}/${need}</span>` : null}<div class="shift-time"><span class="num">${x.start}–${x.end}</span></div><div class="shift-hrs">${fh(hours(x.start,x.end))} שעות</div></div>
+                    ${s.isMgr && html`<button class="iconbtn" style="width:26px;height:26px" onClick=${()=>setEdit({date:d, shift:x})} aria-label="עריכת משמרת"><${Ic} n="pencil" s=${14}/></button>`}</div>
+                  ${x.notes && html`<div class="muted small" style="margin-top:4px">${x.notes}</div>`}
+                  ${(() => { const ts = taskState(x); if(!ts.total || x.date > today) return null; return html`<button class=${'tchip '+(ts.done===ts.total?'ok':ts.done?'part':'')} style="margin-top:6px;border:0;cursor:pointer" onClick=${()=>{ taskDay.value = x.date; go('tasks'); }} title="משימות המשמרת">✓ ${ts.done}/${ts.total} משימות</button>`; })()}
+                  ${(s.isMgr || x.lead) && html`<div class=${'lead-slot'+(dropLead===x.id?' drop':'')+(s.isMgr && !x.lead && x.date>=today?' missing':'')}
+                      onDragOver=${s.isMgr ? (e=>{ e.preventDefault(); e.stopPropagation(); if(dropLead!==x.id) setDropLead(x.id); if(drop) setDrop(null); }) : null}
+                      onDragLeave=${s.isMgr ? (()=>setDropLead(null)) : null}
+                      onDrop=${s.isMgr ? (e=>onDropLead(e,x)) : null}>
+                    <span class="lead-lbl"><${Ic} n="star" s=${12}/>אחראי/ת</span>
+                    ${x.lead ? chip(x, x.lead, iss)
+                      : s.isMgr && sel ? html`<button class="assign-here" onClick=${()=>setLead(x, sel)}>+ ${empName(sel).split(' ')[0]}</button>`
+                      : html`<span class="muted small">${x.date>=today ? 'חסר/ה' : '—'}</span>`}
+                  </div>`}
+                  <div class="chips">
+                    ${as.filter(a=>a!==x.lead).map(a => chip(x, a, iss))}
+                    ${s.isMgr && sel && !as.includes(sel) && html`<button class="assign-here" onClick=${()=>assign(x, sel)}>+ שבץ כאן</button>`}
+                    ${!s.isMgr && !as.length && html`<span class="muted small">לא מאויש</span>`}
+                  </div>
+                  ${s.isMgr && as.some(a=>iss[a].length) ? html`<div class="shift-warn">${['מחוץ לזמינות','משמרת חופפת'].map(k => { const who = as.filter(a=>iss[a].includes(k)).map(a=>empName(a).split(' ')[0]); return who.length ? html`<div>⚠ ${k}: ${who.join(', ')}</div>` : null; })}</div>` : null}
+                </div>`; })}
+            </div></section>`; })}
+      </div>
+    </div>
+    ${edit && html`<${ShiftDialog} key=${edit.shift?.id||edit.date} date=${edit.date} shift=${edit.shift} onClose=${()=>setEdit(null)}/>`}
+    ${tool==='auto' && html`<${AutoFillDialog} wid=${wid} onClose=${()=>setTool(null)} onApplied=${u=>{ setTool(null); setUndo(u); }}/>`}
+    ${tool==='copy' && html`<${CopyWeekDialog} wid=${wid} onClose=${()=>setTool(null)} onDone=${()=>{ setTool(null); setOffset(offset+1); }}/>`}
+    ${tool==='publish' && html`<${PublishDialog} wid=${wid} onClose=${()=>setTool(null)}/>`}
+  </div>`;
+}
+function AutoFillDialog({wid, onClose, onApplied}){
+  const [mode, setMode] = useState('fill');
+  const [busy, setBusy] = useState(false);
+  const plan = useMemo(() => planWeek(wid, mode), [wid, mode]);
+  const ws = parse(wid);
+  const noAvail = teamList().filter(e => !(S.avail[empKey(e)]?.slots||[]).length).map(e=>e.name);
+  const apply = async () => {
+    setBusy(true);
+    const prev = clone(S.weeks[wid]?.shifts || []);
+    try {
+      await updateWeek(wid, () => plan.shifts);
+      onApplied({wid, shifts: prev, label: `המילוי האוטומטי שיבץ ${plan.added.length} אנשים${plan.removed ? ` והסיר ${plan.removed}` : ''}. העובדים יקבלו התראה כשתלחצו "שליחת הסידור לצוות".`});
+    } catch { setBusy(false); }
+  };
+  const byShift = {};
+  plan.added.forEach(a => (byShift[a.x.id] ??= {x:a.x, people:[]}).people.push(a));
+  return html`<${Modal} onClose=${onClose} wide>
+    <h2>מילוי אוטומטי</h2>
+    <p class="muted" style="margin:0 0 14px">שבוע ${dm(ws)}–${dm(addDays(ws,6))} · רק משמרות מהיום והלאה. המערכת שומרת על זמינות, מכסת שעות, משמרת אחת ביום לכל עובד, אחראי/ת בכל משמרת וחלוקה הוגנת של סופי שבוע.</p>
+    <div class="stack" style="gap:8px">
+      <label class=${'radio'+(mode==='fill'?' on':'')}><input type="radio" name="am" checked=${mode==='fill'} onChange=${()=>setMode('fill')}/><span><b>השלמת חוסרים</b><br/><span class="muted small">השיבוצים הקיימים נשארים, ממלאים רק מקומות פנויים</span></span></label>
+      <label class=${'radio'+(mode==='rebuild'?' on':'')}><input type="radio" name="am" checked=${mode==='rebuild'} onChange=${()=>setMode('rebuild')}/><span><b>בנייה מחדש</b><br/><span class="muted small">מנקה את השיבוצים מהיום והלאה ובונה סידור חדש</span></span></label>
+    </div>
+    <h3 style="font-size:15px;margin:16px 0 8px">${plan.added.length ? `ישובצו ${plan.added.length} אנשים${plan.removed ? `, יוסרו ${plan.removed}` : ''}` : plan.removed ? `יוסרו ${plan.removed} שיבוצים שלא עומדים בכללים (מחוץ לזמינות, כפל ביום או מעל המכסה)` : 'אין את מי להוסיף'}</h3>
+    ${plan.added.length ? html`<div class="plan-list">${Object.values(byShift).map(g => html`<div><b>${WEEKDAYS[parse(g.x.date).getDay()]} ${dm(g.x.date)} · ${g.x.title}:</b> ${g.people.map(p => (p.lead ? '★ ' : '') + empName(p.a)).join(', ')}</div>`)}</div>` : null}
+    ${plan.short.length ? html`<div class="note" style="margin-top:12px;background:var(--warn-soft);color:var(--fg)"><b style="color:var(--warn)">לא נמצאו מספיק אנשים:</b> ${plan.short.map(sh => `${WEEKDAYS[parse(sh.x.date).getDay()]} ${sh.x.title} (${[sh.miss ? `חסרים ${sh.miss}` : '', sh.noLead ? 'בלי אחראי/ת' : ''].filter(Boolean).join(', ')})`).join(' · ')}</div>` : null}
+    ${noAvail.length ? html`<p class="muted small" style="margin:10px 0 0">לא שובצו כי לא הגישו זמינות: ${noAvail.join(', ')}</p>` : null}
+    <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy || (!plan.added.length && !plan.removed)} onClick=${apply}>החלת הסידור</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
+  </${Modal}>`;
+}
+function CopyWeekDialog({wid, onClose, onDone}){
+  const [withPeople, setWithPeople] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const to = iso(addDays(parse(wid),7));
+  const src = S.weeks[wid]?.shifts || [], existing = S.weeks[to]?.shifts || [];
+  const go2 = async () => { setBusy(true); try { await copyWeek(wid, withPeople); toast('השבוע הועתק'); onDone(); } catch { setBusy(false); } };
+  return html`<${Modal} onClose=${onClose}>
+    <h2>העתקה לשבוע הבא</h2>
+    <p class="muted" style="margin:0 0 14px">${src.length} משמרות משבוע ${dm(parse(wid))} יועתקו לשבוע ${dm(parse(to))}–${dm(addDays(parse(to),6))}.</p>
+    <div class="stack" style="gap:8px">
+      <label class=${'radio'+(withPeople?' on':'')}><input type="radio" name="cw" checked=${withPeople} onChange=${()=>setWithPeople(true)}/><span><b>משמרות ושיבוצים</b><br/><span class="muted small">אותם אנשים ואותם אחראים, כמו השבוע</span></span></label>
+      <label class=${'radio'+(!withPeople?' on':'')}><input type="radio" name="cw" checked=${!withPeople} onChange=${()=>setWithPeople(false)}/><span><b>רק המשמרות</b><br/><span class="muted small">שעות ומספר אנשים נדרש, בלי שיבוצים (אפשר אחר כך "מילוי אוטומטי")</span></span></label>
+    </div>
+    ${existing.length ? html`<div class="err" style="margin-top:12px">בשבוע הבא כבר יש ${existing.length} משמרות. ההעתקה תחליף אותן.</div>` : null}
+    <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy} onClick=${go2}>העתקה</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
+  </${Modal}>`;
+}
+function PublishDialog({wid, onClose}){
+  const [busy, setBusy] = useState(false);
+  const linked = teamList().filter(e => e.userId);
+  const w = weekWarnings(wid);
+  const send = async () => { setBusy(true); try { const n = await publishWeek(wid); toast(n ? `הסידור נשלח ל-${n} עובדים` : 'הסידור סומן כפורסם. אף עובד עוד לא מחובר לאפליקציה.'); onClose(); } catch { setBusy(false); } };
+  return html`<${Modal} onClose=${onClose}>
+    <h2>שליחת הסידור לצוות</h2>
+    <p class="muted" style="margin:0 0 12px">כל עובד מחובר יקבל התראה עם מספר המשמרות והשעות שלו בשבוע ${dm(parse(wid))}–${dm(addDays(parse(wid),6))}.</p>
+    <div class="note">${linked.length ? `יישלח ל-${linked.length} עובדים מחוברים.` : 'אף עובד עוד לא מחובר לאפליקציה, כך שאין למי לשלוח. הסידור יסומן כפורסם.'}
+      ${teamList().length > linked.length ? ` ${teamList().length - linked.length} עובדים לא מחוברים ולא יקבלו התראה.` : ''}</div>
+    ${(w.short || w.noLead) ? html`<div class="err" style="margin-top:10px">שימו לב: ${[w.short ? `חסרים ${w.short} אנשים` : '', w.noLead ? `${w.noLead} משמרות בלי אחראי/ת` : ''].filter(Boolean).join(', ')}.</div>` : null}
+    <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy} onClick=${send}><${Ic} n="send" s=${15}/>שליחה</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
+  </${Modal}>`;
+}
+function ShiftDialog({date, shift, onClose}){
+  const [f, setF] = useState({title:shift?.title||'בוקר', start:shift?.start||'07:00', end:shift?.end||'15:00', notes:shift?.notes||'', date:shift?.date||date, need: shift ? needOf(shift) : DEFAULT_NEED});
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const set = k => e => setF({...f, [k]:e.target.value});
+  const save = async e => {
+    e.preventDefault();
+    if(!f.date) return setErr('בחרו תאריך');
+    if(f.end <= f.start) return setErr('שעת הסיום חייבת להיות אחרי שעת ההתחלה');
+    setBusy(true);
+    const need = Math.max(1, Math.min(20, Math.round(Number(f.need)||DEFAULT_NEED)));
+    const row = {title:f.title.trim()||'משמרת', start:f.start, end:f.end, notes:f.notes.trim(), date:f.date, need};
+    const newWid = weekId(f.date);
+    try {
+      if(shift){
+        const oldWid = weekId(shift.date);
+        if(oldWid===newWid) await updateWeek(newWid, l => l.map(x => x.id===shift.id ? {...x, ...row} : x));
+        else { await updateWeek(oldWid, l => l.filter(x=>x.id!==shift.id)); await updateWeek(newWid, l => [...l, {...shift, ...row}]); }
+      } else await updateWeek(newWid, l => [...l, {...row, id:uid(), assignees:[], lead:null}]);
+      onClose();
+    } catch { setBusy(false); }
+  };
+  const remove = async () => { setBusy(true); try { await updateWeek(weekId(shift.date), l => l.filter(x=>x.id!==shift.id)); onClose(); } catch { setBusy(false); } };
+  const d = f.date ? parse(f.date) : parse(date);
+  return html`<${Modal} onClose=${onClose}>
+    <h2>${shift ? 'עריכת משמרת' : 'משמרת חדשה'}</h2>
+    <p class="muted" style="margin:0 0 16px">יום ${WEEKDAYS[d.getDay()]}, ${dm(d)}</p>
+    <form class="stack" style="gap:14px" onSubmit=${save}>
+      ${!shift && html`<div class="row">${PRESETS.map(p => html`<button type="button" class=${'btn sm '+(f.title===p.title&&f.start===p.start?'':'out')} onClick=${()=>setF({...f, title:p.title, start:p.start, end:p.end})}>${p.title} <span class="num">${p.start}–${p.end}</span></button>`)}</div>`}
+      <label class="f">שם המשמרת<input class="i" id="sh-title" value=${f.title} onInput=${set('title')}/></label>
+      <div class="fgrid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+        <label class="f">תאריך<input class="i" id="sh-date" type="date" value=${f.date} onInput=${set('date')} required/></label>
+        <label class="f">התחלה<input class="i" id="sh-start" type="time" value=${f.start} onInput=${set('start')} required/></label>
+        <label class="f">סיום<input class="i" id="sh-end" type="time" value=${f.end} onInput=${set('end')} required/></label>
+        <label class="f">אנשים נדרשים<input class="i" id="sh-need" type="number" min="1" max="20" value=${f.need} onInput=${set('need')} required/></label>
+      </div>
+      <label class="f">הערות<textarea class="i" id="sh-notes" value=${f.notes} onInput=${set('notes')} placeholder="לא חובה"></textarea></label>
+      ${err && html`<div class="err">${err}</div>`}
+      <div class="row" style="justify-content:space-between">
+        <button class="btn" type="submit" disabled=${busy}>${shift ? 'שמירה' : 'הוספת משמרת'}</button>
+        ${shift && html`<${ConfirmBtn} label="מחיקת המשמרת" confirmLabel="למחוק? לחצו שוב" icon="trash" cls="btn sm textdanger" onConfirm=${remove}/>`}
+      </div>
+    </form></${Modal}>`;
+}
+
+/* ---------------- tasks page ---------------- */
+const taskDay = { value:null };
+function MyTodayTasks({emp}){
+  const today = iso(new Date());
+  const list = allShifts().filter(x => x.date===today && (x.assignees||[]).includes(emp.id) && tasksOf(x).length);
+  if(!list.length) return null;
+  return html`<div class="card" style="margin-top:16px"><div class="card-h"><div><h2>המשימות שלי היום</h2><p>${list.some(x=>x.lead===emp.id) ? 'את/ה אחראי/ת: מסמנים כל משימה כשהיא בוצעה' : 'המשימות שהוטלו עליך מסומנות'}</p></div>
+    <button class="btn sm out" onClick=${()=>go('tasks')}><${Ic} n="list" s=${15}/>לכל המשימות</button></div>
+    <div class="card-b">${list.map(x => html`<${TaskList} x=${x} compact/>`)}</div></div>`;
+}
+function TaskList({x, compact}){
+  const s = useStore();
+  const ts = taskState(x);
+  const me = myEmp();
+  const [text, setText] = useState('');
+  const [to, setTo] = useState('');
+  const add = async e => {
+    e.preventDefault(); const t = text.trim(); if(!t) return;
+    try {
+      await updateWeek(x.week || weekId(x.date), l => l.map(y => y.id===x.id ? {...y, extraTasks:[...(y.extraTasks||[]), {id:uid(), text:t, to: to || null}]} : y));
+      if(to) notify(empById(to), `משימה חדשה במשמרת ${shiftLabel(x)}: ${t}`, 'tasks');
+      setText(''); setTo('');
+    } catch {}
+  };
+  const del = t => updateWeek(x.week || weekId(x.date), l => l.map(y => y.id===x.id ? {...y, extraTasks:(y.extraTasks||[]).filter(z => z.id!==t.id)} : y)).catch(()=>{});
+  const pct = ts.total ? Math.round(ts.done/ts.total*100) : 0;
+  return html`<div style=${{marginBottom: compact ? '6px' : '0'}}>
+    <div class="row" style="flex-wrap:nowrap"><b style="white-space:nowrap">${x.title} <span class="muted small num">${x.start}–${x.end}</span></b>
+      <div class="prog"><i style=${{width:pct+'%'}}></i></div><span class="small num" style="white-space:nowrap">${ts.done}/${ts.total}</span></div>
+    ${!compact && html`<div class="muted small" style="margin-top:2px">${x.lead ? '★ אחראי/ת: '+empName(x.lead) : 'אין אחראי/ת'}${(x.assignees||[]).length ? ' · '+(x.assignees||[]).filter(a=>a!==x.lead).map(a=>empName(a).split(' ')[0]).join(', ') : ''}</div>`}
+    ${ts.total===0 ? html`<div class="muted small" style="padding:8px 0">אין משימות למשמרת הזו${s.isMgr ? '. הוסיפו למטה או הגדירו תבנית.' : ''}</div>` : html`<div class="tasks">${ts.tasks.map(t => { const st = ts.st[t.id]; const done = !!st?.done; const can = canTick(x, t);
+      return html`<label class=${'task'+(done?' done':'')}>
+        <input type="checkbox" checked=${done} disabled=${!can} onChange=${e=>tickTask(x, t, e.target.checked).catch(()=>{})} aria-label=${t.text}/>
+        <span class="tt"><span class="txt">${t.text}</span>${t.to ? html`<span class=${'to'+(me && t.to===me.id ? ' me' : '')}>${me && t.to===me.id ? 'שלך' : empName(t.to).split(' ')[0]}</span>` : null}
+          ${st?.done ? html`<div class="meta">בוצע ${st.by ? 'ע"י '+empName(st.by).split(' ')[0] : 'ע"י המנהל'} · ${pad(new Date(st.at).getHours())}:${pad(new Date(st.at).getMinutes())}</div>` : null}</span>
+        ${s.isMgr && !t.tpl ? html`<button type="button" class="iconbtn" style="width:26px;height:26px" onClick=${e=>{ e.preventDefault(); del(t); }} aria-label="מחיקת משימה"><${Ic} n="x" s=${13}/></button>` : null}
+      </label>`; })}</div>`}
+    ${s.isMgr && !compact && html`<form class="row" style="flex-wrap:nowrap;margin-top:6px" onSubmit=${add}>
+      <input class="i" id=${'nt-'+x.id} style="height:34px" placeholder="משימה חד-פעמית למשמרת הזו…" value=${text} onInput=${e=>setText(e.target.value)}/>
+      <select class="i" id=${'nto-'+x.id} style="height:34px;width:auto" value=${to} onChange=${e=>setTo(e.target.value)}><option value="">לכל המשמרת</option>${(x.assignees||[]).map(a => html`<option value=${a}>${empName(a)}</option>`)}</select>
+      <button class="btn sm" type="submit" disabled=${!text.trim()}><${Ic} n="plus" s=${14}/>הוספה</button></form>`}
+  </div>`;
+}
+function Tasks(){
+  const s = useStore();
+  const emp = myEmp();
+  const [day, setDay] = useState(taskDay.value || iso(new Date()));
+  const [tab, setTab] = useState('day');
+  useEffect(()=>{ taskDay.value = null; },[]);
+  const today = iso(new Date());
+  let list = allShifts().filter(x => x.date===day);
+  if(!s.isMgr) list = list.filter(x => (x.assignees||[]).includes(emp?.id));
+  const next = !s.isMgr && emp ? allShifts().find(x => x.date > day && (x.assignees||[]).includes(emp.id)) : null;
+  const d = parse(day);
+  const label = day===today ? 'היום' : day===iso(addDays(new Date(),-1)) ? 'אתמול' : day===iso(addDays(new Date(),1)) ? 'מחר' : `יום ${WEEKDAYS[d.getDay()]}`;
+  return html`<div>
+    <${PageHead} title="משימות משמרת" desc=${s.isMgr ? 'רשימת משימות קבועה לכל סוג משמרת, ועוד משימות חד-פעמיות. אחראי/ת המשמרת מסמנ/ת מה בוצע.' : isLeadEmp(emp) ? 'במשמרות שאת/ה אחראי/ת עליהן מסמנים כל משימה שבוצעה' : 'המשימות במשמרות שלך. משימה שהוטלה עליך אפשר לסמן בעצמך.'}>
+      ${s.isMgr && html`<div class="seg"><button class=${tab==='day'?'on':''} onClick=${()=>setTab('day')}>לפי יום</button><button class=${tab==='tpl'?'on':''} onClick=${()=>setTab('tpl')}>תבניות</button></div>`}
+      ${tab==='day' && html`<div class="weeknav"><button class="iconbtn" onClick=${()=>setDay(iso(addDays(d,-1)))} aria-label="יום קודם"><${Ic} n="right"/></button>
+        <button class="lbl" onClick=${()=>setDay(today)}>${label} <span class="num muted">${dm(d)}</span></button>
+        <button class="iconbtn" onClick=${()=>setDay(iso(addDays(d,1)))} aria-label="יום הבא"><${Ic} n="left"/></button></div>`}
+    </${PageHead}>
+    ${tab==='tpl' ? html`<${TaskTemplates}/>` : list.length===0 ? html`<${Empty}>${s.isMgr ? 'אין משמרות ביום הזה' : 'אין לך משמרת ביום הזה'}${next ? html`<div style="margin-top:10px"><button class="btn sm out" onClick=${()=>setDay(next.date)}>למשמרת הבאה שלך: ${WEEKDAYS[parse(next.date).getDay()]} ${dm(next.date)}</button></div>` : null}</${Empty}>`
+      : html`<div class="grid g2">${list.map(x => html`<div class="card" style="padding:16px"><${TaskList} x=${x}/></div>`)}</div>`}
+  </div>`;
+}
+function TaskTemplates(){
+  const s = useStore();
+  const tpl = s.taskTpl.templates || {};
+  const titles = [...new Set(['בוקר','ערב', ...Object.keys(tpl), ...allShifts().map(x=>x.title)])];
+  const [drafts, setDrafts] = useState({});
+  const save = next => setDoc('meta/tasks', {...(S.taskTpl||{}), templates: next});
+  const add = (title, e) => { e.preventDefault(); const t = (drafts[title]||'').trim(); if(!t) return;
+    const next = clone(tpl); next[title] = [...(next[title]||[]), {id: uid(), text: t}];
+    save(next).then(()=>setDrafts({...drafts, [title]:''})).catch(()=>{}); };
+  const del = (title, id) => { const next = clone(tpl); next[title] = (next[title]||[]).filter(t => t.id!==id); save(next).catch(()=>{}); };
+  return html`<div class="grid g2">${titles.map(title => html`<div class="card" style="padding:16px">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:17px">משמרת ${title}</h2><span class="muted small">${(tpl[title]||[]).length} משימות</span></div>
+    <div class="tpl-list">${(tpl[title]||[]).map(t => html`<div class="tpl-item"><span>${t.text}</span><button class="iconbtn" style="width:26px;height:26px" onClick=${()=>del(title, t.id)} aria-label="מחיקה"><${Ic} n="x" s=${13}/></button></div>`)}
+      ${!(tpl[title]||[]).length && html`<div class="muted small">אין עדיין משימות קבועות</div>`}</div>
+    <form class="row" style="flex-wrap:nowrap;margin-top:10px" onSubmit=${e=>add(title, e)}><input class="i" id=${'tp-'+title} style="height:34px" placeholder="משימה קבועה חדשה…" value=${drafts[title]||''} onInput=${e=>setDrafts({...drafts, [title]: e.target.value})}/><button class="btn sm" type="submit"><${Ic} n="plus" s=${14}/>הוספה</button></form>
+  </div>`)}</div>
+  <p class="muted small" style="margin-top:10px">שינוי בתבנית חל על כל המשמרות עם אותו שם, גם על משמרות שכבר עברו.</p>`;
+}
+
+/* ---------------- availability ---------------- */
+function Availability(){
+  const s = useStore();
+  const emp = myEmp();
+  const [tab, setTab] = useState(s.isMgr ? 'team' : 'mine');
+  const myKey = s.isMgr ? null : meKey();
+  return html`<div>
+    <${PageHead} title="זמינות" desc=${s.isMgr ? 'מתי כל אחד מהצוות יכול לעבוד' : 'סמנו באילו ימים ושעות אתם יכולים לעבוד בכל שבוע'}/>
+    ${s.isMgr ? html`<${TeamAvailability}/>` : (emp || myKey) ? html`<${MyAvailability} k=${myKey}/>` : null}
+  </div>`;
+}
+function MyAvailability({k}){
+  const s = useStore();
+  const slots = (s.avail[k]?.slots || []).slice().sort((a,b)=>a.weekday-b.weekday || a.start.localeCompare(b.start));
+  const [f, setF] = useState({weekday:0, start:'07:00', end:'15:00'});
+  const [err, setErr] = useState('');
+  const save = next => setDoc('avail/'+k, {slots: next});
+  const add = async e => {
+    e.preventDefault();
+    if(f.end <= f.start) return setErr('שעת הסיום חייבת להיות אחרי שעת ההתחלה');
+    setErr('');
+    await save([...clone(slots), {id:uid(), weekday:Number(f.weekday), start:f.start, end:f.end, status:'pending'}]).catch(()=>{});
+  };
+  const del = id => save(clone(slots).filter(x=>x.id!==id)).catch(()=>{});
+  return html`<div class="grid side">
+    <div class="card"><div class="card-h"><div><h2>הזמינות השבועית שלי</h2><p>זמינות חדשה מוגשת למנהל ומסומנת "ממתין לאישור".</p></div></div>
+      <div class="card-b stack">
+        ${WEEKDAYS.map((n,i) => { const ds = slots.filter(x=>x.weekday===i);
+          return html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;background:var(--bg)">
+            <b style="width:56px;color:var(--head)">${n}</b>
+            ${ds.length===0 ? html`<span class="muted small">לא זמין/ה</span>` : ds.map(x => html`<span class="row" style="gap:6px;background:var(--muted);border-radius:99px;padding:3px 4px 3px 12px">
+              <b class="num small">${x.start}–${x.end}</b><${Pill} status=${x.status}/>
+              <button class="iconbtn" style="width:26px;height:26px" onClick=${()=>del(x.id)} aria-label="מחיקה"><${Ic} n="trash" s=${14}/></button></span>`)}
+          </div>`; })}
+      </div></div>
+    <div class="card" style="align-self:start"><div class="card-h"><h2>הוספת זמינות</h2></div>
+      <form class="card-b stack" style="gap:14px" onSubmit=${add}>
+        <label class="f">יום<select class="i" id="av-day" value=${f.weekday} onChange=${e=>setF({...f, weekday:e.target.value})}>${WEEKDAYS.map((n,i)=>html`<option value=${i}>${n}</option>`)}</select></label>
+        <div class="fgrid">
+          <label class="f">משעה<input class="i" id="av-start" type="time" value=${f.start} onInput=${e=>setF({...f, start:e.target.value})} required/></label>
+          <label class="f">עד שעה<input class="i" id="av-end" type="time" value=${f.end} onInput=${e=>setF({...f, end:e.target.value})} required/></label>
+        </div>
+        ${err && html`<div class="err">${err}</div>`}
+        <button class="btn" type="submit"><${Ic} n="plus" s=${16}/>הוספה</button>
+      </form></div>
+  </div>`;
+}
+function PendingAvailability(){
+  const pend = pendingSlots().sort((a,b)=>a.emp.name.localeCompare(b.emp.name,'he') || a.weekday-b.weekday);
+  const [busy, setBusy] = useState(false);
+  const act = async (items, status) => {
+    setBusy(true);
+    const byKey = {};
+    items.forEach(x => (byKey[x.key] ??= []).push(x.id));
+    try { for(const [k, ids] of Object.entries(byKey)) await setSlotStatus(k, ids, status); toast(status==='approved' ? 'הזמינות אושרה' : 'הזמינות נדחתה'); } catch {}
+    setBusy(false);
+  };
+  return html`<div class="card" style="margin-bottom:16px;border-color:${pend.length ? 'var(--warn)' : 'var(--line)'}">
+    <div class="card-h"><div><h2>ממתינות לאישור (${pend.length})</h2><p>העובד מקבל התראה כשמאשרים או דוחים</p></div>
+      ${pend.length > 1 && html`<button class="btn sm sage" disabled=${busy} onClick=${()=>act(pend,'approved')}><${Ic} n="check" s=${15}/>אישור הכל</button>`}</div>
+    <div class="card-b stack">${pend.length===0 ? html`<${Empty}>אין זמינות שממתינה לאישור</${Empty}>` : pend.map(x => html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;background:var(--bg)">
+      <span class="cdot" style=${{background:x.emp.color}}></span><b style="min-width:110px">${x.emp.name}</b>
+      <span>יום ${WEEKDAYS[x.weekday]}</span><b class="num">${x.start}–${x.end}</b>
+      <span style="flex:1"></span>
+      <button class="btn sm sage" disabled=${busy} onClick=${()=>act([x],'approved')}><${Ic} n="check" s=${15}/>אישור</button>
+      <button class="btn sm out" disabled=${busy} onClick=${()=>act([x],'rejected')}><${Ic} n="x" s=${15}/>דחייה</button>
+    </div>`)}</div></div>`;
+}
+function TeamAvailability(){
+  const s = useStore();
+  const team = teamList();
+  const [open, setOpen] = useState(null);
+  if(!team.length) return html`<${Empty}>עוד אין עובדים בצוות</${Empty}>`;
+  const change = (key, id, status) => { setOpen(null); setSlotStatus(key, [id], status).catch(()=>{}); };
+  return html`<${PendingAvailability}/><div class="card"><div class="card-h"><div><h2>זמינות הצוות</h2><p>לחצו על משבצת כדי לשנות את הסטטוס שלה</p></div></div><div class="tbl-wrap"><table class="t" style="min-width:820px">
+    <thead><tr><th>עובד</th>${WEEKDAYS.map(d=>html`<th>${d}</th>`)}</tr></thead>
+    <tbody>${team.map(e => { const sl = s.avail[empKey(e)]?.slots || [];
+      return html`<tr><td><span class="row" style="flex-wrap:nowrap"><span class="cdot" style=${{background:e.color}}></span><b>${e.name}</b></span></td>
+        ${WEEKDAYS.map((_,i) => html`<td style="vertical-align:top"><div class="stack" style="gap:4px">${sl.filter(x=>x.weekday===i).map(x => html`<span style="display:inline-flex;align-items:center">
+          <button class=${'pill click p-'+x.status} title=${STATUS[x.status]+' · לחצו לשינוי'} aria-expanded=${open===x.id} onClick=${()=>setOpen(open===x.id?null:x.id)}><span class="num">${x.start}–${x.end}</span></button>
+          ${open===x.id && html`<span class="slotbtns">
+            ${x.status!=='approved' && html`<button onClick=${()=>change(empKey(e),x.id,'approved')} title="אישור" aria-label="אישור"><${Ic} n="check" s=${12}/></button>`}
+            ${x.status!=='rejected' && html`<button onClick=${()=>change(empKey(e),x.id,'rejected')} title="דחייה" aria-label="דחייה"><${Ic} n="x" s=${12}/></button>`}</span>`}
+        </span>`)}</div></td>`)}</tr>`; })}
+    </tbody></table></div>
+    <div class="legend" style="padding:0 18px 14px"><span><i style="background:var(--sage-soft)"></i>אושר</span><span><i style="background:var(--warn-soft)"></i>ממתין לאישור</span><span><i style="background:var(--danger-soft)"></i>נדחה</span></div>
+  </div>`;
+}
+
+/* ---------------- swaps ---------------- */
+function allRequests(){
+  return Object.entries(S.swaps).flatMap(([k,d]) => (d.requests||[]).map(r => ({...r, owner:k}))).sort((a,b)=>b.createdAt-a.createdAt);
+}
+function SwapCard({r, actions}){
+  const sh = findShift(r.week, r.shiftId) || r.snapshot;
+  return html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;background:var(--bg);align-items:center">
+    <div style="flex:1;min-width:0">
+      <div class="row" style="font-weight:600"><span class="cdot" style=${{background:empColor(r.from)}}></span>${empName(r.from)}<span class="muted" style="display:grid"><${Ic} n="arrow" s=${15}/></span><span class="cdot" style=${{background:empColor(r.to)}}></span>${empName(r.to)}</div>
+      <div class="muted small" style="margin-top:2px">${shiftLabel(sh)}</div>
+      ${r.note && html`<div class="small" style="margin-top:4px">"${r.note}"</div>`}
+    </div>
+    <${Pill} status=${r.status}/>${actions}
+  </div>`;
+}
+function Swaps(){
+  const s = useStore();
+  const emp = myEmp();
+  const reqs = allRequests();
+  if(s.isMgr) return html`<div><${PageHead} title="החלפות משמרות" desc="אישור או דחייה של בקשות החלפה מהצוות. באישור, השיבוץ עובר אוטומטית למחליף."/><${SwapManager} reqs=${reqs}/></div>`;
+  if(!emp) return html`<div><${PageHead} title="החלפות משמרות"/><${Empty}>המנהל עוד לא חיבר את החשבון שלך לרשימת העובדים</${Empty}></div>`;
+  const mine = reqs.filter(r=>r.owner===meKey()), forMe = reqs.filter(r=>r.to===emp.id);
+  return html`<div>
+    <${PageHead} title="החלפות משמרות" desc="מבקשים להחליף משמרת? הבקשה תעבור לאישור המנהל"/>
+    <div class="grid side">
+      <div class="stack" style="gap:16px">
+        <div class="card"><div class="card-h"><h2>הבקשות שלי</h2></div><div class="card-b stack">
+          ${mine.length===0 ? html`<${Empty}>אין בקשות</${Empty}>` : mine.map(r => html`<${SwapCard} r=${r} actions=${r.status==='pending' ? html`<button class="btn sm ghost" onClick=${()=>cancelSwap(r)}>ביטול</button>` : null}/>`)}
+        </div></div>
+        <div class="card"><div class="card-h"><h2>ביקשו ממני להחליף</h2></div><div class="card-b stack">
+          ${forMe.length===0 ? html`<${Empty}>אין בקשות</${Empty}>` : forMe.map(r => html`<${SwapCard} r=${r}/>`)}
+        </div></div>
+      </div>
+      <${NewSwap} emp=${emp} reqs=${mine}/>
+    </div></div>`;
+}
+function cancelSwap(r){
+  const k = r.owner;
+  setDoc('swaps/'+k, {requests: clone(S.swaps[k]?.requests||[]).filter(x=>x.id!==r.id)}).catch(()=>{});
+}
+function NewSwap({emp, reqs}){
+  const s = useStore();
+  const [f, setF] = useState({key:'', to:'', note:''});
+  const [done, setDone] = useState(false);
+  const today = iso(new Date());
+  const pendingIds = new Set(reqs.filter(r=>r.status==='pending').map(r=>r.shiftId));
+  const options = allShifts().filter(x => x.date>=today && (x.assignees||[]).includes(emp.id) && !pendingIds.has(x.id));
+  const chosen = options.find(x => x.id===f.key);
+  const colleagues = teamList().filter(e => e.id!==emp.id && !(chosen && (chosen.assignees||[]).includes(e.id)));
+  const submit = async e => {
+    e.preventDefault();
+    if(!chosen || !f.to) return;
+    const req = {id:uid(), week:chosen.week, shiftId:chosen.id, from:emp.id, to:f.to, note:f.note.trim(), status:'pending', createdAt:Date.now(),
+      snapshot:{title:chosen.title, date:chosen.date, start:chosen.start, end:chosen.end}};
+    await setDoc('swaps/'+meKey(), {requests:[...clone(s.swaps[meKey()]?.requests||[]), req]}).then(()=>{ setF({key:'',to:'',note:''}); setDone(true); }).catch(()=>{});
+  };
+  return html`<div class="card" style="align-self:start"><div class="card-h"><div><h2>בקשת החלפה חדשה</h2><p>בחרו משמרת ואת מי שיחליף אתכם.</p></div></div>
+    <div class="card-b">${options.length===0 ? html`<${Empty}>אין לך משמרות קרובות שאפשר להחליף</${Empty}>` : html`
+      <form class="stack" style="gap:14px" onSubmit=${submit}>
+        <label class="f">המשמרת<select class="i" id="sw-shift" value=${f.key} onChange=${e=>{ setDone(false); setF({...f, key:e.target.value, to:''}); }} required>
+          <option value="">בחירת משמרת…</option>${options.map(x=>html`<option value=${x.id}>${shiftLabel(x)}</option>`)}</select></label>
+        <label class="f">מחליף/ה<select class="i" id="sw-to" value=${f.to} onChange=${e=>setF({...f, to:e.target.value})} disabled=${!chosen} required>
+          <option value="">בחירת עובד…</option>${(chosen && chosen.lead===emp.id ? colleagues.slice().sort((a,b)=>(b.isLead?1:0)-(a.isLead?1:0)) : colleagues).map(c=>html`<option value=${c.id}>${c.name}${c.isLead ? ' (אחראי/ת משמרת)' : ''}</option>`)}</select></label>
+        ${chosen && chosen.lead===emp.id && html`<div class="note">את/ה אחראי/ת המשמרת הזו. מי שיחליף אותך יהיה האחראי/ת שלה.</div>`}
+        <label class="f">הערה למנהל<textarea class="i" id="sw-note" value=${f.note} onInput=${e=>setF({...f, note:e.target.value})} placeholder="למשל: דיברתי עם עומר והוא מסכים"></textarea></label>
+        ${done && html`<div class="ok">הבקשה נשלחה למנהל</div>`}
+        <button class="btn" type="submit"><${Ic} n="swap" s=${16}/>שליחת בקשה</button>
+      </form>`}</div></div>`;
+}
+function SwapManager({reqs}){
+  const pending = reqs.filter(r=>r.status==='pending'), hist = reqs.filter(r=>r.status!=='pending');
+  const [busy, setBusy] = useState(null);
+  const resolve = async (r, approve) => {
+    setBusy(r.id);
+    try {
+      if(approve){
+        const sh = findShift(r.week, r.shiftId);
+        if(!sh){ toast('המשמרת נמחקה, אי אפשר לאשר את ההחלפה'); setBusy(null); return; }
+        if((sh.assignees||[]).includes(r.to)){ toast('העובד המחליף כבר משובץ למשמרת הזו'); setBusy(null); return; }
+        await updateWeek(r.week, l => l.map(x => x.id===r.shiftId ? {...x, assignees:(x.assignees||[]).filter(a=>a!==r.from).concat(r.to), lead: x.lead===r.from ? r.to : (x.lead||null)} : x));
+      }
+      await setDoc('swaps/'+r.owner, {requests: clone(S.swaps[r.owner]?.requests||[]).map(x => x.id===r.id ? {...x, status: approve?'approved':'rejected'} : x)});
+      notify(empById(r.from), approve ? 'בקשת ההחלפה שלך אושרה' : 'בקשת ההחלפה שלך נדחתה', 'swaps');
+      if(approve) notify(empById(r.to), `קיבלת משמרת בעקבות החלפה: ${shiftLabel(findShift(r.week, r.shiftId) || r.snapshot)}`, 'schedule');
+      toast(approve ? 'ההחלפה אושרה והלוח עודכן' : 'הבקשה נדחתה');
+    } catch {}
+    setBusy(null);
+  };
+  return html`<div class="stack" style="gap:16px">
+    <div class="card"><div class="card-h"><h2>ממתינות לאישור (${pending.length})</h2></div><div class="card-b stack">
+      ${pending.length===0 ? html`<${Empty}>אין בקשות ממתינות</${Empty}>` : pending.map(r => html`<${SwapCard} r=${r} actions=${html`<div class="row">
+        <button class="btn sm sage" disabled=${busy===r.id} onClick=${()=>resolve(r,true)}><${Ic} n="check" s=${15}/>אישור</button>
+        <button class="btn sm out" disabled=${busy===r.id} onClick=${()=>resolve(r,false)}><${Ic} n="x" s=${15}/>דחייה</button></div>`}/>`)}
+    </div></div>
+    ${hist.length>0 && html`<div class="card"><div class="card-h"><h2>היסטוריה</h2></div><div class="card-b stack">${hist.slice(0,30).map(r=>html`<${SwapCard} r=${r}/>`)}</div></div>`}
+  </div>`;
+}
+
+/* ---------------- messages ---------------- */
+const msgSel = { value:null };
+const msgTab = { value:null };
+function Messages(){
+  const s = useStore();
+  const [tab, setTab] = useState(msgTab.value || (msgSel.value ? 'private' : 'private'));
+  useEffect(()=>{ msgTab.value = null; },[]);
+  const bu = boardUnread();
+  const privUnread = s.isMgr ? teamList().reduce((a,e)=>{ const t=s.threads[empKey(e)]; return a + (t ? t.msgs.filter(m=>m.from==='emp' && m.at>(t.meta.mgrReadAt||0)).length : 0); },0) : 0;
+  return html`<div><${PageHead} title="הודעות" desc=${s.isMgr ? 'שיחות פרטיות עם העובדים, והודעות לצוות' : canPost() ? 'שיחה עם המנהל, והודעות שאת/ה שולח/ת לצוות' : 'שיחה עם המנהל, והודעות מאחראי המשמרת'}/>
+    <div class="seg" style="margin-bottom:14px" role="tablist">
+      <button role="tab" aria-selected=${tab==='private'} class=${tab==='private'?'on':''} onClick=${()=>setTab('private')}>${s.isMgr ? 'שיחות פרטיות' : 'שיחה עם המנהל'}${privUnread ? html`<span class="badge">${privUnread}</span>` : null}</button>
+      <button role="tab" aria-selected=${tab==='team'} class=${tab==='team'?'on':''} onClick=${()=>setTab('team')}>הודעות צוות${bu ? html`<span class="badge">${bu}</span>` : null}</button>
+    </div>
+    ${tab==='private' ? html`<${PrivateMessages}/>` : html`<${TeamBoard}/>`}
+  </div>`;
+}
+function PrivateMessages(){
+  const s = useStore();
+  const emp = myEmp();
+  if(!s.isMgr){
+    return html`<div class="card" style="overflow:hidden"><${Thread} k=${meKey()} who=${emp?.name || 'אני'}/></div>`;
+  }
+  const team = teamList();
+  const [sel, setSel] = useState(msgSel.value);
+  const unread = e => { const t = s.threads[empKey(e)]; return t ? t.msgs.filter(m=>m.from==='emp' && m.at>(t.meta.mgrReadAt||0)).length : 0; };
+  const last = e => { const t = s.threads[empKey(e)]; return t && t.msgs.length ? t.msgs[t.msgs.length-1] : null; };
+  const sorted = team.slice().sort((a,b)=>{ const ua=unread(a), ub=unread(b); if(!!ua!==!!ub) return ub-ua; return (last(b)?.at||0)-(last(a)?.at||0); });
+  const cur = team.find(e=>e.id===sel) || sorted[0];
+  useEffect(()=>{ msgSel.value = null; },[]);
+  return html`<div>
+    ${team.length===0 ? html`<${Empty}>עוד אין עובדים בצוות</${Empty}>` : html`<div class="card inbox">
+      <div class="threads">${sorted.map(e => { const u=unread(e), l=last(e);
+        return html`<button class=${'thread-item'+(cur&&cur.id===e.id?' on':'')} onClick=${()=>setSel(e.id)}>
+          <${Avatar} name=${e.name} color=${e.color}/>
+          <span class="txt"><span style=${{fontWeight:u?800:600}}>${e.name}</span><span class="muted small">${l ? l.body : 'אין הודעות'}</span></span>
+          ${u ? html`<span class="dot-count" style="position:static">${u}</span>` : null}</button>`; })}</div>
+      <div style="min-width:0">${cur && html`<div class="row" style="padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700"><span class="cdot" style=${{background:cur.color}}></span>${cur.name}
+        ${!cur.userId && html`<span class="pill p-muted" style="margin-inline-start:auto">אין לו/ה עדיין חשבון באפליקציה</span>`}</div>
+        <${Thread} key=${cur.id} k=${empKey(cur)} emp=${cur} who=${cur.name}/>`}</div>
+    </div>`}</div>`;
+}
+function TeamBoard(){
+  const s = useStore();
+  const posts = boardView();
+  const key = myBoardKey();
+  const seen = S.boardSeen[key] || 0;
+  const newest = posts.reduce((m,p) => Math.max(m, p.at, ...p.replies.map(r=>r.at)), 0);
+  const [seenAtOpen] = useState(seen);
+  useEffect(()=>{
+    if(S.previewAs || !key || !newest || newest <= seen) return;
+    const path = `board/${key}/state/seen`;
+    write(path, () => S.db.doc(path).set({at: Date.now()})).catch(()=>{});
+  },[newest, key]);
+  return html`<div class="stack" style="gap:14px">
+    ${canPost() ? html`<${Composer}/>` : html`<div class="note">כאן מופיעות הודעות מאחראי המשמרת ומהמנהל, לכל הצוות או אישית אליך. אפשר להגיב לכל הודעה.</div>`}
+    ${posts.length===0 ? html`<${Empty}>עוד אין הודעות צוות</${Empty}>` : posts.map(p => html`<${PostCard} key=${p.key+'/'+p.id} p=${p} fresh=${!p.mine && p.forMe && p.at > seenAtOpen}/>`)}
+  </div>`;
+}
+function Composer(){
+  const s = useStore();
+  const me = s.isMgr ? null : myEmp();
+  const today = iso(new Date());
+  const shifts = allShifts().filter(x => x.date>=today && (s.isMgr || x.lead===me?.id)).slice(0, 20);
+  const others = teamList().filter(e => !me || e.id!==me.id);
+  const [type, setType] = useState('all');
+  const [shiftId, setShiftId] = useState(shifts[0]?.id || '');
+  const [people, setPeople] = useState([]);
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
+  const chosenShift = shifts.find(x => x.id===shiftId);
+  const shiftPeople = chosenShift ? (chosenShift.assignees||[]).filter(a => !me || a!==me.id) : [];
+  const recipients = type==='all' ? others.map(e=>e.id) : type==='shift' ? shiftPeople : people;
+  const send = async e => {
+    e.preventDefault();
+    const text = body.trim(); if(!text) return;
+    if(type!=='all' && !recipients.length) return toast(type==='shift' ? 'אין עוד אנשים במשמרת הזו' : 'בחרו למי לשלוח');
+    setBusy(true);
+    const audience = type==='all' ? {type:'all', people:[]} : type==='shift'
+      ? {type:'shift', shiftId, shiftLabel:`${chosenShift.title} ${WEEKDAYS[parse(chosenShift.date).getDay()]} ${dm(chosenShift.date)}`, people: shiftPeople}
+      : {type:'people', people};
+    const ref = s.db.collection(`board/${myBoardKey()}/posts`).doc();
+    try {
+      await write(ref.path, () => ref.set({kind:'post', audience, body:text, at:Date.now()}));
+      subBoard(myBoardKey());
+      // people with an account get a notification only when the manager sends (only the manager may write notifications)
+      if(s.isMgr) recipients.forEach(id => notify(empById(id), `הודעה חדשה לצוות מהמנהל`, 'messages'));
+      setBody(''); setPeople([]);
+      toast(`ההודעה נשלחה ל-${type==='all' ? 'כל הצוות' : recipients.length + ' אנשים'}`);
+    } catch {}
+    setBusy(false);
+  };
+  return html`<form class="card" style="padding:16px;display:grid;gap:12px" onSubmit=${send}>
+    <div class="row" style="justify-content:space-between"><b style="color:var(--head)">הודעה חדשה לצוות</b>
+      <div class="seg">
+        <button type="button" class=${type==='all'?'on':''} onClick=${()=>setType('all')}>כל הצוות</button>
+        <button type="button" class=${type==='shift'?'on':''} onClick=${()=>setType('shift')} disabled=${!shifts.length} title=${shifts.length ? '' : 'אין משמרות קרובות'}>צוות משמרת</button>
+        <button type="button" class=${type==='people'?'on':''} onClick=${()=>setType('people')}>עובדים מסוימים</button>
+      </div></div>
+    ${type==='shift' && html`<label class="f">משמרת<select class="i" id="cm-shift" value=${shiftId} onChange=${e=>setShiftId(e.target.value)}>${shifts.map(x => html`<option value=${x.id}>${shiftLabel(x)}${x.lead && s.isMgr ? ' · ★ '+empName(x.lead).split(' ')[0] : ''}</option>`)}</select></label>
+      <div class="muted small">יישלח ל: ${shiftPeople.length ? shiftPeople.map(empName).join(', ') : 'אין עוד אנשים במשמרת'}</div>`}
+    ${type==='people' && html`<div class="pchips">${others.map(e => html`<button type="button" class=${'pchip'+(people.includes(e.id)?' on':'')} aria-pressed=${people.includes(e.id)} onClick=${()=>setPeople(people.includes(e.id) ? people.filter(x=>x!==e.id) : [...people, e.id])}><span class="cdot" style=${{background:e.color}}></span>${e.name}</button>`)}</div>`}
+    <textarea class="i" id="cm-body" rows="3" placeholder=${type==='shift' ? 'למשל: מחר מגיעה סחורה ב-7:30, מי שמגיע ראשון מקבל אותה' : 'כתבו הודעה לצוות…'} value=${body} onInput=${e=>setBody(e.target.value)}></textarea>
+    <div class="row" style="justify-content:space-between"><span class="muted small">${type==='all' ? `יגיע לכל ${others.length} חברי הצוות` : `${recipients.length} נמענים`}</span>
+      <button class="btn" type="submit" disabled=${busy || !body.trim()}><span style="transform:scaleX(-1);display:grid"><${Ic} n="send" s=${15}/></span>שליחה</button></div>
+  </form>`;
+}
+function PostCard({p, fresh}){
+  const s = useStore();
+  const [reply, setReply] = useState('');
+  const viewerEmp = s.isMgr ? null : myEmp();
+  const canReply = s.isMgr || p.mine || p.forMe;
+  const t = new Date(p.at);
+  const when = `${dm(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+  const sendReply = async e => {
+    e.preventDefault();
+    const text = reply.trim(); if(!text) return;
+    const ref = s.db.collection(`board/${myBoardKey()}/posts`).doc();
+    try { await write(ref.path, () => ref.set({kind:'reply', postKey:p.key, postId:p.id, body:text, at:Date.now()})); subBoard(myBoardKey()); setReply(''); } catch {}
+  };
+  return html`<div class=${'card post'+(fresh?' unread':'')}>
+    <div class="post-h"><${Avatar} name=${p.au.name} color=${p.au.color} size=${36}/>
+      <div class="who2"><b>${p.mine ? 'את/ה' : p.au.name}</b> <span class=${'role-pill role-'+p.au.role}>${ROLE_LABEL[p.au.role]}</span>
+        <div class="muted small">${when}</div></div>
+      <span class="aud">${audienceLabel(p.audience)}</span></div>
+    <div class="post-body">${p.body}</div>
+    ${(s.isMgr || p.mine) && p.audience?.type!=='all' ? html`<div class="muted small">נמענים: ${(p.audience.people||[]).map(empName).join(', ')}</div>` : null}
+    ${p.replies.length ? html`<div class="replies">${p.replies.map(r => { const rt = new Date(r.at); return html`<div class="reply"><b>${r.key===myBoardKey() ? 'את/ה' : r.au.name}:</b> ${r.body} <span class="muted small">${pad(rt.getHours())}:${pad(rt.getMinutes())}</span></div>`; })}</div>` : null}
+    ${canReply && html`<form class="reply-form" onSubmit=${sendReply}><input class="i" id=${'rp-'+p.id} placeholder=${p.mine ? 'הוספה…' : `תגובה ל${p.au.name.split(' ')[0]}…`} value=${reply} onInput=${e=>setReply(e.target.value)}/>
+      <button class="btn sm out" type="submit" disabled=${!reply.trim()}>שליחה</button></form>`}
+    ${!p.mine && !s.isMgr && p.audience?.type!=='all' ? html`<div class="muted small">תגובות שלך נראות רק ל${p.au.name.split(' ')[0]} ולמנהל.</div>` : null}
+  </div>`;
+}
+function Thread({k, emp, who}){
+  const s = useStore();
+  const t = s.threads[k] || {msgs:[], meta:{}};
+  const mgr = s.isMgr;
+  const [body, setBody] = useState('');
+  const [cat, setCat] = useState('general');
+  const logRef = useRef();
+  const lastTheirs = t.msgs.filter(m => m.from === (mgr?'emp':'mgr')).reduce((a,m)=>Math.max(a,m.at),0);
+  const readField = mgr ? 'mgrReadAt' : 'empReadAt';
+  useEffect(()=>{
+    if(S.previewAs || !k || !lastTheirs || (t.meta[readField]||0) >= lastTheirs) return;
+    const path = `threads/${k}/msgs/_meta`;
+    write(path, () => s.db.doc(path).set({...clone(S.threads[k]?.meta||{}), [readField]: Date.now()})).catch(()=>{});
+  },[k, lastTheirs]);
+  useEffect(()=>{ if(logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; },[t.msgs.length, k]);
+  const send = async e => {
+    e && e.preventDefault();
+    const text = body.trim(); if(!text) return;
+    setBody('');
+    const ref = s.db.collection(`threads/${k}/msgs`).doc();
+    try {
+      await write(ref.path, () => ref.set({from: mgr?'mgr':'emp', body:text, category: mgr?'general':cat, at:Date.now()}));
+      if(mgr) notify(emp, 'הודעה חדשה מהמנהל', 'messages');
+    } catch { setBody(text); }
+  };
+  const myRead = (t.meta[mgr?'empReadAt':'mgrReadAt']||0);
+  return html`<div class="chat">
+    <div class="chat-log" ref=${logRef}>
+      ${t.msgs.length===0 && html`<p class="muted" style="text-align:center;margin:40px 0">עוד אין הודעות. כתבו את ההודעה הראשונה.</p>`}
+      ${t.msgs.map((m,i) => { const mine = (m.from==='mgr')===mgr; const d = new Date(m.at); const prev = t.msgs[i-1];
+        const showDate = !prev || new Date(prev.at).toDateString() !== d.toDateString();
+        return html`${showDate ? html`<div class="chat-date">${dm(d)}</div>` : null}
+          <div class=${'bubble '+(mine?'mine':'theirs')}>
+            ${!mine && html`<div class="small" style="font-weight:700;color:var(--head)">${m.from==='mgr' ? 'המנהל' : who}</div>`}
+            ${m.from==='emp' && m.category && html`<span class="pill p-muted" style="margin:2px 0 4px">${CATS[m.category]||''}</span>`}
+            <div class="body">${m.body}</div>
+            <div class="meta">${pad(d.getHours())}:${pad(d.getMinutes())}${mine && myRead>=m.at ? ' · נקרא' : ''}</div>
+          </div>`; })}
+    </div>
+    <form class="composer" onSubmit=${send}>
+      ${!mgr && html`<div class="row small"><span class="muted">סוג הפנייה:</span>
+        <select class="i" id="msg-cat" style="width:auto;height:32px" value=${cat} onChange=${e=>setCat(e.target.value)}>${Object.entries(CATS).map(([v,l])=>html`<option value=${v}>${l}</option>`)}</select></div>`}
+      <div class="row" style="flex-wrap:nowrap;align-items:flex-end">
+        <textarea class="i" id="msg-body" rows="1" style="min-height:42px;flex:1" placeholder="כתבו הודעה…" value=${body} onInput=${e=>setBody(e.target.value)}
+          onKeyDown=${e=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } }}></textarea>
+        <button class="btn" type="submit" style="height:42px;width:42px;padding:0" disabled=${!body.trim()} aria-label="שליחה"><span style="transform:scaleX(-1);display:grid"><${Ic} n="send" s=${17}/></span></button>
+      </div>
+    </form></div>`;
+}
+
+/* ---------------- end-of-shift reports ---------------- */
+function Reports(){
+  const s = useStore();
+  const emp = myEmp();
+  const [open, setOpen] = useState(null);
+  const [view, setView] = useState(null);
+  const from = iso(addDays(new Date(), -14));
+  const list = allShifts().filter(x => x.date>=from && shiftStarted(x) && (s.isMgr ? (x.lead || reportOf(x.id)) : x.lead===emp?.id)).reverse();
+  const missing = list.filter(x => shiftEnded(x) && !reportOf(x.id)).length;
+  const flagged = list.filter(x => (reportOf(x.id)?.flags||[]).length).length;
+  return html`<div>
+    <${PageHead} title="דוחות סוף משמרת" desc=${s.isMgr ? 'מה קרה בפועל בכל משמרת: נוכחות, קופה, טיפים ואירועים חריגים. 14 הימים האחרונים.' : 'בסוף כל משמרת שבה את/ה אחראי/ת: מי הגיע, קופה, טיפים ואירועים חריגים.'}/>
+    ${s.isMgr && html`<div class="grid g4" style="margin-bottom:16px">
+      <div class="card stat"><div class="l">דוחות שהוגשו</div><div class="v">${list.filter(x=>reportOf(x.id)).length}</div><div class="s">ב-14 הימים האחרונים</div></div>
+      <div class="card stat"><div class="l">דוחות חסרים</div><div class="v" style=${{color:missing?'var(--warn)':''}}>${missing}</div><div class="s">משמרות שהסתיימו</div></div>
+      <div class="card stat"><div class="l">דוחות עם אירוע חריג</div><div class="v" style=${{color:flagged?'var(--danger)':''}}>${flagged}</div></div>
+    </div>`}
+    <div class="stack">${list.length===0 ? html`<${Empty}>${s.isMgr ? 'עוד אין משמרות עם אחראי/ת ב-14 הימים האחרונים' : 'אין משמרות שבהן היית אחראי/ת ב-14 הימים האחרונים'}</${Empty}>` : list.map(x => { const r = reportOf(x.id); const ended = shiftEnded(x);
+      return html`<div class="rep-row">
+        <div style="min-width:0"><b>יום ${WEEKDAYS[parse(x.date).getDay()]} ${dm(x.date)} · ${x.title}</b> <span class="muted small num">${x.start}–${x.end}</span>
+          <div class="muted small">${x.lead ? '★ '+empName(x.lead) : 'ללא אחראי/ת'}${r && (r.flags||[]).length ? html` · <span style="color:var(--danger);font-weight:600">${r.flags.join(', ')}</span>` : ''}</div></div>
+        <div class="rv small">${r ? html`קופה <b class="num">${money(r.revenue||0)}</b> · טיפים <span class="num">${money(r.tips||0)}</span>` : ''}</div>
+        ${r ? html`<span class="pill p-approved">הוגש</span>` : ended ? html`<span class="pill p-pending">חסר</span>` : html`<span class="pill p-muted">במשמרת</span>`}
+        <div class="row">${r && html`<button class="btn sm ghost" onClick=${()=>setView(x)}>צפייה</button>`}<button class=${'btn sm'+(r?' out':'')} onClick=${()=>setOpen(x)}>${r ? 'עריכה' : 'מילוי דוח'}</button></div>
+      </div>`; })}</div>
+    ${open && html`<${ReportForm} key=${open.id} shift=${open} onClose=${()=>setOpen(null)}/>`}
+    ${view && html`<${ReportView} shift=${view} onClose=${()=>setView(null)} onEdit=${()=>{ setOpen(view); setView(null); }}/>`}
+  </div>`;
+}
+function ReportView({shift, onClose, onEdit}){
+  const r = reportOf(shift.id);
+  if(!r) return null;
+  const c = S.isMgr ? shiftCost(shift) : null;
+  return html`<${Modal} onClose=${onClose}>
+    <h2>דוח ${shift.title} · יום ${WEEKDAYS[parse(shift.date).getDay()]} ${dm(shift.date)}</h2>
+    <p class="muted" style="margin:0 0 14px">אחראי/ת: ${shift.lead ? empName(shift.lead) : '—'} · הוגש ${dm(new Date(r.at))} ${pad(new Date(r.at).getHours())}:${pad(new Date(r.at).getMinutes())}${r.by==='mgr' ? ' על ידי המנהל' : ''}</p>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-bottom:14px">
+      ${[[money(r.revenue||0),'קופה'],[money(r.tips||0),'טיפים'],[c ? (r.revenue ? Math.round(c.cost/r.revenue*100)+'%' : '—') : fh((shift.assignees||[]).length),c ? 'עלות עבודה' : 'אנשים']].map(([v,l]) => html`<div style="background:var(--muted);border-radius:var(--r-sm);padding:10px"><div class="num" style="font-size:20px;font-weight:800;color:var(--head)">${v}</div><div class="muted small">${l}</div></div>`)}
+    </div>
+    <div class="stack" style="gap:6px">${(shift.assignees||[]).map(a => { const at = r.att?.[a] || {status:'ok'};
+      return html`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px"><span class="row"><span class="cdot" style=${{background:empColor(a)}}></span>${empName(a)}${a===shift.lead ? ' ★' : ''}</span>
+        <span class="row small"><span class=${'pill '+(at.status==='ok'?'p-approved':at.status==='late'?'p-pending':'p-rejected')}>${ATT[at.status]}</span>${at.status!=='absent' ? html`<span class="num muted">${at.start||shift.start}–${at.end||shift.end}</span>` : null}</span></div>`; })}</div>
+    ${(r.flags||[]).length ? html`<div class="err" style="margin-top:12px">${r.flags.join(' · ')}</div>` : null}
+    ${r.notes ? html`<div class="note" style="margin-top:10px;white-space:pre-wrap;color:var(--fg)">${r.notes}</div>` : null}
+    <div class="row" style="margin-top:16px"><button class="btn out" onClick=${onEdit}><${Ic} n="pencil" s=${15}/>עריכה</button></div>
+  </${Modal}>`;
+}
+function ReportForm({shift, onClose}){
+  const s = useStore();
+  const ex = reportOf(shift.id);
+  const people = shift.assignees||[];
+  const [att, setAtt] = useState(() => Object.fromEntries(people.map(a => [a, {status:'ok', start:shift.start, end:shift.end, ...(ex?.att?.[a]||{})}])));
+  const [f, setF] = useState({revenue: ex ? String(ex.revenue ?? '') : '', tips: ex ? String(ex.tips ?? '') : '', notes: ex?.notes || '', flags: ex?.flags || []});
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const setA = (a, patch) => setAtt({...att, [a]: {...att[a], ...patch}});
+  const key = ex?.key || (shift.lead && empById(shift.lead) ? empKey(empById(shift.lead)) : s.me.id);
+  const myKey = s.isMgr ? key : meKey();
+  const save = async e => {
+    e.preventDefault();
+    for(const a of people){ const t = att[a]; if(t.status!=='absent' && !(t.end > t.start)) return setErr(`בדקו את השעות של ${empName(a)}: שעת הסיום חייבת להיות אחרי שעת ההתחלה`); }
+    if(f.revenue==='' ) return setErr('הזינו את סכום הקופה במשמרת (אפשר 0)');
+    setErr(''); setBusy(true);
+    const doc = {week: shift.week || weekId(shift.date), shiftId: shift.id, date: shift.date, title: shift.title, start: shift.start, end: shift.end,
+      lead: shift.lead || null, att, revenue: Math.max(0, Number(f.revenue)||0), tips: Math.max(0, Number(f.tips)||0), flags: f.flags, notes: f.notes.trim(),
+      by: s.isMgr ? 'mgr' : 'lead', at: Date.now()};
+    try { await setDoc(`reports/${myKey}/items/${shift.id}`, doc); subReports(myKey); toast('הדוח נשמר'); onClose(); } catch { setBusy(false); }
+  };
+  return html`<${Modal} onClose=${onClose} wide>
+    <h2>דוח סוף משמרת</h2>
+    <p class="muted" style="margin:0 0 14px">${shift.title} · יום ${WEEKDAYS[parse(shift.date).getDay()]} ${dm(shift.date)} · <span class="num">${shift.start}–${shift.end}</span></p>
+    <form class="stack" style="gap:16px" onSubmit=${save}>
+      <div><b style="color:var(--head)">נוכחות</b><div class="muted small">שנו רק אם משהו היה שונה מהסידור</div>
+        <div style="margin-top:6px">${people.length ? html`<div class="att-row att-head"><span class="nm">עובד/ת</span><span>סטטוס</span><span>כניסה</span><span>יציאה</span></div>` : null}${people.length===0 ? html`<div class="muted small">אין שיבוצים במשמרת הזו</div>` : people.map(a => html`<div class="att-row">
+          <span class="nm row" style="flex-wrap:nowrap"><span class="cdot" style=${{background:empColor(a)}}></span><b>${empName(a)}</b>${a===shift.lead ? html`<span class="star" style="color:var(--warn);display:inline-grid"><${Ic} n="star" s=${12}/></span>` : null}</span>
+          <select class="i" id=${'at-s-'+a} value=${att[a].status} onChange=${e=>setA(a,{status:e.target.value})}>${Object.entries(ATT).map(([v,l])=>html`<option value=${v}>${l}</option>`)}</select>
+          <input class="i" id=${'at-in-'+a} type="time" aria-label=${'כניסה '+empName(a)} value=${att[a].start} disabled=${att[a].status==='absent'} onInput=${e=>setA(a,{start:e.target.value})}/>
+          <input class="i" id=${'at-out-'+a} type="time" aria-label=${'יציאה '+empName(a)} value=${att[a].end} disabled=${att[a].status==='absent'} onInput=${e=>setA(a,{end:e.target.value})}/>
+        </div>`)}</div></div>
+      <div class="fgrid">
+        <label class="f">קופה במשמרת (₪, לפי דוח Z)<input class="i" id="rp-rev" type="number" min="0" step="1" required value=${f.revenue} onInput=${e=>setF({...f, revenue:e.target.value})}/></label>
+        <label class="f">טיפים (₪)<input class="i" id="rp-tips" type="number" min="0" step="1" value=${f.tips} onInput=${e=>setF({...f, tips:e.target.value})}/></label>
+      </div>
+      <div><b style="color:var(--head)">אירועים חריגים</b>
+        <div class="flags" style="margin-top:8px">${FLAGS.map(fl => html`<label class=${'flag'+(f.flags.includes(fl)?' on':'')}><input type="checkbox" checked=${f.flags.includes(fl)} onChange=${e=>setF({...f, flags: e.target.checked ? [...f.flags, fl] : f.flags.filter(x=>x!==fl)})}/>${fl}</label>`)}</div></div>
+      <label class="f">הערות<textarea class="i" id="rp-notes" value=${f.notes} onInput=${e=>setF({...f, notes:e.target.value})} placeholder="מה קרה במשמרת, מה צריך לטפל בו"></textarea></label>
+      ${err && html`<div class="err">${err}</div>`}
+      <div class="row"><button class="btn" type="submit" disabled=${busy}>${ex ? 'שמירת שינויים' : 'הגשת הדוח'}</button><button class="btn ghost" type="button" onClick=${onClose}>ביטול</button></div>
+    </form></${Modal}>`;
+}
+
+/* ---------------- employees ---------------- */
+function Employees(){
+  const s = useStore();
+  const [open, setOpen] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const team = teamList();
+  const now = new Date(), ws = weekStart(now), wFrom = iso(ws), wTo = iso(addDays(ws,6)), mk = monthKey(iso(now));
+  const wk = {}, mo = {};
+  allShifts().forEach(x => { const h = hours(x.start,x.end); (x.assignees||[]).forEach(a => { if(x.date>=wFrom && x.date<=wTo) wk[a]=(wk[a]||0)+h; if(monthKey(x.date)===mk) mo[a]=(mo[a]||0)+h; }); });
+  const joins = Object.entries(s.joins);
+  return html`<div>
+    <${PageHead} title="עובדים" desc=${`${team.length} אנשי צוות · לחצו על שם כדי לפתוח את כרטיס העובד`}>
+      <button class="btn" onClick=${()=>setAdding(true)}><${Ic} n="plus" s=${16}/>הוספת עובד</button>
+    </${PageHead}>
+    ${s.demo && html`<${DemoReset}/>`}
+    ${joins.length>0 && html`<${JoinRequests} joins=${joins}/>`}
+    <div class="card">${team.length===0 ? html`<div class="card-b" style="padding-top:18px"><${Empty}>עוד אין עובדים. הוסיפו את הראשון.</${Empty}></div>` : html`<div class="tbl-wrap"><table class="t" style="min-width:780px">
+      <thead><tr><th>שם</th><th>תפקיד</th><th>שעות השבוע</th><th>שעות החודש</th><th>שכר שעתי</th><th>טלפון</th><th>חשבון באפליקציה</th></tr></thead>
+      <tbody>${team.map(e => html`<tr>
+        <td><button class="linkish" onClick=${()=>setOpen(e.id)}><${Avatar} name=${e.name} color=${e.color} size=${30}/>${e.name}</button>${e.isLead ? html` <span class="lead-tag"><${Ic} n="star" s=${11}/>אחראי/ת</span>` : null}</td>
+        <td>${e.position || '—'}</td>
+        <td><span class=${'num'+(e.maxHours && (wk[e.id]||0) > Number(e.maxHours) ? ' over-txt' : '')}>${fh(wk[e.id]||0)}${e.maxHours ? ' / '+fh(Number(e.maxHours)) : ''}</span></td>
+        <td><span class="num">${fh(mo[e.id]||0)}</span></td>
+        <td>${wageOf(e.id) ? html`<span class="num">${money(wageOf(e.id))}</span>` : '—'}</td>
+        <td><span class="num">${e.phone || '—'}</span></td>
+        <td>${e.userId ? html`<span class="pill p-approved">מחובר</span>` : html`<span class="pill p-muted">לא מחובר</span>`}</td>
+      </tr>`)}</tbody></table></div>`}</div>
+    <p class="muted small" style="margin-top:12px">עובד "מחובר" רואה את המשמרות שלו, מגיש זמינות, מבקש החלפות ושולח הודעות. כדי לחבר עובד: שתפו איתו את האפליקציה, והוא ישלח בקשת הצטרפות שתופיע כאן.</p>
+    ${open && html`<${EmployeeCard} key=${open} id=${open} onClose=${()=>setOpen(null)}/>`}
+    ${adding && html`<${AddEmployee} onClose=${()=>setAdding(false)}/>`}
+  </div>`;
+}
+function JoinRequests({joins}){
+  const s = useStore();
+  const [names, setNames] = useState({});
+  const [pick, setPick] = useState({});
+  useEffect(()=>{ s.user.profiles(joins.map(([id])=>id)).then(setNames); },[joins.map(j=>j[0]).join()]);
+  const unlinked = teamList().filter(e=>!e.userId);
+  const accept = async (id, j) => {
+    const target = pick[id] || 'new';
+    try {
+      if(target==='new'){
+        const ref = s.db.collection('team').doc();
+        await write(ref.path, () => ref.set({name:(j.name||names[id]?.name||'עובד חדש').trim(), phone:j.phone||'', color:PALETTE[Object.keys(s.team).length % PALETTE.length], maxHours:null, position:'', userId:id, createdAt:Date.now()}));
+      } else {
+        await linkAccount(target, id);
+      }
+      await write('join/'+id, () => s.db.doc('join/'+id).delete());
+      toast('העובד חובר לאפליקציה');
+    } catch {}
+  };
+  const decline = id => write('join/'+id, () => s.db.doc('join/'+id).delete()).catch(()=>{});
+  return html`<div class="card" style="margin-bottom:16px;border-color:var(--accent)"><div class="card-h"><div><h2>בקשות הצטרפות</h2><p>אנשים שפתחו את האפליקציה וביקשו להצטרף לצוות</p></div></div>
+    <div class="card-b stack">${joins.map(([id,j]) => html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:var(--bg)">
+      <div style="flex:1;min-width:180px"><b>${j.name || names[id]?.name || 'משתמש'}</b>${names[id]?.name && names[id].name!==j.name ? html` <span class="muted small">(${names[id].name})</span>` : null}
+        <div class="muted small">${j.phone ? html`<span class="num">${j.phone}</span> · ` : ''}${timeAgo(j.at||Date.now())}</div></div>
+      <select class="i" id=${'jr-'+id} style="width:auto;min-width:180px" value=${pick[id]||'new'} onChange=${e=>setPick({...pick, [id]:e.target.value})}>
+        <option value="new">הוספה כעובד חדש</option>${unlinked.map(e=>html`<option value=${e.id}>חיבור ל: ${e.name}</option>`)}</select>
+      <button class="btn sm sage" onClick=${()=>accept(id,j)}><${Ic} n="check" s=${15}/>אישור</button>
+      <button class="btn sm out" onClick=${()=>decline(id)}>דחייה</button>
+    </div>`)}</div></div>`;
+}
+function DemoReset(){
+  const s = useStore();
+  const [busy, setBusy] = useState(false);
+  const ids = (s.demo.employees||[]).filter(id => s.team[id] && !s.team[id].userId);
+  const kept = (s.demo.employees||[]).filter(id => s.team[id] && s.team[id].userId);
+  const run = async () => {
+    setBusy(true);
+    try { await resetDemo(); toast('נתוני הדמו נמחקו. אפשר להתחיל עם הצוות האמיתי.'); } catch { toast('המחיקה לא הושלמה. נסו שוב.'); }
+    setBusy(false);
+  };
+  return html`<div class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>נתוני דמו</h2>
+      <p>${ids.length} עובדים פיקטיביים, המשמרות שלהם, זמינות, החלפות, הודעות והכנסות לדוגמה. ${kept.length ? `עובדים שכבר חוברו לחשבון אמיתי (${kept.map(empName).join(', ')}) יישארו.` : ''} משמרות ונתונים שהוספת בעצמך לא יימחקו.</p></div>
+    ${busy ? html`<span class="muted small">מוחק…</span>` : html`<${ConfirmBtn} label="מחיקת נתוני הדמו" confirmLabel="למחוק את כל הדמו? לחצו שוב" icon="trash" onConfirm=${run}/>`}</div></div>`;
+}
+async function resetDemo(){
+  const db = S.db, demo = S.demo || {};
+  const ids = (demo.employees||[]).filter(id => S.team[id] && !S.team[id].userId);
+  const demoWeeks = new Set(demo.weeks||[]);
+  const isDemoShift = (wid, x) => demoWeeks.has(wid) && /^s\d+$/.test(x.id);
+  for(const [wid, w] of Object.entries(clone(S.weeks))){
+    const before = w.shifts||[];
+    // a demo shift stays if a real employee was assigned to it
+    const after = before.map(x => ({...x, assignees:(x.assignees||[]).filter(a => !ids.includes(a)), lead: ids.includes(x.lead) ? null : (x.lead||null)}))
+      .filter(x => !(isDemoShift(wid, x) && x.assignees.length===0));
+    if(JSON.stringify(after)===JSON.stringify(before)) continue;
+    if(after.length) await setDoc('weeks/'+wid, {shifts:after});
+    else await write('weeks/'+wid, () => db.doc('weeks/'+wid).delete());
+  }
+  for(const id of ids){
+    if(S.avail[id]) await write('avail/'+id, () => db.doc('avail/'+id).delete());
+    if(S.swaps[id]) await write('swaps/'+id, () => db.doc('swaps/'+id).delete());
+    const chk = await db.collection(`checks/${id}/shifts`).get();
+    for(const d of chk.docs) await write(`checks/${id}/shifts/${d.id}`, () => db.doc(`checks/${id}/shifts/${d.id}`).delete());
+    delete S.checks[id];
+    const posts = await db.collection(`board/${id}/posts`).get();
+    for(const d of posts.docs) await write(`board/${id}/posts/${d.id}`, () => db.doc(`board/${id}/posts/${d.id}`).delete());
+    delete S.board[id];
+    const reps = await db.collection(`reports/${id}/items`).get();
+    for(const d of reps.docs) await write(`reports/${id}/items/${d.id}`, () => db.doc(`reports/${id}/items/${d.id}`).delete());
+    delete S.repByKey[id];
+    const msgs = await db.collection(`threads/${id}/msgs`).get();
+    for(const d of msgs.docs) await write(`threads/${id}/msgs/${d.id}`, () => db.doc(`threads/${id}/msgs/${d.id}`).delete());
+    delete S.threads[id];
+  }
+  const det = clone(S.details.byEmp||{}); let detChanged = false;
+  ids.forEach(id => { if(det[id]){ delete det[id]; detChanged = true; } });
+  if(detChanged) await setDoc('mgr/details', {byEmp:det});
+  const fin = clone(S.finance.months||{}); let finChanged = false;
+  for(const [m, v] of Object.entries(demo.finance||{})) if(fin[m] && fin[m].revenue===v.revenue && fin[m].other===v.other){ delete fin[m]; finChanged = true; }
+  if(finChanged) await setDoc('mgr/finance', {months:fin});
+  for(const id of ids) await write('team/'+id, () => db.doc('team/'+id).delete());
+  await write('meta/demo', () => db.doc('meta/demo').delete());
+}
+async function linkAccount(empId, userId){
+  const e = empById(empId);
+  await write('team/'+empId, () => S.db.doc('team/'+empId).update({userId}));
+  // carry the availability that was kept under the employee id over to the account
+  const old = S.avail[empId];
+  if(old && !S.avail[userId]) await setDoc('avail/'+userId, clone(old));
+}
+function AddEmployee({onClose}){
+  const s = useStore();
+  const [f, setF] = useState({name:'', phone:'', position:'', isLead:false, color:PALETTE[Object.keys(s.team).length % PALETTE.length]});
+  const save = async e => {
+    e.preventDefault(); if(!f.name.trim()) return;
+    const ref = s.db.collection('team').doc();
+    try { await write(ref.path, () => ref.set({name:f.name.trim(), phone:f.phone.trim(), position:f.position.trim(), color:f.color, isLead:!!f.isLead, maxHours:null, userId:null, createdAt:Date.now()})); onClose(); } catch {}
+  };
+  return html`<${Modal} onClose=${onClose}><h2>עובד חדש</h2><p class="muted" style="margin:0 0 16px">אפשר לשבץ אותו מיד. כדי שיוכל להיכנס לאפליקציה בעצמו, שתפו איתו את הקישור.</p>
+    <form class="stack" style="gap:14px" onSubmit=${save}>
+      <div class="fgrid">
+        <label class="f">שם מלא<input class="i" id="ne-name" required value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/></label>
+        <label class="f">תפקיד<input class="i" id="ne-pos" value=${f.position} onInput=${e=>setF({...f,position:e.target.value})} placeholder="בריסטה, מלצר/ית…"/></label>
+        <label class="f span2">טלפון<input class="i ltr" id="ne-phone" type="tel" value=${f.phone} onInput=${e=>setF({...f,phone:e.target.value})}/></label>
+      </div>
+      <label class="check"><input type="checkbox" id="ne-lead" checked=${f.isLead} onChange=${e=>setF({...f,isLead:e.target.checked})}/>אחראי/ת משמרת</label>
+      <div class="f" style="display:grid;gap:6px;font-weight:500">צבע בלוח<div class="swatches">${PALETTE.map(c=>html`<button type="button" class=${'swatch'+(f.color===c?' on':'')} style=${{background:c}} onClick=${()=>setF({...f,color:c})} aria-label=${'צבע '+c}></button>`)}</div></div>
+      <div><button class="btn" type="submit">הוספה</button></div>
+    </form></${Modal}>`;
+}
+function EmployeeCard({id, onClose}){
+  const s = useStore();
+  const e = empById(id);
+  const d = s.details.byEmp?.[id] || {};
+  const [f, setF] = useState({name:e?.name||'', phone:e?.phone||'', position:e?.position||'', isLead:!!e?.isLead, color:e?.color||PALETTE[0], maxHours:e?.maxHours ?? '',
+    wage:d.wage ?? '', hireDate:d.hireDate||'', birthDate:d.birthDate||'', email:d.email||'', emergency:d.emergency||'', notes:d.notes||''});
+  const [month, setMonth] = useState(()=>{ const n=new Date(); return new Date(n.getFullYear(), n.getMonth(), 1); });
+  const [linkName, setLinkName] = useState('');
+  useEffect(()=>{ if(e && e.userId) s.user.profiles([e.userId]).then(p=>setLinkName(p[e.userId]?.name||'')); },[e && e.userId]);
+  if(!e) return null;
+  const set = k => ev => setF({...f, [k]:ev.target.value});
+  const mk = `${month.getFullYear()}-${pad(month.getMonth()+1)}`;
+  const mine = allShifts().filter(x => monthKey(x.date)===mk && (x.assignees||[]).includes(id));
+  const h = mine.reduce((a,x)=>a+hours(x.start,x.end),0);
+  const wage = Number(f.wage||0);
+  const num = v => (v===''||v===null||v===undefined) ? null : Number(v);
+  const save = async ev => {
+    ev.preventDefault();
+    try {
+      await write('team/'+id, () => s.db.doc('team/'+id).update({name:f.name.trim()||e.name, phone:f.phone.trim(), position:f.position.trim(), color:f.color, isLead:!!f.isLead, maxHours:num(f.maxHours)}));
+      const all = clone(S.details.byEmp || {});
+      all[id] = {wage:num(f.wage), hireDate:f.hireDate, birthDate:f.birthDate, email:f.email.trim(), emergency:f.emergency.trim(), notes:f.notes.trim()};
+      await setDoc('mgr/details', {byEmp: all});
+      toast('נשמר'); onClose();
+    } catch {}
+  };
+  const remove = async () => { try { await write('team/'+id, () => s.db.doc('team/'+id).delete()); toast(`${e.name} הוסר/ה מהצוות`); onClose(); } catch {} };
+  const unlink = () => write('team/'+id, () => s.db.doc('team/'+id).update({userId:null})).catch(()=>{});
+  return html`<${Modal} onClose=${onClose} wide>
+    <div class="row" style="margin-bottom:14px"><${Avatar} name=${e.name} color=${f.color} size=${46}/><div><h2>${e.name}</h2><div class="muted small">${f.position || 'עובד'}</div></div></div>
+    <div style="background:var(--muted);border-radius:var(--r);padding:14px;margin-bottom:16px">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><b style="color:var(--head)">סיכום חודשי</b>
+        <div class="row" style="gap:2px"><button class="iconbtn" style="width:28px;height:28px" onClick=${()=>setMonth(new Date(month.getFullYear(), month.getMonth()-1, 1))} aria-label="חודש קודם"><${Ic} n="right" s=${16}/></button>
+          <span class="small" style="min-width:96px;text-align:center;font-weight:600">${MONTHS[month.getMonth()]} ${month.getFullYear()}</span>
+          <button class="iconbtn" style="width:28px;height:28px" onClick=${()=>setMonth(new Date(month.getFullYear(), month.getMonth()+1, 1))} aria-label="חודש הבא"><${Ic} n="left" s=${16}/></button></div></div>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">
+        ${[[fh(h),'שעות'],[String(mine.length),'משמרות'],[wage ? money(h*wage) : '—','שכר משוער']].map(([v,l]) => html`<div style="background:var(--surface);border-radius:var(--r-sm);padding:10px"><div style="font-size:22px;font-weight:800;color:var(--head)" class="num">${v}</div><div class="muted small">${l}</div></div>`)}
+      </div></div>
+    <form class="stack" style="gap:14px" onSubmit=${save}>
+      <div class="fgrid">
+        <label class="f">שם מלא<input class="i" id="ec-name" required value=${f.name} onInput=${set('name')}/></label>
+        <label class="f">תפקיד<input class="i" id="ec-pos" value=${f.position} onInput=${set('position')}/></label>
+        <label class="f">שכר שעתי (₪)<input class="i" id="ec-wage" type="number" min="0" step="0.5" value=${f.wage} onInput=${set('wage')}/></label>
+        <label class="f">מכסת שעות שבועית<input class="i" id="ec-max" type="number" min="0" step="0.5" value=${f.maxHours} onInput=${set('maxHours')}/></label>
+        <label class="f">טלפון<input class="i ltr" id="ec-phone" type="tel" value=${f.phone} onInput=${set('phone')}/></label>
+        <label class="f">אימייל<input class="i ltr" id="ec-email" type="email" value=${f.email} onInput=${set('email')}/></label>
+        <label class="f">תאריך תחילת עבודה<input class="i" id="ec-hire" type="date" value=${f.hireDate} onInput=${set('hireDate')}/></label>
+        <label class="f">תאריך לידה<input class="i" id="ec-birth" type="date" value=${f.birthDate} onInput=${set('birthDate')}/></label>
+        <label class="f span2">איש קשר לחירום<input class="i" id="ec-emerg" value=${f.emergency} onInput=${set('emergency')} placeholder="שם וטלפון"/></label>
+      </div>
+      <label class="check"><input type="checkbox" id="ec-lead" checked=${f.isLead} onChange=${ev=>setF({...f,isLead:ev.target.checked})}/>אחראי/ת משמרת <span class="muted small" style="font-weight:400">(מופיע/ה ראשון/ה ברשימת השיבוץ ומשובץ/ת אוטומטית כאחראי/ת כשגוררים למשמרת בלי אחראי)</span></label>
+      <div style="display:grid;gap:6px;font-weight:500">צבע בלוח המשמרות<div class="swatches">${PALETTE.map(c=>html`<button type="button" class=${'swatch'+(f.color===c?' on':'')} style=${{background:c}} onClick=${()=>setF({...f,color:c})} aria-label=${'צבע '+c}></button>`)}</div></div>
+      <label class="f">הערות מנהל<textarea class="i" id="ec-notes" value=${f.notes} onInput=${set('notes')}></textarea></label>
+      <div class="note">${e.userId ? html`<span class="row" style="justify-content:space-between"><span><${Ic} n="link" s=${14}/> מחובר לחשבון ${linkName ? html`<b>${linkName}</b>` : ''} באפליקציה</span><button type="button" class="btn sm ghost" onClick=${unlink}>ניתוק</button></span>`
+        : 'העובד עוד לא מחובר לאפליקציה. שתפו איתו את הקישור, והוא ישלח בקשת הצטרפות שתופיע בדף "עובדים".'}</div>
+      <p class="muted small" style="margin:0">שכר, תאריכים, אימייל, איש קשר לחירום והערות גלויים רק לך.</p>
+      <div class="row" style="justify-content:space-between"><button class="btn" type="submit">שמירה</button>
+        <${ConfirmBtn} label="הסרה מהצוות" confirmLabel="להסיר? לחצו שוב" icon="trash" cls="btn sm textdanger" onConfirm=${remove}/></div>
+    </form></${Modal}>`;
+}
+
+/* ---------------- KPIs ---------------- */
+const CH = {rev:'var(--sage)', wages:'var(--accent)', other:'var(--head)', profit:'var(--warn)'};
+function Kpis(){
+  const s = useStore();
+  const now = new Date();
+  const months = [5,4,3,2,1,0].map(i => { const d = new Date(now.getFullYear(), now.getMonth()-i, 1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; });
+  const [sel, setSel] = useState(months[5]);
+  const hoursBy = {}, wagesBy = {};
+  allShifts().forEach(x => { const m = monthKey(x.date), h = hours(x.start,x.end); (x.assignees||[]).forEach(a => { hoursBy[m] ??= {}; hoursBy[m][a] = (hoursBy[m][a]||0)+h; wagesBy[m] = (wagesBy[m]||0) + h*wageOf(a); }); });
+  const fin = s.finance.months || {};
+  const rows = months.map(m => { const rev = Number(fin[m]?.revenue||0), w = Math.round(wagesBy[m]||0), o = Number(fin[m]?.other||0); return {m, rev, wages:w, other:o, profit:rev-w-o}; });
+  const cur = rows[5];
+  const team = teamList();
+  const people = Object.keys(hoursBy[sel]||{}).map(id => ({id, name:empName(id), color:empColor(id), hours:Math.round((hoursBy[sel][id])*10)/10, pay:Math.round(hoursBy[sel][id]*wageOf(id))}));
+  const byPay = people.filter(p=>p.pay>0).sort((a,b)=>b.pay-a.pay), byHours = people.filter(p=>p.hours>0).sort((a,b)=>b.hours-a.hours);
+  return html`<div>
+    <${PageHead} title="דשבורד מנהל" desc="שכר, שעות, הכנסות והוצאות"/>
+    <div class="grid g4">
+      <div class="card stat"><div class="l">הכנסות החודש</div><div class="v">${money(cur.rev)}</div></div>
+      <div class="card stat"><div class="l">עלות שכר החודש</div><div class="v">${money(cur.wages)}</div><div class="s">${cur.rev ? Math.round(cur.wages/cur.rev*100)+'% מההכנסות' : 'מחושב מהמשמרות'}</div></div>
+      <div class="card stat"><div class="l">הוצאות אחרות</div><div class="v">${money(cur.other)}</div></div>
+      <div class="card stat"><div class="l">רווח משוער</div><div class="v" style=${{color:cur.profit<0?'var(--danger)':'var(--sage-fg)'}}>${money(cur.profit)}</div></div>
+    </div>
+    <${LaborByDay}/>
+    <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>הכנסות מול הוצאות</h2><p>6 החודשים האחרונים · הוצאות = שכר (שעות × שכר שעתי) + הוצאות אחרות</p></div></div>
+      <div class="card-b"><${FinanceChart} rows=${rows}/>
+        <div class="legend"><span><i style=${{background:CH.rev}}></i>הכנסות</span><span><i style=${{background:CH.wages}}></i>שכר</span><span><i style=${{background:CH.other}}></i>הוצאות אחרות</span><span><i style=${{background:CH.profit,borderRadius:'50%'}}></i>רווח</span></div></div></div>
+    <div class="row" style="margin-top:20px"><label class="small" for="kpi-month" style="font-weight:600">חודש לניתוח עובדים:</label>
+      <select class="i" id="kpi-month" style="width:auto" value=${sel} onChange=${e=>setSel(e.target.value)}>${months.map(m=>html`<option value=${m}>${monthName(m)}</option>`)}</select></div>
+    <div class="grid g2" style="margin-top:12px">
+      <div class="card"><div class="card-h"><div><h2>התפלגות שכר בין עובדים</h2><p>${monthName(sel)} · סה"כ ${money(byPay.reduce((a,p)=>a+p.pay,0))}</p></div></div>
+        <div class="card-b">${byPay.length ? html`<${HBars} data=${byPay} k="pay" fmt=${money}/>` : html`<${Empty}>${team.length ? 'אין נתוני שכר לחודש זה. הזינו שכר שעתי בכרטיס העובד.' : 'אין עובדים'}</${Empty}>`}</div></div>
+      <div class="card"><div class="card-h"><div><h2>שעות עבודה לפי עובד</h2><p>${monthName(sel)} · סה"כ ${fh(byHours.reduce((a,p)=>a+p.hours,0))} שעות</p></div></div>
+        <div class="card-b">${byHours.length ? html`<${HBars} data=${byHours} k="hours" fmt=${v=>fh(v)+" ש'"}/>` : html`<${Empty}>אין משמרות בחודש זה</${Empty}>`}</div></div>
+    </div>
+    <${RevenueEditor}/>
+  </div>`;
+}
+function LaborByDay(){
+  const s = useStore();
+  const [offset, setOffset] = useState(0);
+  const ws = addDays(weekStart(new Date()), offset*7);
+  const today = iso(new Date());
+  const rows = [0,1,2,3,4,5,6].map(i => {
+    const d = iso(addDays(ws,i));
+    const list = allShifts().filter(x => x.date===d);
+    let rev = 0, cost = 0, repCost = 0, tips = 0, reported = 0, late = 0, absent = 0;
+    const flags = [];
+    list.forEach(x => { const c = shiftCost(x); cost += c.cost; if(c.report){ reported++; repCost += c.cost; rev += c.revenue; tips += c.tips; Object.values(c.report.att||{}).forEach(a => { if(a.status==='late') late++; if(a.status==='absent') absent++; }); (c.report.flags||[]).forEach(fl => flags.push(`${x.title}: ${fl}`)); } });
+    return {d, i, n:list.length, rev, cost, repCost, tips, late, absent, flags, reported, full: list.length>0 && reported===list.length, future: d>today};
+  });
+  const done = rows.filter(r => r.reported);
+  const T = done.reduce((a,r) => ({rev:a.rev+r.rev, cost:a.cost+r.repCost, tips:a.tips+r.tips, late:a.late+r.late, absent:a.absent+r.absent}), {rev:0,cost:0,tips:0,late:0,absent:0});
+  const max = Math.max(1, ...rows.map(r => Math.max(r.rev, r.cost)));
+  const pctPill = (cost, rev) => { if(!rev) return html`<span class="muted small">—</span>`; const p = Math.round(cost/rev*100); return html`<span class=${'pill '+(p<=30?'p-approved':p<=35?'p-pending':'p-rejected')}>${p}%</span>`; };
+  const high = done.filter(r => r.rev && r.repCost/r.rev > 0.35).map(r => WEEKDAYS[r.i]);
+  const flags = rows.flatMap(r => r.flags.map(f => `${WEEKDAYS[r.i]} ${f}`));
+  return html`<div class="card" style="margin-top:16px">
+    <div class="card-h"><div><h2>עלות עבודה מול הכנסות, לפי יום</h2><p>הכנסות מדוחות סוף המשמרת, עלות לפי שעות בפועל × שכר שעתי. טווח מקובל בבתי קפה: כ-25%–35%.</p></div>
+      <div class="weeknav"><button class="iconbtn" onClick=${()=>setOffset(offset-1)} aria-label="שבוע קודם"><${Ic} n="right"/></button>
+        <button class="lbl" onClick=${()=>setOffset(0)}><span class="num">${dm(addDays(ws,6))} – ${dm(ws)}</span></button>
+        <button class="iconbtn" onClick=${()=>setOffset(offset+1)} aria-label="שבוע הבא"><${Ic} n="left"/></button></div></div>
+    <div class="card-b">
+      <div class="labor">
+        <div class="labor-row head"><span>יום</span><span></span><span class="c-rev">הכנסות</span><span>עלות עבודה</span><span>אחוז</span></div>
+        ${rows.map(r => html`<div class="labor-row">
+          <span><b>${WEEKDAYS[r.i]}</b> <span class="muted small">${dm(r.d)}</span></span>
+          <span class="bars">${r.reported ? html`<i style=${{width:(r.rev/max*100)+'%', background:'var(--sage)'}} title=${'הכנסות '+money(r.rev)}></i>` : null}<i style=${{width:(r.cost/max*100)+'%', background:'var(--accent)', opacity:r.reported?1:.35}} title=${'עלות '+money(r.cost)}></i></span>
+          <span class="c-rev num">${r.reported ? money(r.rev) : html`<span class="muted small">${!r.n ? 'אין משמרות' : r.future || r.d===today ? 'עוד לא' : 'אין דוח'}</span>`}</span>
+          <span class="num">${r.n ? money(r.cost) : '—'}${r.n && !r.full ? html`<span class="muted small"> ${r.reported ? '*' : 'צפוי'}</span>` : null}</span>
+          ${r.reported ? pctPill(r.repCost, r.rev) : html`<span class="muted small">—</span>`}
+        </div>`)}
+        <div class="labor-row total"><span>ימים עם דוח</span><span></span><span class="c-rev num">${money(T.rev)}</span><span class="num">${money(T.cost)}</span>${pctPill(T.cost, T.rev)}</div>
+      </div>
+      <div class="legend"><span><i style="background:var(--sage)"></i>הכנסות</span><span><i style="background:var(--accent)"></i>עלות עבודה</span><span><i style="background:var(--accent);opacity:.35"></i>עלות צפויה (לפי הסידור)</span>${rows.some(r=>r.reported && !r.full) ? html`<span>* חלק מהמשמרות ביום עוד בלי דוח; האחוז מחושב רק על משמרות עם דוח</span>` : null}</div>
+      <div class="grid g4" style="margin-top:14px">
+        <div class="note"><b style="color:var(--head)">טיפים השבוע</b><div class="num" style="font-size:18px;font-weight:700;color:var(--fg)">${money(T.tips)}</div></div>
+        <div class="note"><b style="color:var(--head)">נוכחות</b><div style="color:var(--fg)">${T.late} איחורים · ${T.absent} היעדרויות</div></div>
+        <div class="note"><b style="color:var(--head)">ימים יקרים</b><div style="color:var(--fg)">${high.length ? high.join(', ') + ' (מעל 35%)' : done.length ? 'אין ימים מעל 35%' : 'עוד אין דוחות'}</div></div>
+        <div class="note"><b style="color:var(--head)">אירועים חריגים</b><div style="color:var(--fg)">${flags.length ? flags.join(' · ') : 'אין'}</div></div>
+      </div>
+    </div></div>`;
+}
+function niceMax(v){ if(v<=0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+function FinanceChart({rows}){
+  const W = 1000, H = 330, L = 16, R = 66, T = 14, B = 32;
+  const maxV = niceMax(Math.max(1, ...rows.map(r=>Math.max(r.rev, r.wages+r.other))));
+  const minP = Math.min(0, ...rows.map(r=>r.profit));
+  const lo = minP<0 ? -niceMax(-minP) : 0;
+  const y = v => T + (H-T-B) * (1 - (v-lo)/(maxV-lo));
+  const ticks = [0,1,2,3,4].map(i => lo + (maxV-lo)*i/4);
+  const gw = (W-L-R)/rows.length, bw = Math.min(34, gw*0.3);
+  // RTL: oldest month on the right
+  const cx = i => W - R - gw*(i+0.5);
+  const pts = rows.map((r,i)=>`${cx(i)},${y(r.profit)}`).join(' ');
+  return html`<div class="tbl-wrap"><svg class="chart" viewBox=${`0 0 ${W} ${H}`} direction="ltr" style="width:100%;min-width:560px;height:auto;direction:ltr" role="img" aria-label="הכנסות מול הוצאות לפי חודש">
+    ${ticks.map(t => html`<g><line class="gridline" x1=${L} x2=${W-R} y1=${y(t)} y2=${y(t)}/><text x=${W-R+8} y=${y(t)+4} text-anchor="start">${t===0?'0':'₪'+Math.round(t/1000)+'K'}</text></g>`)}
+    ${rows.map((r,i) => { const c = cx(i);
+      return html`<g>
+        <rect x=${c+2} y=${y(r.rev)} width=${bw} height=${Math.max(0,y(0)-y(r.rev))} rx="3" fill=${CH.rev}><title>הכנסות ${money(r.rev)}</title></rect>
+        <rect x=${c-2-bw} y=${y(r.wages)} width=${bw} height=${Math.max(0,y(0)-y(r.wages))} fill=${CH.wages}><title>שכר ${money(r.wages)}</title></rect>
+        <rect x=${c-2-bw} y=${y(r.wages+r.other)} width=${bw} height=${Math.max(0,y(r.wages)-y(r.wages+r.other))} rx="3" fill=${CH.other}><title>הוצאות אחרות ${money(r.other)}</title></rect>
+        <text x=${c} y=${H-8} text-anchor="middle">${monthName(r.m)}</text></g>`; })}
+    <polyline points=${pts} fill="none" stroke=${CH.profit} stroke-width="2.5" stroke-linejoin="round"/>
+    ${rows.map((r,i) => html`<circle cx=${cx(i)} cy=${y(r.profit)} r="4" fill=${CH.profit}><title>רווח ${money(r.profit)}</title></circle>`)}
+  </svg></div>`;
+}
+function HBars({data, k, fmt}){
+  const max = Math.max(...data.map(d=>d[k]));
+  return html`<div class="stack" style="gap:8px">${data.map(d => html`<div style="display:grid;grid-template-columns:96px minmax(0,1fr) 70px;align-items:center;gap:10px">
+    <span class="small" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name}</span>
+    <div style="height:20px;background:var(--muted);border-radius:4px;overflow:hidden"><div style=${{width:(d[k]/max*100)+'%',height:'100%',background:d.color,borderRadius:'4px'}}></div></div>
+    <span class="small num" style="text-align:left">${fmt(d[k])}</span></div>`)}</div>`;
+}
+function RevenueEditor(){
+  const s = useStore();
+  const fin = s.finance.months || {};
+  const now = new Date();
+  const [m, setM] = useState(`${now.getFullYear()}-${pad(now.getMonth()+1)}`);
+  const [rev, setRev] = useState(''), [oth, setOth] = useState('');
+  useEffect(()=>{ setRev(fin[m] ? String(fin[m].revenue) : ''); setOth(fin[m] ? String(fin[m].other) : ''); },[m, JSON.stringify(fin[m]||null)]);
+  const save = async e => { e.preventDefault(); const all = clone(fin); all[m] = {revenue:Number(rev||0), other:Number(oth||0)}; await setDoc('mgr/finance', {months:all}).then(()=>toast('נשמר')).catch(()=>{}); };
+  const del = mm => { const all = clone(fin); delete all[mm]; setDoc('mgr/finance', {months:all}).catch(()=>{}); };
+  const keys = Object.keys(fin).sort().reverse();
+  return html`<div class="card" style="margin-top:16px"><div class="card-h"><div><h2>הזנת הכנסות והוצאות חודשיות</h2><p>עלות השכר מחושבת אוטומטית מהמשמרות. כאן מזינים הכנסות ושאר ההוצאות (שכירות, חומרי גלם וכו').</p></div></div>
+    <div class="card-b grid side2">
+      <form class="stack" style="gap:12px;align-self:start" onSubmit=${save}>
+        <label class="f">חודש<input class="i" id="rv-month" type="month" required value=${m} onInput=${e=>setM(e.target.value)}/></label>
+        <label class="f">הכנסות (₪)<input class="i" id="rv-rev" type="number" min="0" required value=${rev} onInput=${e=>setRev(e.target.value)}/></label>
+        <label class="f">הוצאות אחרות (₪)<input class="i" id="rv-oth" type="number" min="0" value=${oth} onInput=${e=>setOth(e.target.value)}/></label>
+        <button class="btn" type="submit">${fin[m] ? 'עדכון החודש' : 'שמירה'}</button>
+      </form>
+      <div class="tbl-wrap">${keys.length===0 ? html`<${Empty}>עוד לא הוזנו נתונים</${Empty}>` : html`<table class="t">
+        <thead><tr><th>חודש</th><th>הכנסות</th><th>הוצאות אחרות</th><th></th></tr></thead>
+        <tbody>${keys.map(k => html`<tr style="cursor:pointer" onClick=${()=>setM(k)}><td><b>${monthName(k)}</b></td><td><span class="num">${money(fin[k].revenue)}</span></td><td><span class="num">${money(fin[k].other)}</span></td>
+          <td style="text-align:left"><${ConfirmBtn} label="" confirmLabel="למחוק?" icon="trash" cls="btn sm ghost" onConfirm=${()=>del(k)}/></td></tr>`)}</tbody></table>`}</div>
+    </div></div>`;
+}
+
+/* ---------------- sign-in screen ---------------- */
+const CAN = {
+  mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'אישור זמינות, החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה', 'הודעות ודוחות משמרת מכל הצוות'],
+  lead: ['המשמרות והשעות שלך', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'הגשת זמינות, בקשות החלפה והודעות למנהל'],
+  emp: ['המשמרות, המשימות והשעות שלך', 'הגשת זמינות שבועית', 'בקשות להחלפת משמרת', 'הודעות מהמנהל ומאחראי המשמרת'],
+};
+function LoginScreen(){
+  const s = useStore();
+  const [remember, setRemember] = useState(true);
+  const emp = s.realMgr ? null : teamList().find(e => e.userId===s.me.id);
+  const role = s.realMgr ? 'mgr' : emp ? (emp.isLead ? 'lead' : 'emp') : null;
+  const name = s.realMgr ? (s.me.name || 'מנהל') : (emp?.name || s.me.name || '');
+  return html`<div class="login"><div class="login-in">
+    <div class="login-brand"><span class="brand-mark"><${Ic} n="cup" s=${30}/></span>
+      <span class="brand-name">קפה <em>רון</em></span><p>מערכת המשמרות של הצוות</p></div>
+    <div class="card login-card">
+      ${s.justSignedOut && html`<div class="ok">התנתקת. כדי לחזור, לחצו על "כניסה".</div>`}
+      <div class="login-me"><${Avatar} name=${name} color=${s.realMgr ? s.me.color : (emp?.color || s.me.color)} size=${48}/><div style="min-width:0"><div style="font-size:18px;font-weight:700;color:var(--head)">שלום${name ? ', '+name : ''}</div>
+        ${role ? html`<span class=${'role-pill role-'+role}>${ROLE_LABEL[role]}</span>` : html`<span class="muted small">עוד לא ברשימת העובדים</span>`}</div></div>
+      ${role ? html`<div><div class="muted small" style="margin-bottom:8px">מה מחכה לך באפליקציה:</div>
+        <ul class="can">${CAN[role].map(t => html`<li><${Ic} n="check" s=${15}/>${t}</li>`)}</ul></div>`
+        : html`<p class="muted" style="margin:0">אחרי הכניסה אפשר לשלוח למנהל בקשת הצטרפות לצוות.</p>`}
+      <label class="check small"><input type="checkbox" id="remember" checked=${remember} onChange=${e=>setRemember(e.target.checked)}/>להישאר מחובר/ת במכשיר הזה</label>
+      <button class="btn" style="height:46px;font-size:16px" onClick=${()=>signIn(remember)}>${role==='mgr' ? 'כניסה כמנהל' : role ? 'כניסה' : 'המשך'}</button>
+      <p class="muted small" style="margin:0">הכניסה מתבצעת עם חשבון Claude שלך${s.me.name ? ` (${s.me.name})` : ''}. כדי להיכנס כאדם אחר, יש להתחבר לחשבון Claude שלו.</p>
+    </div>
+  </div></div>`;
+}
+
+/* ---------------- join screen (people who are not on the team yet) ---------------- */
+function JoinScreen(){
+  const s = useStore();
+  const [f, setF] = useState({name:'', phone:''});
+  const [err, setErr] = useState('');
+  useEffect(()=>{ if(s.me.name && !f.name) setF(x=>({...x, name:s.me.name})); },[]);
+  const send = async e => { e.preventDefault(); if(!f.name.trim()) return; setErr('');
+    try { await write('join/'+s.me.id, () => s.db.doc('join/'+s.me.id).set({name:f.name.trim(), phone:f.phone.trim(), at:Date.now()})); } catch(er){ setErr(errText(er)); } };
+  return html`<div class="center"><div class="card" style="max-width:440px;width:100%;padding:28px;text-align:right">
+    <div class="brand" style="margin-bottom:16px"><span class="brand-mark"><${Ic} n="cup" s=${19}/></span><span class="brand-name">קפה <em>רון</em></span></div>
+    ${s.myJoin ? html`<h2 style="font-size:20px">הבקשה נשלחה</h2><p class="muted">המנהל יאשר אותך בקרוב. אחרי האישור הדף יתעדכן לבד ותראו את המשמרות שלכם.</p>`
+      : html`<h2 style="font-size:20px">הצטרפות לצוות</h2><p class="muted" style="margin-top:4px">עוד לא מופיעים ברשימת העובדים. שלחו בקשה והמנהל יחבר אתכם.</p>
+      <form class="stack" style="gap:12px;margin-top:14px" onSubmit=${send}>
+        <label class="f">שם מלא<input class="i" id="jn-name" required value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/></label>
+        <label class="f">טלפון<input class="i ltr" id="jn-phone" type="tel" value=${f.phone} onInput=${e=>setF({...f,phone:e.target.value})}/></label>
+        ${err && html`<div class="err">${err}</div>`}
+        <button class="btn" type="submit">שליחת בקשה</button>
+      </form>`}
+    <button class="btn sm ghost" style="margin-top:14px" onClick=${signOut}><${Ic} n="logout" s=${15}/>התנתקות</button>
+  </div></div>`;
+}
+
+/* ---------------- app ---------------- */
+function App(){
+  const s = useStore();
+  const route = useRoute();
+  if(s.status==='loading') return html`<div class="spin" role="status" aria-label="טוען"></div>`;
+  if(s.status==='nocap') return html`<div class="center"><div style="max-width:420px;padding:16px"><div class="brand" style="justify-content:center;margin-bottom:12px"><span class="brand-mark"><${Ic} n="cup" s=${19}/></span><span class="brand-name">קפה <em>רון</em></span></div>
+    <p class="muted">כדי להשתמש באפליקציה צריך להיות מחוברים לחשבון Claude ולפתוח אותה מהקישור ששותף איתכם.</p></div></div>`;
+  if(!s.signedIn) return html`<${LoginScreen}/>`;
+  if(!s.isMgr && !myEmp()) return html`<${JoinScreen}/>`;
+  const r = ROUTES.find(x=>x.id===route);
+  const page = (r && !canSee(r)) ? 'dashboard' : route;
+  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, availability:Availability, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis}[page];
+  return html`<${Header} route=${page}/><main><${Page}/></main>${s.toast && html`<div class="toast" role="status">${s.toast}</div>`}`;
+}
+render(html`<${App}/>`, document.getElementById('app'));
+boot().catch(()=>{ S.status='nocap'; emit(); });
+</script>
+
+</body></html>

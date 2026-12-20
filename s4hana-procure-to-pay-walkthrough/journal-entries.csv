@@ -1,0 +1,11 @@
+step,document,transaction,gl_account,account_key,debit_ils,credit_ils
+3,Goods receipt,MIGO (movement type 101),Raw materials inventory,BSX,5000,0
+3,Goods receipt,MIGO (movement type 101),GR/IR clearing,WRX,0,5000
+4,Supplier invoice,MIRO,GR/IR clearing,WRX,5000,0
+4,Supplier invoice,MIRO,Price differences,PRD,100,0
+4,Supplier invoice,MIRO,Input VAT 18%,VST,918,0
+4,Supplier invoice,MIRO,Supplier payable (reconciliation account),,0,6018
+5,Outgoing payment,F110,Supplier payable (reconciliation account),,6018,0
+5,Outgoing payment,F110,Bank outgoing clearing,,0,6018
+6,Goods issue to cost center,MIGO (movement type 201),Raw material consumption,GBB-VBR,1000,0
+6,Goods issue to cost center,MIGO (movement type 201),Raw materials inventory,BSX,0,1000
