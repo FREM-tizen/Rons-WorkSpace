@@ -4,7 +4,7 @@
 
 **In short:** I'm an industrial engineer looking for information systems roles in ERP: SAP S/4HANA first, and also Oracle and Microsoft Dynamics 365. I've worked on two SAP rollouts in Israel, including S/4HANA FI, CO/FM and MM at the Israel Airports Authority, and I bring a year of hands-on finance experience to the FI/CO side. This repository shows how I work: process walkthroughs, a data migration check, a system I designed and built with Claude, and research on the ERP market.
 
-[LinkedIn](https://www.linkedin.com/in/ronfairmont/)
+[LinkedIn](https://www.linkedin.com/in/ron-fairmont/)
 
 ## What I bring
 
