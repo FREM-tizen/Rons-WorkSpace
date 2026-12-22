@@ -243,6 +243,23 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .aud{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--fg2);background:var(--muted);border-radius:99px;padding:2px 10px}
 .post-body{white-space:pre-wrap;word-break:break-word;font-size:15px}
 .post.unread{box-shadow:inset -3px 0 0 var(--accent)}
+.eom{position:relative;overflow:hidden;border-radius:18px;padding:22px 20px 18px;color:#fff;display:grid;gap:12px;justify-items:center;text-align:center;background:linear-gradient(135deg,#7b2d78 0%,#b8325a 45%,#b9501f 100%);box-shadow:0 10px 30px rgba(140,40,70,.28)}
+.eom>*{position:relative;z-index:1}
+.eom .cf{position:absolute;z-index:0;font-size:22px;opacity:.85;animation:eomf 5s ease-in-out infinite alternate}
+@keyframes eomf{from{transform:translateY(-5px) rotate(-9deg)}to{transform:translateY(7px) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.eom .cf{animation:none}}
+.eom-t{font-weight:700;font-size:15px;background:rgba(0,0,0,.2);border-radius:99px;padding:4px 16px}
+.eom-av{position:relative;border-radius:50%;padding:5px;background:linear-gradient(135deg,#ffe08a,#f5a524,#ffd3e6)}
+.eom-av .avatar{border:3px solid #fff;font-size:38px}
+.eom-av i{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-6deg);font-size:32px;font-style:normal;line-height:1}
+.eom-n{font-family:var(--font-display);font-weight:700;font-size:46px;line-height:.95}
+.eom-b{background:#fffaf0;color:#3b2a20;border-radius:14px;padding:12px 18px;font-size:16px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-width:560px;width:100%}
+.eom-bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.eom-bs span{background:#ffe7a8;color:#5a3300;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700}
+.eom-s{font-size:13px}
+.post.eom-post{padding:0 0 14px;border-radius:18px;overflow:hidden}
+.eom-post>*:not(.eom){margin-inline:16px}
+.eom-post>.eom{border-radius:0;box-shadow:none}
 .replies{display:grid;gap:6px;border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-inline-start:6px}
 .reply{font-size:14px}
 .reply b{color:var(--head)}
@@ -262,6 +279,12 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .task .meta{font-size:12px;color:var(--fg2)}
 .task .to{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);margin-inline-start:6px;white-space:nowrap}
 .task .to.me{background:var(--accent);color:var(--accent-fg)}
+.due{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--fg2);background:var(--muted);border-radius:6px;padding:1px 7px;margin-top:2px;flex-shrink:0;direction:ltr}
+.task.done .due{opacity:.6}
+.due.late{background:var(--warn-soft);color:var(--warn)}
+.remind{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);border:1px solid var(--warn);border-radius:var(--r-sm);padding:10px 14px;font-size:14px}
+.remind svg{color:var(--warn);flex-shrink:0;margin-top:2px}
+@media (max-width:560px){form.task-add{flex-wrap:wrap!important}form.task-add>input:first-child{flex-basis:100%}}
 .prog{height:6px;border-radius:3px;background:var(--muted);overflow:hidden;flex:1;min-width:80px}
 .prog i{display:block;height:100%;background:var(--sage);border-radius:3px}
 .tchip{font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;white-space:nowrap;background:var(--muted);color:var(--fg2)}
@@ -273,6 +296,22 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .assign-here{border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:99px;padding:2px 8px;font-size:12px;cursor:pointer}
 .weeknav{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:3px}
 .weeknav .lbl{min-width:120px;text-align:center;font-weight:600;font-size:14px;background:none;border:0;cursor:pointer}
+
+/* weekly availability */
+.wk{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg);overflow:hidden}
+.wk-day{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:52px}
+.wk-day:last-child{border-bottom:0}
+.wk-n{width:92px;flex-shrink:0}
+.wk-day.on .wk-n{color:var(--head);font-weight:700}
+.wk-rs{display:grid;gap:6px}
+.wk-r{display:flex;align-items:center;gap:6px}
+.wk-r .i{width:112px;height:34px;padding:0 8px}
+.wk-q{display:flex;flex-wrap:wrap;gap:4px;margin-inline-start:auto}
+.wk-q .pchip{padding:3px 9px;font-size:12px}
+@media (max-width:640px){.wk-q{margin-inline-start:0}}
+.wd{display:inline-flex;gap:3px}
+.wd span{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--fg2);opacity:.45}
+.wd span.on{background:var(--sage-soft);color:var(--sage-fg);opacity:1}
 
 /* tables */
 .tbl-wrap{overflow-x:auto}
@@ -387,6 +426,7 @@ const P = {
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
+  down:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
   arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}></svg>`;
@@ -394,13 +434,13 @@ const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fi
 /* ---------------- store ---------------- */
 const S = {
   status:'loading', db:null, user:null, me:null, isMgr:false,
-  team:{}, weeks:{}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
+  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
   threads:{}, notes:[], loaded:{}, toast:null,
 };
 const listeners = new Set();
 let emitQueued = false;
 function emit(){ if(emitQueued) return; emitQueued = true; requestAnimationFrame(()=>{ emitQueued=false; listeners.forEach(f=>f()); }); }
-function useStore(){ const [,f] = useState(0); useEffect(()=>{ const l=()=>f(x=>x+1); listeners.add(l); return ()=>listeners.delete(l); },[]); return S; }
+function useStore(){ const [,f] = useState(0); useEffect(()=>{ const l=()=>f(x=>x+1); listeners.add(l); l(); return ()=>listeners.delete(l); },[]); return S; }
 const docsToMap = snap => { const o = {}; snap.docs.forEach(d => { if(d.exists) o[d.id] = d.data(); }); return o; };
 
 let toastTimer;
@@ -496,8 +536,8 @@ async function boot(){
   S.signedIn = readSession()?.uid === (S.me.id || 'guest');
   const mark = k => { S.loaded[k] = true; if(S.status==='loading' && S.loaded.team && S.loaded.weeks) S.status='ready'; emit(); };
   const fail = k => () => { mark(k); };
-  db.collection('team').onSnapshot(s => { S.team = docsToMap(s); mark('team'); syncThreads(); }, fail('team'));
-  db.collection('weeks').onSnapshot(s => { S.weeks = docsToMap(s); mark('weeks'); syncReports(); syncBoard(); }, fail('weeks'));
+  db.collection('team').onSnapshot(s => { S.team = docsToMap(s); mergeLead(); mark('team'); syncThreads(); }, fail('team'));
+  db.collection('weeks').onSnapshot(s => { S.raw.weeks = docsToMap(s); mergeLead(); mark('weeks'); syncReports(); syncBoard(); }, fail('weeks'));
   db.doc('meta/tasks').onSnapshot(d => { S.taskTpl = d.exists ? d.data() : {}; emit(); }, ()=>{});
   db.doc('meta/owner').onSnapshot(d => {
     S.ownerUid = d.exists ? d.data().uid : null;
@@ -506,7 +546,8 @@ async function boot(){
     syncBoard(); emit();
   }, ()=>{});
   db.collection('avail').onSnapshot(s => { S.avail = docsToMap(s); mark('avail'); }, fail('avail'));
-  db.collection('swaps').onSnapshot(s => { S.swaps = docsToMap(s); mark('swaps'); }, fail('swaps'));
+  db.collection('swaps').onSnapshot(s => { S.raw.swaps = docsToMap(s); mergeLead(); mark('swaps'); }, fail('swaps'));
+  db.collection('leadops').onSnapshot(s => { S.raw.leadops = docsToMap(s); mergeLead(); mark('leadops'); }, fail('leadops'));
   if(S.isMgr){
     db.doc('mgr/details').onSnapshot(d => { S.details = d.exists ? d.data() : {}; emit(); }, ()=>{});
     db.doc('mgr/finance').onSnapshot(d => { S.finance = d.exists ? d.data() : {}; emit(); }, ()=>{});
@@ -582,9 +623,40 @@ function subChecks(key){
     const m = {}; snap.docs.forEach(d => { if(d.exists) m[d.id] = d.data(); }); S.checks[key] = m; emit();
   }, () => {});
 }
+const hm = m => `${pad(Math.floor(m/60))}:${pad(m%60)}`;
+/* When a task is due. Template hours are written for the usual shift; in a shorter or later shift (Saturday
+   morning) opening tasks keep their distance from the start and closing tasks from the end. */
+function dueOf(x, t){
+  const a = mins(x.start), b = mins(x.end);
+  if(!t.time) return hm(Math.max(a, b-60));
+  let m = mins(t.time);
+  const p = t.tpl && PRESETS.find(q => q.title===x.title);
+  if(p){ const pa = mins(p.start), pb = mins(p.end); if(pa!==a || pb!==b) m = m-pa <= pb-m ? a+(m-pa) : b-(pb-m); }
+  return hm(Math.min(b, Math.max(a, m)));
+}
+/* Automatic reminder: from REMIND_MIN before the shift ends, the lead is reminded of every task whose hour has
+   passed and is not ticked. Worked out live from the ticks, so it disappears once they are done. */
+const REMIND_MIN = 20;
+const remindAt = x => hm(Math.max(mins(x.start), mins(x.end)-REMIND_MIN));
+function reminderOf(x){
+  if(!x.lead || x.date!==iso(new Date()) || nowHM() < remindAt(x)) return null;
+  const ts = taskState(x), open = ts.tasks.filter(t => !ts.st[t.id]?.done && t.due <= nowHM());
+  return open.length ? {x, open, at: remindAt(x)} : null;
+}
+const todayReminders = () => allShifts().filter(x => x.date===iso(new Date())).map(reminderOf).filter(Boolean);
+const myReminders = () => { const e = myEmp(); return e ? todayReminders().filter(r => r.x.lead===e.id) : []; };
+const nTasks = n => n===1 ? 'משימה אחת' : `${n} משימות`;
+const toasted = new Set();
+function checkReminders(){
+  emit();   // keeps clocks and "late" marks up to date while the page stays open
+  if(S.status!=='ready' || !S.signedIn || S.isMgr) return;
+  myReminders().forEach(r => { if(toasted.has(r.x.id)) return; toasted.add(r.x.id); toast(`תזכורת: ${nTasks(r.open.length)} עוד לא סומנו כבוצעו במשמרת ${r.x.title}`); });
+}
+setInterval(checkReminders, 30000);
 function tasksOf(x){
   const tpl = (S.taskTpl.templates || {})[x.title] || [];
-  return [...tpl.map(t => ({...t, tpl:true})), ...(x.extraTasks || [])];
+  return [...tpl.map(t => ({...t, tpl:true})), ...(x.extraTasks || [])]
+    .map(t => ({...t, due: dueOf(x, t)})).sort((a,b) => a.due.localeCompare(b.due));
 }
 function taskState(x){
   const tasks = tasksOf(x), st = {};
@@ -663,6 +735,30 @@ function boardUnread(){
   }
   return n;
 }
+/* ---------------- employee of the month ----------------
+   A festive post from the manager to the whole team: board/<manager>/posts/eom-<YYYY-MM>, one per month, so saving again updates it. */
+const EOM_BADGES = ['😊 תמיד עם חיוך','🤝 עזרה לכולם','⏰ דייקנות','☕ קפה מושלם','💪 השקעה','💡 ראש גדול','❤️ יחס ללקוחות','🧹 סדר וניקיון'];
+const eomMonthName = k => `${MONTHS[Number(k.slice(5))-1]} ${k.slice(0,4)}`;
+const eomPost = month => (S.board[S.ownerUid]||[]).find(d => d.kind==='post' && d.eom?.month===month) || null;
+const prevMonth = () => { const n = new Date(); return iso(new Date(n.getFullYear(), n.getMonth()-1, 1)).slice(0,7); };
+/* due in the last 3 days of a month, and until the 5th of the next one */
+function eomDue(){
+  const n = new Date(), last = new Date(n.getFullYear(), n.getMonth()+1, 0).getDate();
+  const month = n.getDate() >= last-2 ? iso(n).slice(0,7) : n.getDate() <= 5 ? prevMonth() : null;
+  return month && teamList().length && S.board[S.ownerUid] && !eomPost(month) ? month : null;
+}
+const eomTitle = g => g==='f' ? 'עובדת החודש' : g==='m' ? 'עובד החודש' : 'עובד/ת החודש';
+function eomStats(empId, month){
+  let n = 0, h = 0, late = 0, absent = 0;
+  allShifts().filter(x => x.date.startsWith(month) && shiftEnded(x) && (x.assignees||[]).includes(empId)).forEach(x => {
+    const at = reportOf(x.id)?.att?.[empId];
+    if(at?.status==='absent') return absent++;
+    if(at?.status==='late') late++;
+    n++; h += hours(at?.start||x.start, at?.end||x.end);
+  });
+  return {n, h, late, absent};
+}
+const eomFocus = { value:false };
 const canPost = () => S.isMgr || isLeadEmp(myEmp());
 
 function reportOf(shiftId){
@@ -702,21 +798,128 @@ function updateWeek(wid, mutate){
     const next = mutate(cur);
     const doc = {...(S.weeks[wid]||{}), shifts: next};
     await S.db.doc('weeks/'+wid).set(doc);
-    S.weeks[wid] = doc; emit();
+    S.raw.weeks[wid] = doc; mergeLead(); emit();
   });
 }
 function setDoc(path, data){ return write(path, () => S.db.doc(path).set(data)); }
 function shiftLabel(s){ if(!s) return 'משמרת'; const d=parse(s.date); return `${s.title} · יום ${WEEKDAYS[d.getDay()]} ${dm(d)} · ${s.start}–${s.end}`; }
 function findShift(wid, sid){ return (S.weeks[wid]?.shifts||[]).find(s=>s.id===sid) || null; }
 
+/* ---------------- shift leads changing their own shift ----------------
+   Only the manager can write the weekly board. A lead writes changes in leadops/<their key>:
+   {changes:[{id, week, shiftId, out, in, at, note, reqId}], decisions:{<swap request id>:{status, at, change}}}.
+   Everyone's app applies a change only if its author leads that very shift, so nobody can touch another shift.
+   The manager's app then saves the result into the board and lists the change id in shift.ops, so it is applied once. */
+const shiftEndAt = x => { const [h,m] = x.end.split(':').map(Number), d = parse(x.date); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime(); };
+const keyEmp = key => teamList().find(e => empKey(e)===key) || null;
+let foldTimer;
+function mergeLead(){
+  const raw = S.raw, weeks = {...raw.weeks}, swaps = {...raw.swaps}, tw = new Set(), ts = new Set();
+  const authors = Object.entries(raw.leadops).map(([key,d]) => ({e:keyEmp(key), d})).filter(a => a.e);
+  authors.flatMap(({e,d}) => (d.changes||[]).map(c => ({...c, e}))).sort((a,b)=>a.at-b.at).forEach(c => {
+    const list = weeks[c.week]?.shifts, x0 = list?.find(x => x.id===c.shiftId);
+    if(!x0 || (x0.ops||[]).includes(c.id)) return;
+    const as = x0.assignees||[];
+    if(x0.lead!==c.e.id || c.out===x0.lead || !S.team[c.in] || as.includes(c.in) || c.at > shiftEndAt(x0) || c.at > Date.now()+300000) return;
+    if(c.out ? !as.includes(c.out) : as.length>=needOf(x0)) return;
+    const x = {...x0, assignees: c.out ? as.map(a => a===c.out ? c.in : a) : [...as, c.in], ops:[...(x0.ops||[]), c.id]};
+    weeks[c.week] = {...weeks[c.week], shifts: list.map(q => q===x0 ? x : q)}; tw.add(c.week);
+  });
+  Object.entries(swaps).forEach(([k,doc]) => (doc.requests||[]).forEach(r => {
+    if(r.status!=='pending') return;
+    const x = (weeks[r.week]?.shifts||[]).find(q => q.id===r.shiftId);
+    const a = x && authors.find(a => a.e.id===x.lead && a.d.decisions?.[r.id]);
+    if(!a || r.from===a.e.id) return;
+    const dec = a.d.decisions[r.id];
+    if(dec.status==='approved' ? !(x.ops||[]).includes(dec.change) : dec.status!=='rejected') return;
+    swaps[k] = {...swaps[k], requests: swaps[k].requests.map(q => q.id===r.id ? {...q, status:dec.status, by:a.e.id} : q)}; ts.add(k);
+  }));
+  S.weeks = weeks; S.swaps = swaps;
+  if(S.realMgr && (tw.size || ts.size)){ clearTimeout(foldTimer); foldTimer = setTimeout(() => {
+    if(S.previewAs) return;
+    tw.forEach(w => setDoc('weeks/'+w, S.weeks[w]).catch(()=>{})); ts.forEach(k => setDoc('swaps/'+k, S.swaps[k]).catch(()=>{}));
+  }, 1200); }
+}
+/* why a person can't take a shift without the manager: null means a clean change */
+function takeIssues(empId, x, outId){
+  const list = (S.weeks[x.week || weekId(x.date)]?.shifts||[]).map(q => q.id===x.id ? {...q, assignees:(q.assignees||[]).filter(a=>a!==outId && a!==empId).concat(empId)} : q);
+  const out = [];
+  if(availIssue(empId, x)) out.push('מחוץ לזמינות');
+  if(list.some(o => o.id!==x.id && o.date===x.date && (o.assignees||[]).includes(empId))) out.push('כבר עובד/ת באותו יום');
+  const q = overQuota(empId, list); if(q) out.push(`מעל המכסה (${fh(q.h)}/${fh(q.max)})`);
+  return out;
+}
+const canLeadEdit = x => { const e = myEmp(); return !S.isMgr && !!e && x.lead===e.id && !shiftEnded(x); };
+/* where a pending swap request waits: with the shift's lead, or with the manager and why */
+function routeOf(r){
+  const x = findShift(r.week, r.shiftId), mgr = why => ({who:'mgr', why});
+  if(!x) return mgr('המשמרת נמחקה');
+  if(!x.lead) return mgr('למשמרת אין אחראי/ת');
+  if(x.lead===r.from) return mgr('המבקש/ת אחראי/ת המשמרת');
+  if(shiftEnded(x)) return mgr('המשמרת הסתיימה');
+  const iss = (x.assignees||[]).includes(r.to) ? ['המחליף/ה כבר במשמרת'] : takeIssues(r.to, x, r.from);
+  if(iss.length) return mgr(`${empName(r.to).split(' ')[0]}: ${iss.join(', ')}`);
+  if(Date.now()-r.createdAt > 86400000) return {who:'mgr', lead:x.lead, why:`${empName(x.lead)} לא ענה/תה תוך 24 שעות`};
+  return {who:'lead', lead:x.lead};
+}
+const pendingSwaps = () => allRequests().filter(r => r.status==='pending');
+const mgrSwaps = () => pendingSwaps().filter(r => { const t = routeOf(r); return t.who==='mgr' || !S.team[t.lead]?.userId; });
+const leadSwaps = () => { const e = myEmp(); return e ? pendingSwaps().filter(r => r.from!==e.id && findShift(r.week, r.shiftId)?.lead===e.id) : []; };
+const changeText = c => c.out ? `${empName(c.in)} במקום ${empName(c.out)}` : `${empName(c.in)} נוסף/ה`;
+/* changes that took effect, newest first */
+function leadLog(){
+  return Object.entries(S.raw.leadops).flatMap(([key,d]) => { const by = keyEmp(key); return by ? (d.changes||[]).map(c => { const x = findShift(c.week, c.shiftId); return {...c, by, x, undone:(x?.undone||[]).includes(c.id)}; }) : []; })
+    .filter(c => c.x && (c.x.ops||[]).includes(c.id)).sort((a,b)=>b.at-a.at);
+}
+const saveLeadOps = async mutate => {
+  const key = meKey(), cur = clone(S.raw.leadops[key]||{}), old = Date.now()-90*86400000;
+  cur.changes = (cur.changes||[]).filter(c => c.at>old); cur.decisions = Object.fromEntries(Object.entries(cur.decisions||{}).filter(([,d]) => d.at>old));
+  mutate(cur); await setDoc('leadops/'+key, cur);
+  S.raw.leadops[key] = cur; mergeLead(); emit();
+};
+async function leadChange(x, out, inn, note, req){
+  const c = {id:uid(), week:x.week || weekId(x.date), shiftId:x.id, out:out||null, in:inn, at:Date.now(), note:note||'', reqId:req?.id||null};
+  await saveLeadOps(d => { d.changes.push(c); if(req) d.decisions[req.id] = {status:'approved', at:c.at, change:c.id}; });
+  if(!(findShift(c.week, c.shiftId)?.ops||[]).includes(c.id)){ toast('השינוי לא התקבל, כי הלוח השתנה בינתיים. רעננו ונסו שוב.'); return false; }
+  const path = `threads/${meKey()}/msgs/lead-${c.id}`;
+  try { await write(path, () => S.db.doc(path).set({from:'emp', auto:true, category:'schedule_issue', at:Date.now(), body:`🔄 הודעה אוטומטית: שיניתי שיבוץ במשמרת ${shiftLabel(x)}\n${changeText(c)}${req ? '\nבעקבות בקשת החלפה' : ''}${note ? `\nסיבה: ${note}` : ''}`})); toast('השיבוץ עודכן והמנהל קיבל הודעה'); }
+  catch { toast('השיבוץ עודכן, אבל ההודעה למנהל לא נשלחה. כתבו לו בעצמכם.'); }
+  return true;
+}
+async function undoLeadChange(c){
+  const x = findShift(c.week, c.shiftId);
+  if(!x || !(x.assignees||[]).includes(c.in)) return toast('השיבוץ כבר השתנה מאז, אפשר לתקן אותו בלוח');
+  try {
+    await updateWeek(c.week, l => l.map(q => q.id!==c.shiftId ? q : {...q, undone:[...(q.undone||[]), c.id], assignees:q.assignees.flatMap(a => a!==c.in ? [a] : c.out && S.team[c.out] && !q.assignees.includes(c.out) ? [c.out] : [])}));
+    if(c.reqId) for(const [k,d] of Object.entries(S.swaps)) if((d.requests||[]).some(r => r.id===c.reqId)) await setDoc('swaps/'+k, {...d, requests:d.requests.map(r => r.id===c.reqId ? {...r, status:'rejected', by:null} : r)});
+    const t = `המנהל ביטל שינוי שיבוץ: ${changeText(c)}, ${shiftLabel(x)}`; new Set([c.by.id, c.in, c.out].filter(Boolean)).forEach(id => notify(empById(id), t, 'schedule'));
+    toast('השינוי בוטל');
+  } catch {}
+}
+
+/* ---------------- weekly availability ----------------
+   Set by the manager in the employee card: avail/<employee key> = {slots:[{id, weekday, start, end, status}]}. */
+const slotsOf = e => (S.avail[empKey(e)]?.slots || []).filter(x => x.status!=='rejected');
+/* touching or overlapping ranges count as one, so 07-15 + 15-22 also covers 11-17 */
+function mergeRanges(list){
+  const out = [];
+  list.filter(r => r.start && r.end && r.end>r.start).sort((a,b)=>a.start.localeCompare(b.start)).forEach(r => {
+    const last = out[out.length-1];
+    if(last && r.start<=last.end){ if(r.end>last.end) last.end = r.end; } else out.push({start:r.start, end:r.end});
+  });
+  return out;
+}
+const weekOf = e => WEEKDAYS.map((_,i) => mergeRanges(slotsOf(e).filter(x => x.weekday===i)));
+const isAvailable = (e, shift) => weekOf(e)[parse(shift.date).getDay()].some(r => r.start<=shift.start && r.end>=shift.end);
+const sameWeek = (a,b) => JSON.stringify(a)===JSON.stringify(b);
+const weekError = week => { const i = week.findIndex(list => list.some(r => !r.start || !r.end || r.end<=r.start)); return i<0 ? '' : `זמינות, יום ${WEEKDAYS[i]}: שעת הסיום חייבת להיות אחרי שעת ההתחלה`; };
+const saveWeek = (key, week) => setDoc('avail/'+key, {slots: week.flatMap((list,i) => mergeRanges(list).map(r => ({id:uid(), weekday:i, start:r.start, end:r.end, status:'approved'})))});
+
 /* ---------------- conflicts & quota ---------------- */
 function availIssue(empId, shift){
   const e = empById(empId); if(!e) return null;
-  const doc = S.avail[empKey(e)];
-  if(!doc || !(doc.slots||[]).length) return null; // no availability submitted: nothing to compare against
-  const wd = parse(shift.date).getDay();
-  const ok = doc.slots.some(x => x.status!=='rejected' && x.weekday===wd && x.start<=shift.start && x.end>=shift.end);
-  return ok ? null : 'מחוץ לזמינות';
+  if(!slotsOf(e).length) return null; // no availability set: nothing to compare against
+  return isAvailable(e, shift) ? null : 'מחוץ לזמינות';
 }
 function overlapIssue(empId, shift, list){
   return list.some(o => o.id!==shift.id && o.date===shift.date && (o.assignees||[]).includes(empId) && o.start<shift.end && shift.start<o.end) ? 'משמרת חופפת' : null;
@@ -738,30 +941,10 @@ function weekWarnings(wid){
   const short = shortList.reduce((a,x)=>a + needOf(x) - (x.assignees||[]).length, 0);
   return {outside, overlap, over, noLead, short, shortShifts:shortList.length};
 }
-function pendingSlots(){
-  return teamList().flatMap(e => (S.avail[empKey(e)]?.slots||[]).filter(x=>x.status==='pending').map(x => ({...x, emp:e, key:empKey(e)})));
-}
-async function setSlotStatus(key, ids, status){
-  const doc = clone(S.avail[key] || {slots:[]});
-  const changed = doc.slots.filter(x => ids.includes(x.id) && x.status!==status);
-  if(!changed.length) return;
-  doc.slots = doc.slots.map(x => ids.includes(x.id) ? {...x, status} : x);
-  await setDoc('avail/'+key, doc);
-  const emp = teamList().find(e => empKey(e)===key);
-  const word = status==='approved' ? 'אושרה' : status==='rejected' ? 'נדחתה' : 'הוחזרה לבדיקה';
-  const body = changed.length===1 ? `הזמינות שלך ליום ${WEEKDAYS[changed[0].weekday]} ${changed[0].start}–${changed[0].end} ${word}` : `${changed.length} משבצות זמינות שהגשת ${status==='approved'?'אושרו':status==='rejected'?'נדחו':'הוחזרו לבדיקה'}`;
-  notify(emp, body, 'availability');
-}
-
 /* ---------------- planning: auto-fill, copy, publish ---------------- */
-function covers(e, x){
-  const doc = S.avail[empKey(e)];
-  if(!doc || !(doc.slots||[]).length) return false; // auto-fill only uses people who submitted availability
-  const wd = parse(x.date).getDay();
-  return doc.slots.some(sl => sl.status!=='rejected' && sl.weekday===wd && sl.start<=x.start && sl.end>=x.end);
-}
+const covers = (e, x) => isAvailable(e, x); // people without availability in their card are never auto-assigned
 /* Fill each future shift: a lead first, then people up to the shift's need.
-   Rules: inside availability, one shift per day per person, never over the weekly quota.
+   Rules: inside the hours set in the employee card, one shift per day per person, never over the weekly quota.
    Fairness: whoever has the fewest hours (relative to quota) goes first; Friday/Saturday shifts are spread out. */
 function planWeek(wid, mode){
   const today = iso(new Date());
@@ -831,7 +1014,6 @@ const ROUTES = [
   {id:'dashboard', label:'סיכום', icon:'grid'},
   {id:'schedule', label:'משמרות', icon:'cal'},
   {id:'tasks', label:'משימות', icon:'list'},
-  {id:'availability', label:'זמינות', icon:'clock'},
   {id:'swaps', label:'החלפות', icon:'swap'},
   {id:'messages', label:'הודעות', icon:'msg'},
   {id:'reports', label:'דוחות', icon:'clip', lead:true},
@@ -867,7 +1049,7 @@ function Modal({onClose, wide, children}){
 function ConfirmBtn({label, confirmLabel, onConfirm, cls='btn sm out', icon}){
   const [arm, setArm] = useState(false);
   useEffect(()=>{ if(!arm) return; const t=setTimeout(()=>setArm(false),4000); return ()=>clearTimeout(t); },[arm]);
-  return html`<button class=${arm?'btn sm danger':cls} onClick=${e=>{ e.stopPropagation(); if(arm){ setArm(false); onConfirm(); } else setArm(true); }}>
+  return html`<button type="button" class=${arm?'btn sm danger':cls} onClick=${e=>{ e.stopPropagation(); if(arm){ setArm(false); onConfirm(); } else setArm(true); }}>
     ${icon && !arm ? html`<${Ic} n=${icon} s=${15}/>` : null}${arm ? (confirmLabel||'לחצו שוב לאישור') : label}</button>`;
 }
 function PageHead({title, desc, children}){
@@ -882,27 +1064,34 @@ function Bell(){
   useEffect(()=>{ if(!open) return; const f=e=>{ if(ref.current && !ref.current.contains(e.target)) setOpen(false); }; document.addEventListener('pointerdown',f); return ()=>document.removeEventListener('pointerdown',f); },[open]);
   let items = [];
   if(s.isMgr){
-    const pend = Object.values(s.swaps).flatMap(d=>d.requests||[]).filter(r=>r.status==='pending');
-    if(pend.length) items.push({body:`${pend.length} בקשות החלפה ממתינות לאישור`, page:'swaps', unread:true});
+    const pend = mgrSwaps();
+    if(pend.length) items.push({body:`${pend.length} בקשות החלפה ממתינות לאישור שלך`, page:'swaps', unread:true});
     teamList().forEach(e => { const t = s.threads[empKey(e)]; if(!t) return; const n = t.msgs.filter(m=>m.from==='emp' && m.at > (t.meta.mgrReadAt||0)).length; if(n) items.push({body:`${n} הודעות חדשות מ${e.name}`, page:'messages', emp:e.id, unread:true}); });
     const mr = missingReports().length;
     if(mr) items.push({body:`${mr} דוחות סוף משמרת חסרים`, page:'reports', unread:true});
     const bu = boardUnread();
     if(bu) items.push({body:`${bu} הודעות צוות חדשות`, page:'messages', tab:'team', unread:true});
+    const em = eomDue();
+    if(em) items.push({body:`🏆 הגיע הזמן לבחור עובד/ת החודש של ${eomMonthName(em)} ולכתוב כמה מילים`, page:'messages', tab:'team', eom:true, unread:true});
+    todayReminders().filter(r => !shiftEnded(r.x)).forEach(r => items.push({body:`תזכורת אוטומטית לאחראי/ת ${empName(r.x.lead)}: ${nTasks(r.open.length)} לא בוצעו במשמרת ${r.x.title}`, page:'tasks', unread:true}));
     const ot = openTasksEnded(3);
     if(ot) items.push({body:`${ot} משימות לא בוצעו במשמרות שהסתיימו`, page:'tasks', unread:true});
     const since = iso(addDays(new Date(), -3));
     allShifts().filter(x => x.date>=since).forEach(x => { const r = reportOf(x.id); if(r && (r.flags||[]).length) items.push({body:`דוח ${x.title} ${dm(x.date)}: ${r.flags.join(', ')}`, page:'reports', unread:true}); });
-    const pa = pendingSlots().length;
-    if(pa) items.push({body:`${pa} משבצות זמינות ממתינות לאישור`, page:'availability', unread:true});
     const j = Object.keys(s.joins).length;
     if(j) items.push({body:`${j} בקשות הצטרפות לצוות`, page:'employees', unread:true});
   } else {
     items = (s.previewAs ? [] : s.notes).slice(0,30).map(n=>({...n, unread:!n.read}));
     const me = myEmp(); const mr = me ? missingReports(me.id).length : 0;
     if(mr) items.unshift({body:`יש לך ${mr} דוחות סוף משמרת למילוי`, page:'reports', unread:true});
+    if(me){
+      const ls = leadSwaps().filter(r => routeOf(r).who==='lead').length;
+      if(ls) items.unshift({body:`${ls} בקשות החלפה במשמרות שלך ממתינות לאישורך`, page:'swaps', unread:true});
+      leadLog().filter(c => !c.undone && c.by.id!==me.id && (c.in===me.id || c.out===me.id) && c.at > Date.now()-2*86400000 && !shiftEnded(c.x)).forEach(c => items.unshift({body:`${c.by.name}: ${c.in===me.id ? 'שובצת למשמרת' : 'הוחלפת במשמרת'} ${shiftLabel(c.x)}`, page:'schedule', unread:true}));
+    }
     const bu = boardUnread();
     if(bu) items.unshift({body:`${bu} הודעות צוות חדשות`, page:'messages', tab:'team', unread:true});
+    myReminders().forEach(r => items.unshift({body:`⏰ תזכורת: ${nTasks(r.open.length)} עוד לא בוצעו במשמרת ${r.x.title} (עד ${r.x.end}): ${r.open.map(t=>t.text).join(', ')}`, page:'tasks', unread:true}));
     const mt = myOpenAssigned().length;
     if(mt) items.unshift({body:`יש לך ${mt} משימות פתוחות`, page:'tasks', unread:true});
   }
@@ -912,6 +1101,7 @@ function Bell(){
     if(!s.isMgr && !s.previewAs && it.id && !it.read) write(`notes/${s.me.id}/items/${it.id}`, ()=>s.db.doc(`notes/${s.me.id}/items/${it.id}`).update({read:true})).catch(()=>{});
     if(it.emp) msgSel.value = it.emp;
     if(it.tab) msgTab.value = it.tab;
+    if(it.eom) eomFocus.value = true;
     go(it.page || 'dashboard');
   };
   const markAll = async () => {
@@ -991,7 +1181,7 @@ function Dashboard(){
   const max = Number(emp?.maxHours||0);
   const weekAll = shifts.filter(x=>x.date>=wFrom && x.date<=wTo);
   const ww = s.isMgr ? weekWarnings(wFrom) : null;
-  const pend = Object.values(s.swaps).flatMap(d=>d.requests||[]).filter(r=>r.status==='pending').length;
+  const pend = mgrSwaps().length;
   const unreadMsgs = teamList().reduce((a,e)=>{ const t=s.threads[empKey(e)]; return a + (t ? t.msgs.filter(m=>m.from==='emp' && m.at>(t.meta.mgrReadAt||0)).length : 0); },0);
   const firstName = (s.isMgr ? s.me.name : emp?.name || s.me.name || '').split(' ')[0];
 
@@ -1037,17 +1227,16 @@ function Dashboard(){
 }
 function MgrAlerts({wid}){
   const w = weekWarnings(wid);
-  const pa = pendingSlots().length;
   const parts = [];
   if(w.outside) parts.push(`${w.outside} שיבוצים מחוץ לזמינות`);
   if(w.overlap) parts.push(`${w.overlap} שיבוצים במשמרות חופפות`);
   if(w.over.length) parts.push(`מעל מכסת השעות: ${w.over.join(', ')}`);
   if(w.noLead) parts.push(`${w.noLead} משמרות בלי אחראי/ת`);
   if(w.short) parts.push(`חסרים ${w.short} אנשים ב-${w.shortShifts} משמרות`);
-  return html`${parts.length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
-      <span><b style="color:var(--warn)">לבדיקה השבוע:</b> ${parts.join(' · ')}</span><button class="btn sm" onClick=${()=>go('schedule')}>ללוח</button></div>` : null}
-    ${pa ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <span>${pa} משבצות זמינות ממתינות לאישור שלך.</span><button class="btn sm" onClick=${()=>go('availability')}>לאישור</button></div>` : null}`;
+  const em = eomDue();
+  return html`${em ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);color:var(--fg)">
+      <span>🏆 <b>סוף החודש:</b> עוד לא בחרת עובד/ת החודש של ${eomMonthName(em)}</span><button class="btn sm" onClick=${()=>{ msgTab.value='team'; eomFocus.value=true; go('messages'); }}>לבחירה</button></div>` : null}${parts.length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
+      <span><b style="color:var(--warn)">לבדיקה השבוע:</b> ${parts.join(' · ')}</span><button class="btn sm" onClick=${()=>go('schedule')}>ללוח</button></div>` : null}`;
 }
 function WeekTable({shifts, ws}){
   return html`<div class="card" style="margin-top:16px">
@@ -1068,6 +1257,7 @@ function Schedule(){
   const [sel, setSel] = useState(null);
   const [drop, setDrop] = useState(null);
   const [edit, setEdit] = useState(null);
+  const [leadEdit, setLeadEdit] = useState(null);
   const [onlyMine, setOnlyMine] = useState(true);
   const [tool, setTool] = useState(null); // 'copy' | 'auto' | 'publish'
   const [undo, setUndo] = useState(null);
@@ -1197,12 +1387,14 @@ function Schedule(){
                     ${s.isMgr && sel && !as.includes(sel) && html`<button class="assign-here" onClick=${()=>assign(x, sel)}>+ שבץ כאן</button>`}
                     ${!s.isMgr && !as.length && html`<span class="muted small">לא מאויש</span>`}
                   </div>
+                  ${canLeadEdit(x) ? html`<button class="btn sm out" style="margin-top:8px;width:100%;justify-content:center" onClick=${()=>setLeadEdit({...x, week:wid})}><${Ic} n="swap" s=${14}/>שינוי שיבוץ</button>` : null}
                   ${s.isMgr && as.some(a=>iss[a].length) ? html`<div class="shift-warn">${['מחוץ לזמינות','משמרת חופפת'].map(k => { const who = as.filter(a=>iss[a].includes(k)).map(a=>empName(a).split(' ')[0]); return who.length ? html`<div>⚠ ${k}: ${who.join(', ')}</div>` : null; })}</div>` : null}
                 </div>`; })}
             </div></section>`; })}
       </div>
     </div>
     ${edit && html`<${ShiftDialog} key=${edit.shift?.id||edit.date} date=${edit.date} shift=${edit.shift} onClose=${()=>setEdit(null)}/>`}
+    ${leadEdit && html`<${LeadShiftDialog} key=${leadEdit.id} shift=${leadEdit} onClose=${()=>setLeadEdit(null)}/>`}
     ${tool==='auto' && html`<${AutoFillDialog} wid=${wid} onClose=${()=>setTool(null)} onApplied=${u=>{ setTool(null); setUndo(u); }}/>`}
     ${tool==='copy' && html`<${CopyWeekDialog} wid=${wid} onClose=${()=>setTool(null)} onDone=${()=>{ setTool(null); setOffset(offset+1); }}/>`}
     ${tool==='publish' && html`<${PublishDialog} wid=${wid} onClose=${()=>setTool(null)}/>`}
@@ -1213,7 +1405,7 @@ function AutoFillDialog({wid, onClose, onApplied}){
   const [busy, setBusy] = useState(false);
   const plan = useMemo(() => planWeek(wid, mode), [wid, mode]);
   const ws = parse(wid);
-  const noAvail = teamList().filter(e => !(S.avail[empKey(e)]?.slots||[]).length).map(e=>e.name);
+  const noAvail = teamList().filter(e => !slotsOf(e).length).map(e=>e.name);
   const apply = async () => {
     setBusy(true);
     const prev = clone(S.weeks[wid]?.shifts || []);
@@ -1226,7 +1418,7 @@ function AutoFillDialog({wid, onClose, onApplied}){
   plan.added.forEach(a => (byShift[a.x.id] ??= {x:a.x, people:[]}).people.push(a));
   return html`<${Modal} onClose=${onClose} wide>
     <h2>מילוי אוטומטי</h2>
-    <p class="muted" style="margin:0 0 14px">שבוע ${dm(ws)}–${dm(addDays(ws,6))} · רק משמרות מהיום והלאה. המערכת שומרת על זמינות, מכסת שעות, משמרת אחת ביום לכל עובד, אחראי/ת בכל משמרת וחלוקה הוגנת של סופי שבוע.</p>
+    <p class="muted" style="margin:0 0 14px">שבוע ${dm(ws)}–${dm(addDays(ws,6))} · רק משמרות מהיום והלאה. המערכת משבצת לפי הימים והשעות שבכרטיס של כל עובד, ושומרת על מכסת שעות, משמרת אחת ביום לכל עובד, אחראי/ת בכל משמרת וחלוקה הוגנת של סופי שבוע.</p>
     <div class="stack" style="gap:8px">
       <label class=${'radio'+(mode==='fill'?' on':'')}><input type="radio" name="am" checked=${mode==='fill'} onChange=${()=>setMode('fill')}/><span><b>השלמת חוסרים</b><br/><span class="muted small">השיבוצים הקיימים נשארים, ממלאים רק מקומות פנויים</span></span></label>
       <label class=${'radio'+(mode==='rebuild'?' on':'')}><input type="radio" name="am" checked=${mode==='rebuild'} onChange=${()=>setMode('rebuild')}/><span><b>בנייה מחדש</b><br/><span class="muted small">מנקה את השיבוצים מהיום והלאה ובונה סידור חדש</span></span></label>
@@ -1234,7 +1426,7 @@ function AutoFillDialog({wid, onClose, onApplied}){
     <h3 style="font-size:15px;margin:16px 0 8px">${plan.added.length ? `ישובצו ${plan.added.length} אנשים${plan.removed ? `, יוסרו ${plan.removed}` : ''}` : plan.removed ? `יוסרו ${plan.removed} שיבוצים שלא עומדים בכללים (מחוץ לזמינות, כפל ביום או מעל המכסה)` : 'אין את מי להוסיף'}</h3>
     ${plan.added.length ? html`<div class="plan-list">${Object.values(byShift).map(g => html`<div><b>${WEEKDAYS[parse(g.x.date).getDay()]} ${dm(g.x.date)} · ${g.x.title}:</b> ${g.people.map(p => (p.lead ? '★ ' : '') + empName(p.a)).join(', ')}</div>`)}</div>` : null}
     ${plan.short.length ? html`<div class="note" style="margin-top:12px;background:var(--warn-soft);color:var(--fg)"><b style="color:var(--warn)">לא נמצאו מספיק אנשים:</b> ${plan.short.map(sh => `${WEEKDAYS[parse(sh.x.date).getDay()]} ${sh.x.title} (${[sh.miss ? `חסרים ${sh.miss}` : '', sh.noLead ? 'בלי אחראי/ת' : ''].filter(Boolean).join(', ')})`).join(' · ')}</div>` : null}
-    ${noAvail.length ? html`<p class="muted small" style="margin:10px 0 0">לא שובצו כי לא הגישו זמינות: ${noAvail.join(', ')}</p>` : null}
+    ${noAvail.length ? html`<p class="muted small" style="margin:10px 0 0">לא ישובצו כי לא הוגדרה להם זמינות בכרטיס העובד: ${noAvail.join(', ')}</p>` : null}
     <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy || (!plan.added.length && !plan.removed)} onClick=${apply}>החלת הסידור</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
   </${Modal}>`;
 }
@@ -1320,7 +1512,9 @@ function MyTodayTasks({emp}){
   const today = iso(new Date());
   const list = allShifts().filter(x => x.date===today && (x.assignees||[]).includes(emp.id) && tasksOf(x).length);
   if(!list.length) return null;
-  return html`<div class="card" style="margin-top:16px"><div class="card-h"><div><h2>המשימות שלי היום</h2><p>${list.some(x=>x.lead===emp.id) ? 'את/ה אחראי/ת: מסמנים כל משימה כשהיא בוצעה' : 'המשימות שהוטלו עליך מסומנות'}</p></div>
+  const rem = myReminders();
+  return html`${rem.map(r => html`<div class="remind" role="alert" style="margin-top:16px"><${Ic} n="bell" s=${18}/><div><b>תזכורת לפני סוף המשמרת (${r.x.end})</b><div>${nTasks(r.open.length)} עוד לא סומנו: ${r.open.map(t=>t.text).join(' · ')}</div></div></div>`)}
+  <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>המשימות שלי היום</h2><p>${list.some(x=>x.lead===emp.id) ? 'את/ה אחראי/ת: מסמנים כל משימה כשהיא בוצעה' : 'המשימות שהוטלו עליך מסומנות'}</p></div>
     <button class="btn sm out" onClick=${()=>go('tasks')}><${Ic} n="list" s=${15}/>לכל המשימות</button></div>
     <div class="card-b">${list.map(x => html`<${TaskList} x=${x} compact/>`)}</div></div>`;
 }
@@ -1329,11 +1523,13 @@ function TaskList({x, compact}){
   const ts = taskState(x);
   const me = myEmp();
   const [text, setText] = useState('');
+  const [time, setTime] = useState(hm(Math.max(mins(x.start), mins(x.end)-60)));
+  const isToday = x.date===iso(new Date()), rem = reminderOf(x);
   const [to, setTo] = useState('');
   const add = async e => {
     e.preventDefault(); const t = text.trim(); if(!t) return;
     try {
-      await updateWeek(x.week || weekId(x.date), l => l.map(y => y.id===x.id ? {...y, extraTasks:[...(y.extraTasks||[]), {id:uid(), text:t, to: to || null}]} : y));
+      await updateWeek(x.week || weekId(x.date), l => l.map(y => y.id===x.id ? {...y, extraTasks:[...(y.extraTasks||[]), {id:uid(), text:t, to: to || null, time: time || null}]} : y));
       if(to) notify(empById(to), `משימה חדשה במשמרת ${shiftLabel(x)}: ${t}`, 'tasks');
       setText(''); setTo('');
     } catch {}
@@ -1344,16 +1540,18 @@ function TaskList({x, compact}){
     <div class="row" style="flex-wrap:nowrap"><b style="white-space:nowrap">${x.title} <span class="muted small num">${x.start}–${x.end}</span></b>
       <div class="prog"><i style=${{width:pct+'%'}}></i></div><span class="small num" style="white-space:nowrap">${ts.done}/${ts.total}</span></div>
     ${!compact && html`<div class="muted small" style="margin-top:2px">${x.lead ? '★ אחראי/ת: '+empName(x.lead) : 'אין אחראי/ת'}${(x.assignees||[]).length ? ' · '+(x.assignees||[]).filter(a=>a!==x.lead).map(a=>empName(a).split(' ')[0]).join(', ') : ''}</div>`}
+    ${rem && !compact ? html`<div class="remind" role="status" style="margin-top:8px"><${Ic} n="bell" s=${16}/><div>${s.isMgr ? html`<b>תזכורת אוטומטית לאחראי/ת מ-${rem.at}:</b> ` : html`<b>תזכורת:</b> `}${nTasks(rem.open.length)} עוד לא סומנו כבוצעו</div></div>` : null}
     ${ts.total===0 ? html`<div class="muted small" style="padding:8px 0">אין משימות למשמרת הזו${s.isMgr ? '. הוסיפו למטה או הגדירו תבנית.' : ''}</div>` : html`<div class="tasks">${ts.tasks.map(t => { const st = ts.st[t.id]; const done = !!st?.done; const can = canTick(x, t);
       return html`<label class=${'task'+(done?' done':'')}>
-        <input type="checkbox" checked=${done} disabled=${!can} onChange=${e=>tickTask(x, t, e.target.checked).catch(()=>{})} aria-label=${t.text}/>
+        <input type="checkbox" checked=${done} disabled=${!can} onChange=${e=>tickTask(x, t, e.target.checked).catch(()=>{})} aria-label=${`${t.due} ${t.text}`}/>
+        <span class=${'due'+(isToday && !done && t.due<=nowHM() ? ' late' : '')} title=${isToday && !done && t.due<=nowHM() ? 'עבר הזמן' : 'שעת ביצוע'}>${t.due}</span>
         <span class="tt"><span class="txt">${t.text}</span>${t.to ? html`<span class=${'to'+(me && t.to===me.id ? ' me' : '')}>${me && t.to===me.id ? 'שלך' : empName(t.to).split(' ')[0]}</span>` : null}
           ${st?.done ? html`<div class="meta">בוצע ${st.by ? 'ע"י '+empName(st.by).split(' ')[0] : 'ע"י המנהל'} · ${pad(new Date(st.at).getHours())}:${pad(new Date(st.at).getMinutes())}</div>` : null}</span>
         ${s.isMgr && !t.tpl ? html`<button type="button" class="iconbtn" style="width:26px;height:26px" onClick=${e=>{ e.preventDefault(); del(t); }} aria-label="מחיקת משימה"><${Ic} n="x" s=${13}/></button>` : null}
       </label>`; })}</div>`}
-    ${s.isMgr && !compact && html`<form class="row" style="flex-wrap:nowrap;margin-top:6px" onSubmit=${add}>
+    ${s.isMgr && !compact && html`<form class="row task-add" style="flex-wrap:nowrap;margin-top:6px" onSubmit=${add}>
       <input class="i" id=${'nt-'+x.id} style="height:34px" placeholder="משימה חד-פעמית למשמרת הזו…" value=${text} onInput=${e=>setText(e.target.value)}/>
-      <select class="i" id=${'nto-'+x.id} style="height:34px;width:auto" value=${to} onChange=${e=>setTo(e.target.value)}><option value="">לכל המשמרת</option>${(x.assignees||[]).map(a => html`<option value=${a}>${empName(a)}</option>`)}</select>
+      <input class="i" type="time" style="height:34px;width:104px;flex-shrink:0;padding:0 8px" min=${x.start} max=${x.end} value=${time} onInput=${e=>setTime(e.target.value)} aria-label="שעת ביצוע"/>
       <button class="btn sm" type="submit" disabled=${!text.trim()}><${Ic} n="plus" s=${14}/>הוספה</button></form>`}
   </div>`;
 }
@@ -1385,107 +1583,44 @@ function TaskTemplates(){
   const tpl = s.taskTpl.templates || {};
   const titles = [...new Set(['בוקר','ערב', ...Object.keys(tpl), ...allShifts().map(x=>x.title)])];
   const [drafts, setDrafts] = useState({});
+  const [times, setTimes] = useState({});
+  const base = title => { const q = PRESETS.find(q=>q.title===title); return q ? hm(mins(q.end)-60) : '12:00'; };
+  const byTime = list => list.slice().sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
   const save = next => setDoc('meta/tasks', {...(S.taskTpl||{}), templates: next});
+  const setT = (title, id, v) => { const cur = (S.taskTpl.templates?.[title]||[]).find(t=>t.id===id); if(!v || !cur || cur.time===v) return;
+    const next = clone(S.taskTpl.templates); next[title] = byTime(next[title].map(t => t.id===id ? {...t, time:v} : t)); save(next).catch(()=>{}); };
   const add = (title, e) => { e.preventDefault(); const t = (drafts[title]||'').trim(); if(!t) return;
-    const next = clone(tpl); next[title] = [...(next[title]||[]), {id: uid(), text: t}];
+    const next = clone(tpl); next[title] = byTime([...(next[title]||[]), {id: uid(), text: t, time: times[title] || base(title)}]);
     save(next).then(()=>setDrafts({...drafts, [title]:''})).catch(()=>{}); };
   const del = (title, id) => { const next = clone(tpl); next[title] = (next[title]||[]).filter(t => t.id!==id); save(next).catch(()=>{}); };
   return html`<div class="grid g2">${titles.map(title => html`<div class="card" style="padding:16px">
     <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:17px">משמרת ${title}</h2><span class="muted small">${(tpl[title]||[]).length} משימות</span></div>
-    <div class="tpl-list">${(tpl[title]||[]).map(t => html`<div class="tpl-item"><span>${t.text}</span><button class="iconbtn" style="width:26px;height:26px" onClick=${()=>del(title, t.id)} aria-label="מחיקה"><${Ic} n="x" s=${13}/></button></div>`)}
+    <div class="tpl-list">${(tpl[title]||[]).map(t => html`<div class="tpl-item" key=${t.id}><input class="i" type="time" style="height:30px;width:104px;flex-shrink:0;padding:0 8px" value=${t.time||''} onBlur=${e=>setT(title, t.id, e.target.value)} aria-label=${`שעת ביצוע: ${t.text}`}/><span>${t.text}</span><button class="iconbtn" style="width:26px;height:26px" onClick=${()=>del(title, t.id)} aria-label="מחיקה"><${Ic} n="x" s=${13}/></button></div>`)}
       ${!(tpl[title]||[]).length && html`<div class="muted small">אין עדיין משימות קבועות</div>`}</div>
-    <form class="row" style="flex-wrap:nowrap;margin-top:10px" onSubmit=${e=>add(title, e)}><input class="i" id=${'tp-'+title} style="height:34px" placeholder="משימה קבועה חדשה…" value=${drafts[title]||''} onInput=${e=>setDrafts({...drafts, [title]: e.target.value})}/><button class="btn sm" type="submit"><${Ic} n="plus" s=${14}/>הוספה</button></form>
+    <form class="row task-add" style="flex-wrap:nowrap;margin-top:10px" onSubmit=${e=>add(title, e)}><input class="i" id=${'tp-'+title} style="height:34px" placeholder="משימה קבועה חדשה…" value=${drafts[title]||''} onInput=${e=>setDrafts({...drafts, [title]: e.target.value})}/><input class="i" type="time" style="height:34px;width:104px;flex-shrink:0;padding:0 8px" value=${times[title] || base(title)} onInput=${e=>setTimes({...times, [title]: e.target.value})} aria-label="שעת ביצוע"/><button class="btn sm" type="submit"><${Ic} n="plus" s=${14}/>הוספה</button></form>
   </div>`)}</div>
-  <p class="muted small" style="margin-top:10px">שינוי בתבנית חל על כל המשמרות עם אותו שם, גם על משמרות שכבר עברו.</p>`;
+  <p class="muted small" style="margin-top:10px">שינוי בתבנית חל על כל המשמרות עם אותו שם, גם על משמרות שכבר עברו. השעות מתאימות למשמרת הרגילה, ובמשמרת קצרה יותר (כמו שבת בבוקר) הן מותאמות לבד. ${REMIND_MIN} דקות לפני סוף המשמרת אחראי/ת המשמרת מקבל/ת תזכורת אוטומטית על מה שלא סומן.</p>`;
 }
 
-/* ---------------- availability ---------------- */
-function Availability(){
-  const s = useStore();
-  const emp = myEmp();
-  const [tab, setTab] = useState(s.isMgr ? 'team' : 'mine');
-  const myKey = s.isMgr ? null : meKey();
-  return html`<div>
-    <${PageHead} title="זמינות" desc=${s.isMgr ? 'מתי כל אחד מהצוות יכול לעבוד' : 'סמנו באילו ימים ושעות אתם יכולים לעבוד בכל שבוע'}/>
-    ${s.isMgr ? html`<${TeamAvailability}/>` : (emp || myKey) ? html`<${MyAvailability} k=${myKey}/>` : null}
-  </div>`;
+/* ---------------- availability editor (inside the employee card) ---------------- */
+function WeekEditor({week, onChange}){
+  const setDay = (i, list) => onChange(week.map((x,k) => k===i ? list : x));
+  const setR = (i, j, k, v) => setDay(i, week[i].map((r,n) => n===j ? {...r, [k]:v} : r));
+  const QUICK = [['בוקר','07:00','15:00'],['ערב','15:00','22:00'],['כל היום','07:00','22:00']];
+  return html`<div class="wk">${WEEKDAYS.map((n,i) => { const list = week[i]; return html`<div class=${'wk-day'+(list.length?' on':'')}>
+    <label class="check wk-n"><input type="checkbox" id=${'wk-'+i} checked=${list.length>0} onChange=${e=>setDay(i, e.target.checked ? [{start:'07:00',end:'15:00'}] : [])}/>${n}</label>
+    ${list.length===0 ? html`<span class="muted small">לא זמין/ה</span>` : html`<div class="wk-rs">${list.map((r,j) => html`<div class="wk-r">
+        <input class="i" type="time" value=${r.start} onInput=${e=>setR(i,j,'start',e.target.value)} aria-label=${`יום ${n}, משעה`}/><span class="muted">עד</span>
+        <input class="i" type="time" value=${r.end} onInput=${e=>setR(i,j,'end',e.target.value)} aria-label=${`יום ${n}, עד שעה`}/>
+        ${list.length>1 && html`<button type="button" class="iconbtn" style="width:28px;height:28px" onClick=${()=>setDay(i, list.filter((_,k)=>k!==j))} aria-label=${`הסרת טווח שעות ביום ${n}`}><${Ic} n="x" s=${14}/></button>`}</div>`)}</div>
+      <div class="wk-q">${QUICK.map(([l,a,b]) => html`<button type="button" class=${'pchip'+(list.length===1 && list[0].start===a && list[0].end===b ? ' on' : '')} onClick=${()=>setDay(i,[{start:a,end:b}])}>${l}</button>`)}
+        <button type="button" class="pchip" onClick=${()=>setDay(i,[...list,{start:'',end:''}])} aria-label=${`עוד טווח שעות ביום ${n}`}><${Ic} n="plus" s=${12}/>שעות</button></div>`}
+  </div>`; })}</div>`;
 }
-function MyAvailability({k}){
-  const s = useStore();
-  const slots = (s.avail[k]?.slots || []).slice().sort((a,b)=>a.weekday-b.weekday || a.start.localeCompare(b.start));
-  const [f, setF] = useState({weekday:0, start:'07:00', end:'15:00'});
-  const [err, setErr] = useState('');
-  const save = next => setDoc('avail/'+k, {slots: next});
-  const add = async e => {
-    e.preventDefault();
-    if(f.end <= f.start) return setErr('שעת הסיום חייבת להיות אחרי שעת ההתחלה');
-    setErr('');
-    await save([...clone(slots), {id:uid(), weekday:Number(f.weekday), start:f.start, end:f.end, status:'pending'}]).catch(()=>{});
-  };
-  const del = id => save(clone(slots).filter(x=>x.id!==id)).catch(()=>{});
-  return html`<div class="grid side">
-    <div class="card"><div class="card-h"><div><h2>הזמינות השבועית שלי</h2><p>זמינות חדשה מוגשת למנהל ומסומנת "ממתין לאישור".</p></div></div>
-      <div class="card-b stack">
-        ${WEEKDAYS.map((n,i) => { const ds = slots.filter(x=>x.weekday===i);
-          return html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;background:var(--bg)">
-            <b style="width:56px;color:var(--head)">${n}</b>
-            ${ds.length===0 ? html`<span class="muted small">לא זמין/ה</span>` : ds.map(x => html`<span class="row" style="gap:6px;background:var(--muted);border-radius:99px;padding:3px 4px 3px 12px">
-              <b class="num small">${x.start}–${x.end}</b><${Pill} status=${x.status}/>
-              <button class="iconbtn" style="width:26px;height:26px" onClick=${()=>del(x.id)} aria-label="מחיקה"><${Ic} n="trash" s=${14}/></button></span>`)}
-          </div>`; })}
-      </div></div>
-    <div class="card" style="align-self:start"><div class="card-h"><h2>הוספת זמינות</h2></div>
-      <form class="card-b stack" style="gap:14px" onSubmit=${add}>
-        <label class="f">יום<select class="i" id="av-day" value=${f.weekday} onChange=${e=>setF({...f, weekday:e.target.value})}>${WEEKDAYS.map((n,i)=>html`<option value=${i}>${n}</option>`)}</select></label>
-        <div class="fgrid">
-          <label class="f">משעה<input class="i" id="av-start" type="time" value=${f.start} onInput=${e=>setF({...f, start:e.target.value})} required/></label>
-          <label class="f">עד שעה<input class="i" id="av-end" type="time" value=${f.end} onInput=${e=>setF({...f, end:e.target.value})} required/></label>
-        </div>
-        ${err && html`<div class="err">${err}</div>`}
-        <button class="btn" type="submit"><${Ic} n="plus" s=${16}/>הוספה</button>
-      </form></div>
-  </div>`;
-}
-function PendingAvailability(){
-  const pend = pendingSlots().sort((a,b)=>a.emp.name.localeCompare(b.emp.name,'he') || a.weekday-b.weekday);
-  const [busy, setBusy] = useState(false);
-  const act = async (items, status) => {
-    setBusy(true);
-    const byKey = {};
-    items.forEach(x => (byKey[x.key] ??= []).push(x.id));
-    try { for(const [k, ids] of Object.entries(byKey)) await setSlotStatus(k, ids, status); toast(status==='approved' ? 'הזמינות אושרה' : 'הזמינות נדחתה'); } catch {}
-    setBusy(false);
-  };
-  return html`<div class="card" style="margin-bottom:16px;border-color:${pend.length ? 'var(--warn)' : 'var(--line)'}">
-    <div class="card-h"><div><h2>ממתינות לאישור (${pend.length})</h2><p>העובד מקבל התראה כשמאשרים או דוחים</p></div>
-      ${pend.length > 1 && html`<button class="btn sm sage" disabled=${busy} onClick=${()=>act(pend,'approved')}><${Ic} n="check" s=${15}/>אישור הכל</button>`}</div>
-    <div class="card-b stack">${pend.length===0 ? html`<${Empty}>אין זמינות שממתינה לאישור</${Empty}>` : pend.map(x => html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 12px;background:var(--bg)">
-      <span class="cdot" style=${{background:x.emp.color}}></span><b style="min-width:110px">${x.emp.name}</b>
-      <span>יום ${WEEKDAYS[x.weekday]}</span><b class="num">${x.start}–${x.end}</b>
-      <span style="flex:1"></span>
-      <button class="btn sm sage" disabled=${busy} onClick=${()=>act([x],'approved')}><${Ic} n="check" s=${15}/>אישור</button>
-      <button class="btn sm out" disabled=${busy} onClick=${()=>act([x],'rejected')}><${Ic} n="x" s=${15}/>דחייה</button>
-    </div>`)}</div></div>`;
-}
-function TeamAvailability(){
-  const s = useStore();
-  const team = teamList();
-  const [open, setOpen] = useState(null);
-  if(!team.length) return html`<${Empty}>עוד אין עובדים בצוות</${Empty}>`;
-  const change = (key, id, status) => { setOpen(null); setSlotStatus(key, [id], status).catch(()=>{}); };
-  return html`<${PendingAvailability}/><div class="card"><div class="card-h"><div><h2>זמינות הצוות</h2><p>לחצו על משבצת כדי לשנות את הסטטוס שלה</p></div></div><div class="tbl-wrap"><table class="t" style="min-width:820px">
-    <thead><tr><th>עובד</th>${WEEKDAYS.map(d=>html`<th>${d}</th>`)}</tr></thead>
-    <tbody>${team.map(e => { const sl = s.avail[empKey(e)]?.slots || [];
-      return html`<tr><td><span class="row" style="flex-wrap:nowrap"><span class="cdot" style=${{background:e.color}}></span><b>${e.name}</b></span></td>
-        ${WEEKDAYS.map((_,i) => html`<td style="vertical-align:top"><div class="stack" style="gap:4px">${sl.filter(x=>x.weekday===i).map(x => html`<span style="display:inline-flex;align-items:center">
-          <button class=${'pill click p-'+x.status} title=${STATUS[x.status]+' · לחצו לשינוי'} aria-expanded=${open===x.id} onClick=${()=>setOpen(open===x.id?null:x.id)}><span class="num">${x.start}–${x.end}</span></button>
-          ${open===x.id && html`<span class="slotbtns">
-            ${x.status!=='approved' && html`<button onClick=${()=>change(empKey(e),x.id,'approved')} title="אישור" aria-label="אישור"><${Ic} n="check" s=${12}/></button>`}
-            ${x.status!=='rejected' && html`<button onClick=${()=>change(empKey(e),x.id,'rejected')} title="דחייה" aria-label="דחייה"><${Ic} n="x" s=${12}/></button>`}</span>`}
-        </span>`)}</div></td>`)}</tr>`; })}
-    </tbody></table></div>
-    <div class="legend" style="padding:0 18px 14px"><span><i style="background:var(--sage-soft)"></i>אושר</span><span><i style="background:var(--warn-soft)"></i>ממתין לאישור</span><span><i style="background:var(--danger-soft)"></i>נדחה</span></div>
-  </div>`;
+function WeekDots({e}){
+  const week = weekOf(e);
+  if(!week.some(l=>l.length)) return html`<span class="pill p-pending">לא הוגדרה</span>`;
+  return html`<span class="wd">${week.map((l,i) => html`<span class=${l.length?'on':''} title=${`${WEEKDAYS[i]}: ${l.length ? l.map(r=>r.start+'–'+r.end).join(', ') : 'לא זמין/ה'}`}>${'אבגדהוש'[i]}</span>`)}</span>`;
 }
 
 /* ---------------- swaps ---------------- */
@@ -1494,11 +1629,15 @@ function allRequests(){
 }
 function SwapCard({r, actions}){
   const sh = findShift(r.week, r.shiftId) || r.snapshot;
+  const route = r.status==='pending' ? routeOf(r) : null;
   return html`<div class="row" style="border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;background:var(--bg);align-items:center">
     <div style="flex:1;min-width:0">
       <div class="row" style="font-weight:600"><span class="cdot" style=${{background:empColor(r.from)}}></span>${empName(r.from)}<span class="muted" style="display:grid"><${Ic} n="arrow" s=${15}/></span><span class="cdot" style=${{background:empColor(r.to)}}></span>${empName(r.to)}</div>
       <div class="muted small" style="margin-top:2px">${shiftLabel(sh)}</div>
       ${r.note && html`<div class="small" style="margin-top:4px">"${r.note}"</div>`}
+      ${r.askedBy && html`<div class="muted small" style="margin-top:4px">ביקש/ה: ${empName(r.askedBy)}, אחראי/ת המשמרת</div>`}
+      ${route ? html`<div class="small" style=${{marginTop:'4px', fontWeight:600, color: route.who==='mgr' ? 'var(--warn)' : 'var(--sage-fg)'}}>${route.who==='mgr' ? `אצל המנהל: ${route.why}` : `אצל ${empName(route.lead)}, אחראי/ת המשמרת`}</div>`
+        : r.by ? html`<div class="muted small" style="margin-top:4px">טופל על ידי ${empName(r.by)}, אחראי/ת המשמרת</div>` : null}
     </div>
     <${Pill} status=${r.status}/>${actions}
   </div>`;
@@ -1507,11 +1646,12 @@ function Swaps(){
   const s = useStore();
   const emp = myEmp();
   const reqs = allRequests();
-  if(s.isMgr) return html`<div><${PageHead} title="החלפות משמרות" desc="אישור או דחייה של בקשות החלפה מהצוות. באישור, השיבוץ עובר אוטומטית למחליף."/><${SwapManager} reqs=${reqs}/></div>`;
+  if(s.isMgr) return html`<div><${PageHead} title="החלפות משמרות" desc="בקשות תקינות מטופלות אצל אחראי/ת המשמרת. חריגות מגיעות אליך, ואפשר לאשר או לבטל הכול."/><${SwapManager} reqs=${reqs}/></div>`;
   if(!emp) return html`<div><${PageHead} title="החלפות משמרות"/><${Empty}>המנהל עוד לא חיבר את החשבון שלך לרשימת העובדים</${Empty}></div>`;
   const mine = reqs.filter(r=>r.owner===meKey()), forMe = reqs.filter(r=>r.to===emp.id);
   return html`<div>
-    <${PageHead} title="החלפות משמרות" desc="מבקשים להחליף משמרת? הבקשה תעבור לאישור המנהל"/>
+    <${PageHead} title="החלפות משמרות" desc="מבקשים להחליף משמרת? הבקשה מגיעה לאחראי/ת של אותה משמרת, ואם יש חריגה היא עוברת למנהל."/>
+    <${LeadSwaps}/>
     <div class="grid side">
       <div class="stack" style="gap:16px">
         <div class="card"><div class="card-h"><h2>הבקשות שלי</h2></div><div class="card-b stack">
@@ -1523,6 +1663,49 @@ function Swaps(){
       </div>
       <${NewSwap} emp=${emp} reqs=${mine}/>
     </div></div>`;
+}
+function LeadSwaps(){
+  useStore();
+  const [busy, setBusy] = useState(null);
+  const list = leadSwaps(), emp = myEmp();
+  if(!emp || !isLeadEmp(emp)) return null;
+  const act = async (r, ok) => {
+    setBusy(r.id);
+    try { if(ok) await leadChange(findShift(r.week, r.shiftId), r.from, r.to, '', r); else { await saveLeadOps(d => { d.decisions[r.id] = {status:'rejected', at:Date.now()}; }); toast('הבקשה נדחתה'); } } catch {}
+    setBusy(null);
+  };
+  return html`<div class="card" style="margin-bottom:16px"><div class="card-h"><div><h2>לאישורך, במשמרות שלך (${list.length})</h2><p>באישור הלוח מתעדכן והמנהל מקבל הודעה אוטומטית.</p></div></div><div class="card-b stack">
+    ${list.length===0 ? html`<${Empty}>אין בקשות ממתינות במשמרות שלך</${Empty}>` : list.map(r => { const t = routeOf(r); const clean = t.who==='lead' || t.lead;
+      return html`<${SwapCard} key=${r.id} r=${r} actions=${clean ? html`<div class="row"><button class="btn sm sage" disabled=${busy===r.id} onClick=${()=>act(r,true)}><${Ic} n="check" s=${15}/>אישור</button>
+        <button class="btn sm out" disabled=${busy===r.id} onClick=${()=>act(r,false)}><${Ic} n="x" s=${15}/>דחייה</button></div>` : null}/>`; })}
+  </div></div>`;
+}
+/* the lead of a shift replaces someone on it, or fills an empty place */
+function LeadShiftDialog({shift, onClose}){
+  useStore();
+  const x = findShift(shift.week || weekId(shift.date), shift.id);
+  const [out, setOut] = useState(null), [inn, setInn] = useState(''), [note, setNote] = useState(''), [busy, setBusy] = useState(false);
+  if(!x) return null;
+  const ops = (x.assignees||[]).filter(a => a!==x.lead), open = needOf(x) - (x.assignees||[]).length;
+  const cand = teamList().filter(e => !(x.assignees||[]).includes(e.id)).map(e => ({e, iss:takeIssues(e.id, x, out==='+' ? null : out)})).sort((a,b)=>a.iss.length-b.iss.length);
+  const viaMgr = !!inn && !!cand.find(c => c.e.id===inn)?.iss.length;
+  const ask = async () => {
+    const req = {id:uid(), week:x.week || weekId(x.date), shiftId:x.id, from:out, to:inn, note:note.trim(), status:'pending', createdAt:Date.now(), askedBy:x.lead, snapshot:{title:x.title, date:x.date, start:x.start, end:x.end}};
+    await setDoc('swaps/'+meKey(), {requests:[...clone(S.swaps[meKey()]?.requests||[]), req]}); toast('הבקשה נשלחה לאישור המנהל. הלוח לא השתנה עדיין.'); onClose();
+  };
+  const save = async ev => { ev.preventDefault(); if(!out || !inn) return; setBusy(true); try { if(viaMgr) await ask(); else if(await leadChange(x, out==='+' ? null : out, inn, note.trim())) onClose(); } catch {} setBusy(false); };
+  return html`<${Modal} onClose=${onClose}><h2>שינוי שיבוץ</h2><p class="muted" style="margin:0 0 14px">${shiftLabel(x)}</p>
+    <form class="stack" style="gap:16px" onSubmit=${save}>
+      <div style="display:grid;gap:6px"><b class="small">את מי מחליפים?</b><div class="pchips">
+        ${ops.map(a => html`<button type="button" class=${'pchip'+(out===a?' on':'')} aria-pressed=${out===a} onClick=${()=>{ setOut(a); setInn(''); }}><span class="cdot" style=${{background:empColor(a)}}></span>${empName(a)}</button>`)}
+        ${open>0 ? html`<button type="button" class=${'pchip'+(out==='+'?' on':'')} aria-pressed=${out==='+'} onClick=${()=>{ setOut('+'); setInn(''); }}><${Ic} n="plus" s=${13}/>הוספה למקום פנוי</button>` : null}
+        ${!ops.length && open<=0 ? html`<span class="muted small">אין במשמרת עובדים שאפשר להחליף</span>` : null}</div></div>
+      ${out ? html`<div style="display:grid;gap:6px"><b class="small">מי נכנס/ת?</b><div class="stack" style="gap:6px;max-height:270px;overflow-y:auto">
+        ${cand.map(({e,iss}) => html`<label class=${'radio'+(inn===e.id?' on':'')} style=${{opacity:iss.length && out==='+' ? .6 : 1}}><input type="radio" name="ls-in" disabled=${iss.length>0 && out==='+'} checked=${inn===e.id} onChange=${()=>setInn(e.id)}/><span><b>${e.name}</b> <span class="muted small">${e.position||''}</span>${iss.length ? html`<br/><span class="small" style="color:var(--warn)">${iss.join(', ')} · צריך אישור מנהל</span>` : null}</span></label>`)}</div></div>` : null}
+      <label class="f">סיבה (לא חובה)<input class="i" id="ls-note" maxlength="200" value=${note} onInput=${e=>setNote(e.target.value)} placeholder="למשל: נועה חולה"/></label>
+      <div class="note">${viaMgr ? 'יש כאן חריגה, אז הבקשה תעבור למנהל והלוח ישתנה רק אחרי שיאשר.' : 'השינוי נכנס ללוח מיד, והמנהל מקבל הודעה אוטומטית.'}</div>
+      <div class="row"><button class="btn" type="submit" disabled=${busy || !out || !inn}>${viaMgr ? 'שליחה לאישור המנהל' : 'שמירת השינוי'}</button><button class="btn ghost" type="button" onClick=${onClose}>ביטול</button></div>
+    </form></${Modal}>`;
 }
 function cancelSwap(r){
   const k = r.owner;
@@ -1552,8 +1735,9 @@ function NewSwap({emp, reqs}){
         <label class="f">מחליף/ה<select class="i" id="sw-to" value=${f.to} onChange=${e=>setF({...f, to:e.target.value})} disabled=${!chosen} required>
           <option value="">בחירת עובד…</option>${(chosen && chosen.lead===emp.id ? colleagues.slice().sort((a,b)=>(b.isLead?1:0)-(a.isLead?1:0)) : colleagues).map(c=>html`<option value=${c.id}>${c.name}${c.isLead ? ' (אחראי/ת משמרת)' : ''}</option>`)}</select></label>
         ${chosen && chosen.lead===emp.id && html`<div class="note">את/ה אחראי/ת המשמרת הזו. מי שיחליף אותך יהיה האחראי/ת שלה.</div>`}
-        <label class="f">הערה למנהל<textarea class="i" id="sw-note" value=${f.note} onInput=${e=>setF({...f, note:e.target.value})} placeholder="למשל: דיברתי עם עומר והוא מסכים"></textarea></label>
-        ${done && html`<div class="ok">הבקשה נשלחה למנהל</div>`}
+        <label class="f">הערה<textarea class="i" id="sw-note" value=${f.note} onInput=${e=>setF({...f, note:e.target.value})} placeholder="למשל: דיברתי עם עומר והוא מסכים"></textarea></label>
+        ${chosen && f.to ? html`<div class="note">${(t => t.who==='lead' ? `הבקשה תגיע ל${empName(t.lead)}, אחראי/ת המשמרת.` : `הבקשה תגיע למנהל. ${t.why}.`)(routeOf({week:chosen.week, shiftId:chosen.id, from:emp.id, to:f.to, createdAt:Date.now()}))}</div>` : null}
+        ${done && html`<div class="ok">הבקשה נשלחה</div>`}
         <button class="btn" type="submit"><${Ic} n="swap" s=${16}/>שליחת בקשה</button>
       </form>`}</div></div>`;
 }
@@ -1576,11 +1760,21 @@ function SwapManager({reqs}){
     } catch {}
     setBusy(null);
   };
-  return html`<div class="stack" style="gap:16px">
-    <div class="card"><div class="card-h"><h2>ממתינות לאישור (${pending.length})</h2></div><div class="card-b stack">
-      ${pending.length===0 ? html`<${Empty}>אין בקשות ממתינות</${Empty}>` : pending.map(r => html`<${SwapCard} r=${r} actions=${html`<div class="row">
+  const card = r => html`<${SwapCard} key=${r.id} r=${r} actions=${html`<div class="row">
         <button class="btn sm sage" disabled=${busy===r.id} onClick=${()=>resolve(r,true)}><${Ic} n="check" s=${15}/>אישור</button>
-        <button class="btn sm out" disabled=${busy===r.id} onClick=${()=>resolve(r,false)}><${Ic} n="x" s=${15}/>דחייה</button></div>`}/>`)}
+        <button class="btn sm out" disabled=${busy===r.id} onClick=${()=>resolve(r,false)}><${Ic} n="x" s=${15}/>דחייה</button></div>`}/>`;
+  const mineIds = new Set(mgrSwaps().map(r => r.id)), mine = pending.filter(r => mineIds.has(r.id)), theirs = pending.filter(r => !mineIds.has(r.id));
+  const log = leadLog().slice(0,20);
+  return html`<div class="stack" style="gap:16px">
+    <div class="card"><div class="card-h"><h2>ממתינות לאישור שלך (${mine.length})</h2></div><div class="card-b stack">
+      ${mine.length===0 ? html`<${Empty}>אין בקשות שמחכות לך</${Empty}>` : mine.map(card)}
+    </div></div>
+    ${theirs.length ? html`<div class="card"><div class="card-h"><div><h2>בטיפול אחראי המשמרת (${theirs.length})</h2><p>אם לא יענו תוך 24 שעות, הבקשה תעבור אליך. אפשר גם לאשר כבר עכשיו.</p></div></div><div class="card-b stack">${theirs.map(card)}</div></div>` : null}
+    <div class="card"><div class="card-h"><div><h2>שינויי שיבוץ של אחראי משמרת</h2><p>כל אחראי/ת יכול/ה לשנות רק את המשמרת שלו/ה. על כל שינוי מגיעה אליך הודעה.</p></div></div><div class="card-b stack">
+      ${log.length===0 ? html`<${Empty}>עוד לא היו שינויים</${Empty}>` : log.map(c => { const t = new Date(c.at); return html`<div class="row" key=${c.id} style="border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;background:var(--bg)">
+        <div style="flex:1;min-width:0"><b>${changeText(c)}</b><div class="muted small">${shiftLabel(c.x)}</div>
+          <div class="muted small">${c.by.name} · ${dm(t)} ${pad(t.getHours())}:${pad(t.getMinutes())}${c.reqId ? ' · לפי בקשת החלפה' : ''}${c.note ? ` · ${c.note}` : ''}</div></div>
+        ${c.undone ? html`<span class="pill p-muted">בוטל</span>` : !shiftEnded(c.x) ? html`<${ConfirmBtn} label="ביטול השינוי" confirmLabel="לבטל? לחצו שוב" onConfirm=${()=>undoLeadChange(c)}/>` : null}</div>`; })}
     </div></div>
     ${hist.length>0 && html`<div class="card"><div class="card-h"><h2>היסטוריה</h2></div><div class="card-b stack">${hist.slice(0,30).map(r=>html`<${SwapCard} r=${r}/>`)}</div></div>`}
   </div>`;
@@ -1630,6 +1824,8 @@ function PrivateMessages(){
 }
 function TeamBoard(){
   const s = useStore();
+  const [eom, setEom] = useState(() => { const v = eomFocus.value; eomFocus.value = false; return v ? {} : null; });
+  const due = s.isMgr ? eomDue() : null;
   const posts = boardView();
   const key = myBoardKey();
   const seen = S.boardSeen[key] || 0;
@@ -1641,9 +1837,70 @@ function TeamBoard(){
     write(path, () => S.db.doc(path).set({at: Date.now()})).catch(()=>{});
   },[newest, key]);
   return html`<div class="stack" style="gap:14px">
+    ${s.isMgr && !eom ? html`<div class="card" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--accent-soft)">
+      <div><b style="color:var(--head)">🏆 עובד/ת החודש</b><div class="small muted">${due ? `סוף החודש הגיע, ועוד לא נבחר/ה עובד/ת החודש של ${eomMonthName(due)}.` : 'הודעה חגיגית לכל הצוות עם כמה מילים טובות. בסוף כל חודש תופיע תזכורת.'}</div></div>
+      <button class="btn sm" onClick=${()=>setEom({})}>בחירה וכתיבה</button></div>` : null}
+    ${s.isMgr && eom ? html`<${EomComposer} key=${eom.month||'new'} month=${eom.month} onClose=${()=>setEom(null)}/>` : null}
     ${canPost() ? html`<${Composer}/>` : html`<div class="note">כאן מופיעות הודעות מאחראי המשמרת ומהמנהל, לכל הצוות או אישית אליך. אפשר להגיב לכל הודעה.</div>`}
-    ${posts.length===0 ? html`<${Empty}>עוד אין הודעות צוות</${Empty}>` : posts.map(p => html`<${PostCard} key=${p.key+'/'+p.id} p=${p} fresh=${!p.mine && p.forMe && p.at > seenAtOpen}/>`)}
+    ${posts.length===0 ? html`<${Empty}>עוד אין הודעות צוות</${Empty}>` : posts.map(p => html`<${PostCard} key=${p.key+'/'+p.id} p=${p} fresh=${!p.mine && p.forMe && p.at > seenAtOpen} onEdit=${s.isMgr && p.eom ? () => { setEom({month:p.eom.month}); window.scrollTo({top:0,behavior:'smooth'}); } : null}/>`)}
   </div>`;
+}
+function EomCard({eom, body, from}){
+  const e = empById(eom.emp), name = e?.name || eom.name || '';
+  const CF = [['🎉','8%','6%'],['✨','30%','3%'],['🎊','10%','88%'],['⭐','36%','89%'],['🎈','62%','4%'],['💛','64%','88%'],['🌟','86%','86%'],['🥳','84%','8%']];
+  return html`<div class="eom">
+    ${CF.map(([c,t,l],i) => html`<span class="cf" aria-hidden="true" style=${{top:t, left:l, animationDelay:(-i*.7)+'s'}}>${c}</span>`)}
+    <div class="eom-t">🏆 ${eomTitle(eom.g)} · ${eomMonthName(eom.month)}</div>
+    <div class="eom-av" style="margin-top:16px"><i aria-hidden="true">👑</i><${Avatar} name=${name || '?'} color=${e?.color || '#7d6a5c'} size=${84}/></div>
+    <div class="eom-n">${name || 'מי יהיה/תהיה?'}</div>
+    ${(eom.badges||[]).length ? html`<div class="eom-bs">${eom.badges.map(b => html`<span>${b}</span>`)}</div>` : null}
+    <div class="eom-b">${body}</div>
+    <div class="eom-s">${from} וכל צוות קפה רון 💛</div>
+  </div>`;
+}
+function EomComposer({month:initial, onClose}){
+  const s = useStore();
+  const months = [iso(new Date()).slice(0,7), prevMonth()];
+  if(initial && !months.includes(initial)) months.push(initial);
+  const start = initial || eomDue() || months[0];
+  const load = m => { const d = eomPost(m); return {month:m, emp:d?.eom.emp||'', g:d?.eom.g||'', badges:d?.eom.badges||[], body:d?.body||''}; };
+  const [f, setF] = useState(() => load(start));
+  const [busy, setBusy] = useState(false);
+  const old = eomPost(f.month);
+  const first = f.emp ? empName(f.emp).split(' ')[0] : '';
+  const team = teamList().map(e => ({e, st:eomStats(e.id, f.month)}));
+  const pick = e => setF({...f, emp:e.id, g: /ית(\s|$)/.test(e.position||'') ? 'f' : ''});
+  const ideas = [`${first}, תודה על חודש נהדר! ההשקעה והאנרגיה הטובה שלך מורגשות בכל משמרת. 🙌`, `החודש אנחנו רוצים להגיד תודה מיוחדת ל${first}. על המקצועיות, על הרוגע גם ברגעים הלחוצים ועל העזרה לכל הצוות. ☕💛`, `${first}, הלקוחות שמים לב, הצוות שם לב, וגם אני. כיף גדול שאת/ה איתנו! 🎉`.replace('שאת/ה', f.g==='f' ? 'שאת' : f.g==='m' ? 'שאתה' : 'שאת/ה')];
+  const badge = b => setF({...f, badges: f.badges.includes(b) ? f.badges.filter(x=>x!==b) : f.badges.length<3 ? [...f.badges, b] : f.badges});
+  const path = `board/${myBoardKey()}/posts/eom-${f.month}`;
+  const send = async ev => {
+    ev.preventDefault();
+    if(!f.emp) return toast('בחרו עובד/ת');
+    if(!f.body.trim()) return toast('כתבו כמה מילים');
+    setBusy(true);
+    try {
+      await write(path, () => s.db.doc(path).set({kind:'post', audience:{type:'all', people:[]}, body:f.body.trim(), at: old?.at || Date.now(), eom:{month:f.month, emp:f.emp, name:empName(f.emp), g:f.g, badges:f.badges}}));
+      subBoard(myBoardKey());
+      if(!old || old.eom.emp!==f.emp) teamList().forEach(e => notify(e, e.id===f.emp ? `🏆 מזל טוב! נבחרת ל${eomTitle(f.g)} של ${eomMonthName(f.month)}` : `🏆 ${eomTitle(f.g)} של ${eomMonthName(f.month)}: ${empName(f.emp)}`, 'messages'));
+      toast(old ? 'ההודעה עודכנה' : '🎉 ההודעה נשלחה לכל הצוות'); onClose();
+    } catch {}
+    setBusy(false);
+  };
+  const remove = async () => { try { await write(path, () => s.db.doc(path).delete()); toast('ההודעה נמחקה'); onClose(); } catch {} };
+  return html`<form class="card" style="padding:16px;display:grid;gap:14px" onSubmit=${send}>
+    <div class="row" style="justify-content:space-between"><b style="color:var(--head);font-size:17px">🏆 ${old ? 'עריכת ' : ''}עובד/ת החודש</b>
+      <div class="seg">${months.map(m => html`<button type="button" class=${f.month===m?'on':''} onClick=${()=>setF(load(m))}>${eomMonthName(m)}</button>`)}</div></div>
+    <div style="display:grid;gap:6px"><div><b class="small">מי?</b> <span class="muted small">הנתונים מהמשמרות ומהדוחות של החודש, גלויים רק לך</span></div>
+      <div class="pchips">${team.map(({e,st}) => html`<button type="button" class=${'pchip'+(f.emp===e.id?' on':'')} aria-pressed=${f.emp===e.id} onClick=${()=>pick(e)}><span class="cdot" style=${{background:e.color}}></span>${e.name} <span class="small" style="opacity:.75">${st.n} משמרות${st.late ? ` · ${st.late===1 ? 'איחור אחד' : st.late+' איחורים'}` : ''}${st.absent ? ` · ${st.absent===1 ? 'היעדרות אחת' : st.absent+' היעדרויות'}` : ''}</span></button>`)}</div></div>
+    ${f.emp ? html`<div class="row"><b class="small">הכותרת:</b><div class="seg">${[['f','עובדת החודש'],['m','עובד החודש']].map(([g,l]) => html`<button type="button" class=${f.g===g?'on':''} onClick=${()=>setF({...f, g})}>${l}</button>`)}</div></div>` : null}
+    <div style="display:grid;gap:6px"><b class="small">על מה? <span class="muted" style="font-weight:400">עד 3</span></b>
+      <div class="pchips">${EOM_BADGES.map(b => html`<button type="button" class=${'pchip'+(f.badges.includes(b)?' on':'')} aria-pressed=${f.badges.includes(b)} disabled=${!f.badges.includes(b) && f.badges.length>=3} onClick=${()=>badge(b)}>${b}</button>`)}</div></div>
+    <label class="f">כמה מילים מהלב<textarea class="i" id="eom-body" rows="3" maxlength="600" placeholder="מה היה מיוחד החודש?" value=${f.body} onInput=${e=>setF({...f, body:e.target.value})}></textarea></label>
+    ${f.emp && !f.body.trim() ? html`<div class="row small" style="flex-wrap:wrap"><span class="muted">רעיון לפתיחה:</span>${ideas.map((t,i) => html`<button type="button" class="pchip" onClick=${()=>setF({...f, body:t})}>${['תודה חמה','מקצועיות','מהלב'][i]}</button>`)}</div>` : null}
+    <div style="display:grid;gap:6px"><span class="muted small">כך זה ייראה לצוות:</span><${EomCard} eom=${f} body=${f.body || 'המילים שלך יופיעו כאן ✍️'} from="המנהל"/></div>
+    <div class="row" style="justify-content:space-between"><div class="row"><button class="btn" type="submit" disabled=${busy || !f.emp || !f.body.trim()}>${old ? 'עדכון ההודעה' : '🎉 שליחה לכל הצוות'}</button><button class="btn ghost" type="button" onClick=${onClose}>ביטול</button></div>
+      ${old ? html`<${ConfirmBtn} label="מחיקת ההודעה" confirmLabel="למחוק? לחצו שוב" icon="trash" onConfirm=${remove}/>` : null}</div>
+  </form>`;
 }
 function Composer(){
   const s = useStore();
@@ -1693,7 +1950,7 @@ function Composer(){
       <button class="btn" type="submit" disabled=${busy || !body.trim()}><span style="transform:scaleX(-1);display:grid"><${Ic} n="send" s=${15}/></span>שליחה</button></div>
   </form>`;
 }
-function PostCard({p, fresh}){
+function PostCard({p, fresh, onEdit}){
   const s = useStore();
   const [reply, setReply] = useState('');
   const viewerEmp = s.isMgr ? null : myEmp();
@@ -1706,12 +1963,14 @@ function PostCard({p, fresh}){
     const ref = s.db.collection(`board/${myBoardKey()}/posts`).doc();
     try { await write(ref.path, () => ref.set({kind:'reply', postKey:p.key, postId:p.id, body:text, at:Date.now()})); subBoard(myBoardKey()); setReply(''); } catch {}
   };
-  return html`<div class=${'card post'+(fresh?' unread':'')}>
-    <div class="post-h"><${Avatar} name=${p.au.name} color=${p.au.color} size=${36}/>
+  const eom = p.eom && p.au.mgr ? p.eom : null;
+  return html`<div class=${'card post'+(eom?' eom-post':'')+(fresh?' unread':'')}>
+    ${eom ? html`<${EomCard} eom=${eom} body=${p.body} from="המנהל"/>
+      <div class="row small muted" style="justify-content:space-between"><span>${when} · לכל הצוות</span>${onEdit ? html`<button class="btn sm ghost" onClick=${onEdit}>עריכה</button>` : null}</div>` : html`<div class="post-h"><${Avatar} name=${p.au.name} color=${p.au.color} size=${36}/>
       <div class="who2"><b>${p.mine ? 'את/ה' : p.au.name}</b> <span class=${'role-pill role-'+p.au.role}>${ROLE_LABEL[p.au.role]}</span>
         <div class="muted small">${when}</div></div>
       <span class="aud">${audienceLabel(p.audience)}</span></div>
-    <div class="post-body">${p.body}</div>
+    <div class="post-body">${p.body}</div>`}
     ${(s.isMgr || p.mine) && p.audience?.type!=='all' ? html`<div class="muted small">נמענים: ${(p.audience.people||[]).map(empName).join(', ')}</div>` : null}
     ${p.replies.length ? html`<div class="replies">${p.replies.map(r => { const rt = new Date(r.at); return html`<div class="reply"><b>${r.key===myBoardKey() ? 'את/ה' : r.au.name}:</b> ${r.body} <span class="muted small">${pad(rt.getHours())}:${pad(rt.getMinutes())}</span></div>`; })}</div>` : null}
     ${canReply && html`<form class="reply-form" onSubmit=${sendReply}><input class="i" id=${'rp-'+p.id} placeholder=${p.mine ? 'הוספה…' : `תגובה ל${p.au.name.split(' ')[0]}…`} value=${reply} onInput=${e=>setReply(e.target.value)}/>
@@ -1876,18 +2135,19 @@ function Employees(){
     </${PageHead}>
     ${s.demo && html`<${DemoReset}/>`}
     ${joins.length>0 && html`<${JoinRequests} joins=${joins}/>`}
-    <div class="card">${team.length===0 ? html`<div class="card-b" style="padding-top:18px"><${Empty}>עוד אין עובדים. הוסיפו את הראשון.</${Empty}></div>` : html`<div class="tbl-wrap"><table class="t" style="min-width:780px">
-      <thead><tr><th>שם</th><th>תפקיד</th><th>שעות השבוע</th><th>שעות החודש</th><th>שכר שעתי</th><th>טלפון</th><th>חשבון באפליקציה</th></tr></thead>
+    <div class="card">${team.length===0 ? html`<div class="card-b" style="padding-top:18px"><${Empty}>עוד אין עובדים. הוסיפו את הראשון.</${Empty}></div>` : html`<div class="tbl-wrap"><table class="t" style="min-width:940px">
+      <thead><tr><th>שם</th><th>תפקיד</th><th>זמינות</th><th>שעות השבוע</th><th>שעות החודש</th><th>שכר שעתי</th><th>טלפון</th><th>חשבון באפליקציה</th></tr></thead>
       <tbody>${team.map(e => html`<tr>
         <td><button class="linkish" onClick=${()=>setOpen(e.id)}><${Avatar} name=${e.name} color=${e.color} size=${30}/>${e.name}</button>${e.isLead ? html` <span class="lead-tag"><${Ic} n="star" s=${11}/>אחראי/ת</span>` : null}</td>
         <td>${e.position || '—'}</td>
+        <td><${WeekDots} e=${e}/></td>
         <td><span class=${'num'+(e.maxHours && (wk[e.id]||0) > Number(e.maxHours) ? ' over-txt' : '')}>${fh(wk[e.id]||0)}${e.maxHours ? ' / '+fh(Number(e.maxHours)) : ''}</span></td>
         <td><span class="num">${fh(mo[e.id]||0)}</span></td>
         <td>${wageOf(e.id) ? html`<span class="num">${money(wageOf(e.id))}</span>` : '—'}</td>
         <td><span class="num">${e.phone || '—'}</span></td>
         <td>${e.userId ? html`<span class="pill p-approved">מחובר</span>` : html`<span class="pill p-muted">לא מחובר</span>`}</td>
       </tr>`)}</tbody></table></div>`}</div>
-    <p class="muted small" style="margin-top:12px">עובד "מחובר" רואה את המשמרות שלו, מגיש זמינות, מבקש החלפות ושולח הודעות. כדי לחבר עובד: שתפו איתו את האפליקציה, והוא ישלח בקשת הצטרפות שתופיע כאן.</p>
+    <p class="muted small" style="margin-top:12px">עובד "מחובר" רואה את המשמרות שלו, מבקש החלפות ושולח הודעות. כדי לחבר עובד: שתפו איתו את האפליקציה, והוא ישלח בקשת הצטרפות שתופיע כאן.</p>
     ${open && html`<${EmployeeCard} key=${open} id=${open} onClose=${()=>setOpen(null)}/>`}
     ${adding && html`<${AddEmployee} onClose=${()=>setAdding(false)}/>`}
   </div>`;
@@ -1952,6 +2212,7 @@ async function resetDemo(){
   }
   for(const id of ids){
     if(S.avail[id]) await write('avail/'+id, () => db.doc('avail/'+id).delete());
+    if(S.raw.leadops[id]) await write('leadops/'+id, () => db.doc('leadops/'+id).delete());
     if(S.swaps[id]) await write('swaps/'+id, () => db.doc('swaps/'+id).delete());
     const chk = await db.collection(`checks/${id}/shifts`).get();
     for(const d of chk.docs) await write(`checks/${id}/shifts/${d.id}`, () => db.doc(`checks/${id}/shifts/${d.id}`).delete());
@@ -1985,12 +2246,15 @@ async function linkAccount(empId, userId){
 function AddEmployee({onClose}){
   const s = useStore();
   const [f, setF] = useState({name:'', phone:'', position:'', isLead:false, color:PALETTE[Object.keys(s.team).length % PALETTE.length]});
+  const [week, setWeek] = useState(WEEKDAYS.map(()=>[]));
+  const [err, setErr] = useState('');
   const save = async e => {
     e.preventDefault(); if(!f.name.trim()) return;
+    const bad = weekError(week); if(bad) return setErr(bad);
     const ref = s.db.collection('team').doc();
-    try { await write(ref.path, () => ref.set({name:f.name.trim(), phone:f.phone.trim(), position:f.position.trim(), color:f.color, isLead:!!f.isLead, maxHours:null, userId:null, createdAt:Date.now()})); onClose(); } catch {}
+    try { await write(ref.path, () => ref.set({name:f.name.trim(), phone:f.phone.trim(), position:f.position.trim(), color:f.color, isLead:!!f.isLead, maxHours:null, userId:null, createdAt:Date.now()})); if(week.some(l=>l.length)) await saveWeek(ref.id, week); onClose(); } catch {}
   };
-  return html`<${Modal} onClose=${onClose}><h2>עובד חדש</h2><p class="muted" style="margin:0 0 16px">אפשר לשבץ אותו מיד. כדי שיוכל להיכנס לאפליקציה בעצמו, שתפו איתו את הקישור.</p>
+  return html`<${Modal} onClose=${onClose} wide><h2>עובד חדש</h2><p class="muted" style="margin:0 0 16px">אפשר לשבץ אותו מיד. כדי שיוכל להיכנס לאפליקציה בעצמו, שתפו איתו את הקישור.</p>
     <form class="stack" style="gap:14px" onSubmit=${save}>
       <div class="fgrid">
         <label class="f">שם מלא<input class="i" id="ne-name" required value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/></label>
@@ -1998,7 +2262,9 @@ function AddEmployee({onClose}){
         <label class="f span2">טלפון<input class="i ltr" id="ne-phone" type="tel" value=${f.phone} onInput=${e=>setF({...f,phone:e.target.value})}/></label>
       </div>
       <label class="check"><input type="checkbox" id="ne-lead" checked=${f.isLead} onChange=${e=>setF({...f,isLead:e.target.checked})}/>אחראי/ת משמרת</label>
+      <div style="display:grid;gap:6px;font-weight:500">ימים ושעות שזמין/ה לעבוד<${WeekEditor} week=${week} onChange=${setWeek}/></div>
       <div class="f" style="display:grid;gap:6px;font-weight:500">צבע בלוח<div class="swatches">${PALETTE.map(c=>html`<button type="button" class=${'swatch'+(f.color===c?' on':'')} style=${{background:c}} onClick=${()=>setF({...f,color:c})} aria-label=${'צבע '+c}></button>`)}</div></div>
+      ${err && html`<div class="err">${err}</div>`}
       <div><button class="btn" type="submit">הוספה</button></div>
     </form></${Modal}>`;
 }
@@ -2010,6 +2276,8 @@ function EmployeeCard({id, onClose}){
     wage:d.wage ?? '', hireDate:d.hireDate||'', birthDate:d.birthDate||'', email:d.email||'', emergency:d.emergency||'', notes:d.notes||''});
   const [month, setMonth] = useState(()=>{ const n=new Date(); return new Date(n.getFullYear(), n.getMonth(), 1); });
   const [linkName, setLinkName] = useState('');
+  const [week, setWeek] = useState(() => e ? weekOf(e) : WEEKDAYS.map(()=>[]));
+  const [err, setErr] = useState('');
   useEffect(()=>{ if(e && e.userId) s.user.profiles([e.userId]).then(p=>setLinkName(p[e.userId]?.name||'')); },[e && e.userId]);
   if(!e) return null;
   const set = k => ev => setF({...f, [k]:ev.target.value});
@@ -2020,11 +2288,14 @@ function EmployeeCard({id, onClose}){
   const num = v => (v===''||v===null||v===undefined) ? null : Number(v);
   const save = async ev => {
     ev.preventDefault();
+    const bad = weekError(week); if(bad) return setErr(bad);
+    setErr('');
     try {
       await write('team/'+id, () => s.db.doc('team/'+id).update({name:f.name.trim()||e.name, phone:f.phone.trim(), position:f.position.trim(), color:f.color, isLead:!!f.isLead, maxHours:num(f.maxHours)}));
       const all = clone(S.details.byEmp || {});
       all[id] = {wage:num(f.wage), hireDate:f.hireDate, birthDate:f.birthDate, email:f.email.trim(), emergency:f.emergency.trim(), notes:f.notes.trim()};
       await setDoc('mgr/details', {byEmp: all});
+      if(!sameWeek(week.map(mergeRanges), weekOf(e))){ await saveWeek(empKey(e), week); notify(e, 'המנהל עדכן את הימים והשעות שבהם את/ה זמין/ה לעבוד', 'dashboard'); }
       toast('נשמר'); onClose();
     } catch {}
   };
@@ -2052,12 +2323,15 @@ function EmployeeCard({id, onClose}){
         <label class="f">תאריך לידה<input class="i" id="ec-birth" type="date" value=${f.birthDate} onInput=${set('birthDate')}/></label>
         <label class="f span2">איש קשר לחירום<input class="i" id="ec-emerg" value=${f.emergency} onInput=${set('emergency')} placeholder="שם וטלפון"/></label>
       </div>
+      <div style="display:grid;gap:6px"><div><b style="color:var(--head)">ימים ושעות שזמין/ה לעבוד</b><div class="muted small">לפי זה עובד המילוי האוטומטי. מי שאין לו אף יום מסומן לא ישובץ אוטומטית.</div></div>
+        <${WeekEditor} week=${week} onChange=${setWeek}/></div>
       <label class="check"><input type="checkbox" id="ec-lead" checked=${f.isLead} onChange=${ev=>setF({...f,isLead:ev.target.checked})}/>אחראי/ת משמרת <span class="muted small" style="font-weight:400">(מופיע/ה ראשון/ה ברשימת השיבוץ ומשובץ/ת אוטומטית כאחראי/ת כשגוררים למשמרת בלי אחראי)</span></label>
       <div style="display:grid;gap:6px;font-weight:500">צבע בלוח המשמרות<div class="swatches">${PALETTE.map(c=>html`<button type="button" class=${'swatch'+(f.color===c?' on':'')} style=${{background:c}} onClick=${()=>setF({...f,color:c})} aria-label=${'צבע '+c}></button>`)}</div></div>
       <label class="f">הערות מנהל<textarea class="i" id="ec-notes" value=${f.notes} onInput=${set('notes')}></textarea></label>
       <div class="note">${e.userId ? html`<span class="row" style="justify-content:space-between"><span><${Ic} n="link" s=${14}/> מחובר לחשבון ${linkName ? html`<b>${linkName}</b>` : ''} באפליקציה</span><button type="button" class="btn sm ghost" onClick=${unlink}>ניתוק</button></span>`
         : 'העובד עוד לא מחובר לאפליקציה. שתפו איתו את הקישור, והוא ישלח בקשת הצטרפות שתופיע בדף "עובדים".'}</div>
       <p class="muted small" style="margin:0">שכר, תאריכים, אימייל, איש קשר לחירום והערות גלויים רק לך.</p>
+      ${err && html`<div class="err">${err}</div>`}
       <div class="row" style="justify-content:space-between"><button class="btn" type="submit">שמירה</button>
         <${ConfirmBtn} label="הסרה מהצוות" confirmLabel="להסיר? לחצו שוב" icon="trash" cls="btn sm textdanger" onConfirm=${remove}/></div>
     </form></${Modal}>`;
@@ -2065,28 +2339,34 @@ function EmployeeCard({id, onClose}){
 
 /* ---------------- KPIs ---------------- */
 const CH = {rev:'var(--sage)', wages:'var(--accent)', other:'var(--head)', profit:'var(--warn)'};
+/* one source of numbers for the screen and for the exported files */
+function kpiMonths(){ const now = new Date(); return [5,4,3,2,1,0].map(i => { const d = new Date(now.getFullYear(), now.getMonth()-i, 1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; }); }
+function kpiData(sel){
+  const hoursBy = {}, wagesBy = {}, shiftsBy = {};
+  allShifts().forEach(x => { const m = monthKey(x.date), h = hours(x.start,x.end); (x.assignees||[]).forEach(a => { hoursBy[m] ??= {}; hoursBy[m][a] = (hoursBy[m][a]||0)+h; if(m===sel) shiftsBy[a] = (shiftsBy[a]||0)+1; wagesBy[m] = (wagesBy[m]||0) + h*wageOf(a); }); });
+  const fin = S.finance.months || {};
+  const rows = kpiMonths().map(m => { const rev = Number(fin[m]?.revenue||0), w = Math.round(wagesBy[m]||0), o = Number(fin[m]?.other||0); return {m, rev, wages:w, other:o, profit:rev-w-o}; });
+  const people = Object.keys(hoursBy[sel]||{}).map(id => ({id, name:empName(id), position:S.team[id]?.position||'', color:empColor(id), shifts:shiftsBy[id]||0, wage:wageOf(id), hours:Math.round((hoursBy[sel][id])*10)/10, pay:Math.round(hoursBy[sel][id]*wageOf(id))}));
+  return {rows, people};
+}
 function Kpis(){
   const s = useStore();
-  const now = new Date();
-  const months = [5,4,3,2,1,0].map(i => { const d = new Date(now.getFullYear(), now.getMonth()-i, 1); return `${d.getFullYear()}-${pad(d.getMonth()+1)}`; });
+  const months = kpiMonths();
   const [sel, setSel] = useState(months[5]);
-  const hoursBy = {}, wagesBy = {};
-  allShifts().forEach(x => { const m = monthKey(x.date), h = hours(x.start,x.end); (x.assignees||[]).forEach(a => { hoursBy[m] ??= {}; hoursBy[m][a] = (hoursBy[m][a]||0)+h; wagesBy[m] = (wagesBy[m]||0) + h*wageOf(a); }); });
-  const fin = s.finance.months || {};
-  const rows = months.map(m => { const rev = Number(fin[m]?.revenue||0), w = Math.round(wagesBy[m]||0), o = Number(fin[m]?.other||0); return {m, rev, wages:w, other:o, profit:rev-w-o}; });
+  const [offset, setOffset] = useState(0);
+  const {rows, people} = kpiData(sel);
   const cur = rows[5];
   const team = teamList();
-  const people = Object.keys(hoursBy[sel]||{}).map(id => ({id, name:empName(id), color:empColor(id), hours:Math.round((hoursBy[sel][id])*10)/10, pay:Math.round(hoursBy[sel][id]*wageOf(id))}));
   const byPay = people.filter(p=>p.pay>0).sort((a,b)=>b.pay-a.pay), byHours = people.filter(p=>p.hours>0).sort((a,b)=>b.hours-a.hours);
   return html`<div>
-    <${PageHead} title="דשבורד מנהל" desc="שכר, שעות, הכנסות והוצאות"/>
+    <${PageHead} title="דשבורד מנהל" desc="שכר, שעות, הכנסות והוצאות"><${ExportButtons} sel=${sel} offset=${offset}/></${PageHead}>
     <div class="grid g4">
       <div class="card stat"><div class="l">הכנסות החודש</div><div class="v">${money(cur.rev)}</div></div>
       <div class="card stat"><div class="l">עלות שכר החודש</div><div class="v">${money(cur.wages)}</div><div class="s">${cur.rev ? Math.round(cur.wages/cur.rev*100)+'% מההכנסות' : 'מחושב מהמשמרות'}</div></div>
       <div class="card stat"><div class="l">הוצאות אחרות</div><div class="v">${money(cur.other)}</div></div>
       <div class="card stat"><div class="l">רווח משוער</div><div class="v" style=${{color:cur.profit<0?'var(--danger)':'var(--sage-fg)'}}>${money(cur.profit)}</div></div>
     </div>
-    <${LaborByDay}/>
+    <${LaborByDay} offset=${offset} setOffset=${setOffset}/>
     <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>הכנסות מול הוצאות</h2><p>6 החודשים האחרונים · הוצאות = שכר (שעות × שכר שעתי) + הוצאות אחרות</p></div></div>
       <div class="card-b"><${FinanceChart} rows=${rows}/>
         <div class="legend"><span><i style=${{background:CH.rev}}></i>הכנסות</span><span><i style=${{background:CH.wages}}></i>שכר</span><span><i style=${{background:CH.other}}></i>הוצאות אחרות</span><span><i style=${{background:CH.profit,borderRadius:'50%'}}></i>רווח</span></div></div></div>
@@ -2101,9 +2381,7 @@ function Kpis(){
     <${RevenueEditor}/>
   </div>`;
 }
-function LaborByDay(){
-  const s = useStore();
-  const [offset, setOffset] = useState(0);
+function laborData(offset){
   const ws = addDays(weekStart(new Date()), offset*7);
   const today = iso(new Date());
   const rows = [0,1,2,3,4,5,6].map(i => {
@@ -2116,10 +2394,15 @@ function LaborByDay(){
   });
   const done = rows.filter(r => r.reported);
   const T = done.reduce((a,r) => ({rev:a.rev+r.rev, cost:a.cost+r.repCost, tips:a.tips+r.tips, late:a.late+r.late, absent:a.absent+r.absent}), {rev:0,cost:0,tips:0,late:0,absent:0});
-  const max = Math.max(1, ...rows.map(r => Math.max(r.rev, r.cost)));
-  const pctPill = (cost, rev) => { if(!rev) return html`<span class="muted small">—</span>`; const p = Math.round(cost/rev*100); return html`<span class=${'pill '+(p<=30?'p-approved':p<=35?'p-pending':'p-rejected')}>${p}%</span>`; };
   const high = done.filter(r => r.rev && r.repCost/r.rev > 0.35).map(r => WEEKDAYS[r.i]);
   const flags = rows.flatMap(r => r.flags.map(f => `${WEEKDAYS[r.i]} ${f}`));
+  return {ws, today, rows, done, T, high, flags};
+}
+function LaborByDay({offset, setOffset}){
+  useStore();
+  const {ws, today, rows, done, T, high, flags} = laborData(offset);
+  const max = Math.max(1, ...rows.map(r => Math.max(r.rev, r.cost)));
+  const pctPill = (cost, rev) => { if(!rev) return html`<span class="muted small">—</span>`; const p = Math.round(cost/rev*100); return html`<span class=${'pill '+(p<=30?'p-approved':p<=35?'p-pending':'p-rejected')}>${p}%</span>`; };
   return html`<div class="card" style="margin-top:16px">
     <div class="card-h"><div><h2>עלות עבודה מול הכנסות, לפי יום</h2><p>הכנסות מדוחות סוף המשמרת, עלות לפי שעות בפועל × שכר שעתי. טווח מקובל בבתי קפה: כ-25%–35%.</p></div>
       <div class="weeknav"><button class="iconbtn" onClick=${()=>setOffset(offset-1)} aria-label="שבוע קודם"><${Ic} n="right"/></button>
@@ -2145,6 +2428,186 @@ function LaborByDay(){
         <div class="note"><b style="color:var(--head)">אירועים חריגים</b><div style="color:var(--fg)">${flags.length ? flags.join(' · ') : 'אין'}</div></div>
       </div>
     </div></div>`;
+}
+/* ---------------- export: Excel, Word, PDF ----------------
+   The files hold what the dashboard shows now: the chosen week, the last 6 months and the chosen month's staff. */
+const XC = {rev:'#7f9070', wages:'#c2593a', other:'#5b3a29', profit:'#b07a12', head:'#5b3a29', fg:'#3b2a20', fg2:'#7d6a5c', line:'#e6d9c6', soft:'#f1e8da', bg:'#fffcf6'};
+const libs = {};
+const loadLib = (url, name) => libs[url] ??= new Promise((ok, no) => { const el = document.createElement('script'); el.src = url; el.onload = () => window[name] ? ok(window[name]) : no(new Error(name)); el.onerror = () => { delete libs[url]; el.remove(); no(new Error('load')); }; document.head.append(el); });
+const pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—';
+function reportData(sel, offset){
+  const k = kpiData(sel), l = laborData(offset), cur = k.rows[5], n = new Date();
+  return {rows:k.rows, people:k.people.sort((a,b)=>b.hours-a.hours), l, cur, sel,
+    made:`${dm(n)}/${n.getFullYear()} ${nowHM()}`, week:`${dm(l.ws)}–${dm(addDays(l.ws,6))}/${addDays(l.ws,6).getFullYear()}`,
+    cards:[['הכנסות החודש',money(cur.rev)],['עלות שכר החודש',money(cur.wages)],['הוצאות אחרות',money(cur.other)],['רווח משוער',money(cur.profit)]],
+    notes:[['טיפים השבוע',money(l.T.tips)],['נוכחות',`${l.T.late} איחורים, ${l.T.absent} היעדרויות`],['ימים יקרים (מעל 35%)',l.high.join(', ')||'אין'],['אירועים חריגים',l.flags.join(' · ')||'אין']],
+    status: r => !r.n ? 'אין משמרות' : r.full ? 'מלא' : r.reported ? 'דוח חלקי' : r.d>=l.today ? 'צפוי' : 'אין דוח'};
+}
+const dayCells = (r, R) => [`${WEEKDAYS[r.i]} ${dm(r.d)}`, r.reported ? money(r.rev) : '—', r.n ? money(r.cost)+(r.reported && !r.full ? '*' : '') : '—', r.reported ? pct(r.repCost, r.rev) : '—', r.reported ? money(r.tips) : '—', R.status(r)];
+const DAY_HEAD = ['יום','הכנסות','עלות עבודה','אחוז','טיפים','מצב'];
+const MONTH_HEAD = ['חודש','הכנסות','שכר','הוצאות אחרות','רווח','שכר מהכנסות'];
+const monthCells = r => [eomMonthName(r.m), money(r.rev), money(r.wages), money(r.other), money(r.profit), pct(r.wages, r.rev)];
+const STAFF_HEAD = ['עובד/ת','תפקיד','משמרות','שעות','שכר שעתי','שכר לחודש'];
+const staffCells = p => [p.name, p.position||'—', String(p.shifts), fh(p.hours), p.wage ? money(p.wage) : '—', p.wage ? money(p.pay) : '—'];
+const LABOR_NOTE = 'הכנסות וטיפים מדוחות סוף המשמרת. עלות = שעות × שכר שעתי. האחוז והסיכום מחושבים רק על משמרות שיש להן דוח.';
+const PART_NOTE = ' * לחלק מהמשמרות ביום הזה עוד אין דוח.';
+const laborNote = R => LABOR_NOTE + (R.l.rows.some(r => r.reported && !r.full) ? PART_NOTE : '');
+const totalDay = R => ['סה"כ משמרות עם דוח', money(R.l.T.rev), money(R.l.T.cost), pct(R.l.T.cost, R.l.T.rev), money(R.l.T.tips), ''];
+const totalStaff = R => ['סה"כ','',String(R.people.reduce((a,p)=>a+p.shifts,0)),fh(Math.round(R.people.reduce((a,p)=>a+p.hours,0)*10)/10),'',money(R.people.reduce((a,p)=>a+p.pay,0))];
+
+function drawFinance(c, rows, x0, y0, w, h){
+  const L = 4, Rr = 44, B = 18, T = 6;
+  const maxV = niceMax(Math.max(1, ...rows.map(r=>Math.max(r.rev, r.wages+r.other)))), minP = Math.min(0, ...rows.map(r=>r.profit)), lo = minP<0 ? -niceMax(-minP) : 0;
+  const y = v => y0 + T + (h-T-B)*(1-(v-lo)/(maxV-lo));
+  c.save(); c.direction = 'ltr'; c.font = '9px Heebo, Arial, sans-serif';
+  for(let i=0;i<5;i++){ const t = lo+(maxV-lo)*i/4; c.strokeStyle = XC.line; c.lineWidth = .7; c.beginPath(); c.moveTo(x0+L,y(t)); c.lineTo(x0+w-Rr,y(t)); c.stroke(); c.fillStyle = XC.fg2; c.textAlign = 'left'; c.fillText(t===0?'0':'₪'+Math.round(t/1000)+'K', x0+w-Rr+6, y(t)+3); }
+  const gw = (w-L-Rr)/rows.length, bw = Math.min(20, gw*.3), cx = i => x0+w-Rr-gw*(i+.5);
+  rows.forEach((r,i) => { const q = cx(i);
+    c.fillStyle = XC.rev; c.fillRect(q+1, y(r.rev), bw, y(0)-y(r.rev));
+    c.fillStyle = XC.wages; c.fillRect(q-1-bw, y(r.wages), bw, y(0)-y(r.wages));
+    c.fillStyle = XC.other; c.fillRect(q-1-bw, y(r.wages+r.other), bw, y(r.wages)-y(r.wages+r.other));
+    c.fillStyle = XC.fg; c.textAlign = 'center'; c.direction = 'rtl'; c.fillText(monthName(r.m), q, y0+h-4); });
+  c.strokeStyle = XC.profit; c.lineWidth = 1.6; c.beginPath(); rows.forEach((r,i) => i ? c.lineTo(cx(i),y(r.profit)) : c.moveTo(cx(i),y(r.profit))); c.stroke();
+  c.fillStyle = XC.profit; rows.forEach((r,i) => { c.beginPath(); c.arc(cx(i),y(r.profit),2.6,0,7); c.fill(); });
+  c.restore();
+}
+function drawLegend(c, xr, y){
+  c.save(); c.direction = 'rtl'; c.textAlign = 'right'; c.font = '9px Heebo, Arial, sans-serif'; let x = xr;
+  [['הכנסות',XC.rev],['שכר',XC.wages],['הוצאות אחרות',XC.other],['רווח',XC.profit]].forEach(([t,col]) => { c.fillStyle = col; c.fillRect(x-8, y-7, 8, 8); c.fillStyle = XC.fg; c.fillText(t, x-12, y); x -= c.measureText(t).width + 28; });
+  c.restore();
+}
+const fontsReady = () => Promise.all(['400 10px Heebo','700 10px Heebo','700 30px Karantina'].map(f => document.fonts.load(f, 'אבג 123').catch(()=>{})));
+async function financePng(rows){
+  await fontsReady();
+  const cv = document.createElement('canvas'); cv.width = 1560; cv.height = 720;
+  const c = cv.getContext('2d'); c.scale(3,3); c.fillStyle = '#fff'; c.fillRect(0,0,520,240);
+  drawFinance(c, rows, 0, 0, 520, 215); drawLegend(c, 512, 234);
+  return new Uint8Array(await (await new Promise(r => cv.toBlob(r,'image/png'))).arrayBuffer());
+}
+
+async function makeXlsx(R){
+  const X = await loadLib('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','ExcelJS');
+  const wb = new X.Workbook(); wb.creator = 'קפה רון'; wb.created = new Date();
+  const NIS = '"₪"#,##0;[Red]-"₪"#,##0', argb = h => 'FF'+h.slice(1).toUpperCase();
+  const sheet = (name, title, sub, head, widths) => {
+    const ws = wb.addWorksheet(name, {views:[{rightToLeft:true, showGridLines:false, state:'frozen', ySplit: head ? 4 : 0}], pageSetup:{paperSize:9, orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0}});
+    ws.columns = widths.map(width => ({width}));
+    ws.getCell('A1').value = title; ws.getCell('A1').font = {name:'Arial', bold:true, size:16, color:{argb:argb(XC.head)}};
+    ws.getCell('A2').value = sub; ws.getCell('A2').font = {name:'Arial', size:10, color:{argb:argb(XC.fg2)}};
+    ['A1','A2'].forEach(a => { ws.getCell(a).alignment = {horizontal:'right', readingOrder:'rtl'}; });
+    if(head){ const r = ws.getRow(4); head.forEach((h,i) => { const c = r.getCell(i+1); c.value = h; c.font = {name:'Arial', size:11, bold:true, color:{argb:'FFFFFFFF'}}; c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:argb(XC.head)}}; c.alignment = {horizontal:'right', vertical:'middle', wrapText:true, readingOrder:'rtl'}; }); r.height = 34; }
+    return ws;
+  };
+  const put = (ws, n, vals, fmts, bold) => { const r = ws.getRow(n); vals.forEach((v,i) => { const c = r.getCell(i+1); c.value = v; if(fmts[i]) c.numFmt = fmts[i]; c.alignment = {horizontal:'right', readingOrder:'rtl'}; c.border = {bottom:{style:'thin', color:{argb:argb(XC.line)}}}; c.font = {name:'Arial', size:11, bold:!!bold}; if(bold){ c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:argb(XC.soft)}}; } }); };
+  const F = (formula, result) => ({formula, result});
+  const main = sheet('סיכום', 'קפה רון · דשבורד מנהל', `הופק ${R.made}`, null, [30,24]);
+  const a = sheet('לפי יום', 'עלות עבודה מול הכנסות, לפי יום', `שבוע ${R.week} · ${LABOR_NOTE}`, ['יום','תאריך','הכנסות','עלות עבודה (כל המשמרות)','עלות במשמרות עם דוח','אחוז','טיפים','איחורים','היעדרויות','מצב'], [12,12,13,17,17,10,12,10,11,13]);
+  const af = [null,'dd/mm/yyyy',NIS,NIS,NIS,'0%',NIS,'0','0',null], T = R.l.T;
+  const xd = d => { const [y,m,q] = d.split('-').map(Number); return new Date(Date.UTC(y,m-1,q)); };
+  R.l.rows.forEach((r,i) => { const n = 5+i; put(a, n, [WEEKDAYS[r.i], xd(r.d), r.reported ? r.rev : null, r.n ? r.cost : null, r.reported ? r.repCost : null, F(`IF(N(C${n})=0,"",E${n}/C${n})`, r.rev ? r.repCost/r.rev : ''), r.reported ? r.tips : null, r.reported ? r.late : null, r.reported ? r.absent : null, R.status(r)], af); });
+  put(a, 12, ['סה"כ', null, F('SUM(C5:C11)',T.rev), F('SUM(D5:D11)',R.l.rows.reduce((q,r)=>q+r.cost,0)), F('SUM(E5:E11)',T.cost), F('IF(C12=0,"",E12/C12)', T.rev ? T.cost/T.rev : ''), F('SUM(G5:G11)',T.tips), F('SUM(H5:H11)',T.late), F('SUM(I5:I11)',T.absent), null], af, true);
+  const m = sheet('חודשים', 'הכנסות מול הוצאות', '6 החודשים האחרונים · שכר = שעות המשמרות × שכר שעתי', MONTH_HEAD, [18,15,15,16,15,15]);
+  const mf = [null,NIS,NIS,NIS,NIS,'0%'];
+  R.rows.forEach((r,i) => { const n = 5+i; put(m, n, [eomMonthName(r.m), r.rev, r.wages, r.other, F(`B${n}-C${n}-D${n}`,r.profit), F(`IF(B${n}=0,"",C${n}/B${n})`, r.rev ? r.wages/r.rev : '')], mf); });
+  const sum = k => R.rows.reduce((q,r)=>q+r[k],0);
+  put(m, 11, ['סה"כ', F('SUM(B5:B10)',sum('rev')), F('SUM(C5:C10)',sum('wages')), F('SUM(D5:D10)',sum('other')), F('SUM(E5:E10)',sum('profit')), F('IF(B11=0,"",C11/B11)', sum('rev') ? sum('wages')/sum('rev') : '')], mf, true);
+  m.addImage(wb.addImage({buffer:(await financePng(R.rows)).buffer, extension:'png'}), {tl:{col:0,row:12}, ext:{width:650,height:300}});
+  const e = sheet('עובדים', `שעות ושכר לפי עובד · ${eomMonthName(R.sel)}`, 'לפי המשמרות בסידור של החודש', STAFF_HEAD, [20,18,11,11,13,15]);
+  const ef = [null,null,'0','0.0',NIS,NIS], z = 4+R.people.length;
+  R.people.forEach((p,i) => { const n = 5+i; put(e, n, [p.name, p.position, p.shifts, p.hours, p.wage||null, F(`ROUND(D${n}*N(E${n}),0)`, p.pay)], ef); });
+  if(R.people.length) put(e, z+1, ['סה"כ', null, F(`SUM(C5:C${z})`,R.people.reduce((q,p)=>q+p.shifts,0)), F(`SUM(D5:D${z})`,R.people.reduce((q,p)=>q+p.hours,0)), null, F(`SUM(F5:F${z})`,R.people.reduce((q,p)=>q+p.pay,0))], ef, true);
+  [['הכנסות החודש','B',R.cur.rev],['עלות שכר החודש','C',R.cur.wages],['הוצאות אחרות','D',R.cur.other],['רווח משוער','E',R.cur.profit]].forEach(([t,c,v],i) => put(main, 4+i, [t, F(`'חודשים'!${c}10`,v)], [null,NIS]));
+  put(main, 9, [`השבוע ${R.week}`, null], [], true);
+  R.notes.forEach(([t,v],i) => { put(main, 10+i, i ? [t,v] : [t, F("'לפי יום'!G12",T.tips)], [null, i ? null : NIS]); main.getCell(`B${10+i}`).alignment = {horizontal:'right', wrapText:true, vertical:'top', readingOrder:'rtl'}; });
+  main.getColumn(2).width = 46;
+  return new Blob([await wb.xlsx.writeBuffer()]);
+}
+
+async function makeDocx(R){
+  const D = await loadLib('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js','docx');
+  const font = 'Arial', col = h => h.slice(1);
+  const run = (text, o={}) => new D.TextRun({text, font, size:22, rightToLeft:true, color:col(XC.fg), ...o, ...(o.bold ? {boldComplexScript:true} : {}), sizeComplexScript:o.size||22});
+  const para = (text, o={}, po={}) => new D.Paragraph({bidirectional:true, spacing:{after:80}, ...po, children:[run(text,o)]});
+  const h2 = (text, po={}) => new D.Paragraph({heading:D.HeadingLevel.HEADING_2, bidirectional:true, keepNext:true, spacing:{before:320, after:100}, ...po, children:[run(text,{bold:true, size:28, color:col(XC.head)})]});
+  const line = {style:D.BorderStyle.SINGLE, size:4, color:col(XC.line)}, none = {style:D.BorderStyle.NONE, size:0, color:'FFFFFF'};
+  const table = (head, rows, widths, total) => new D.Table({visuallyRightToLeft:true, width:{size:9638, type:D.WidthType.DXA}, columnWidths:widths, layout:D.TableLayoutType.FIXED,
+    borders:{top:line, bottom:line, left:none, right:none, insideHorizontal:line, insideVertical:none},
+    rows:[head, ...rows, ...(total ? [total] : [])].map((r,i) => { const isH = i===0 && head.some(Boolean), isT = total && i===rows.length+1;
+      return new D.TableRow({tableHeader:isH, cantSplit:true, children:r.map((t,j) => new D.TableCell({width:{size:widths[j], type:D.WidthType.DXA}, margins:{top:60,bottom:60,left:90,right:90}, ...(isH||isT ? {shading:{type:D.ShadingType.CLEAR, color:'auto', fill:col(isH?XC.head:XC.soft)}} : {}), children:[new D.Paragraph({bidirectional:true, children:[run(String(t), {size:20, bold:!!(isH||isT), ...(isH ? {color:'FFFFFF'} : {})})]})]}))}); })});
+  const eq = n => Array(n).fill(Math.floor(9638/n));
+  const doc = new D.Document({creator:'קפה רון', title:'דשבורד מנהל - קפה רון', sections:[{properties:{page:{size:{width:11906,height:16838}, margin:{top:1000,bottom:1000,left:1134,right:1134}}},
+    footers:{default:new D.Footer({children:[new D.Paragraph({bidirectional:true, alignment:D.AlignmentType.CENTER, children:[run(`קפה רון · הופק ${R.made} · עמוד `,{size:16, color:col(XC.fg2)}), new D.TextRun({children:[D.PageNumber.CURRENT], font, size:16, color:col(XC.fg2)})]})]})},
+    children:[
+      new D.Paragraph({heading:D.HeadingLevel.HEADING_1, bidirectional:true, spacing:{after:40}, children:[run('קפה רון · דשבורד מנהל',{bold:true, size:40, color:col(XC.head)})]}),
+      para(`הופק ${R.made}`, {size:20, color:col(XC.fg2)}, {spacing:{after:200}}),
+      table(R.cards.map(c=>c[0]), [R.cards.map(c=>c[1])], eq(4)),
+      h2(`עלות עבודה מול הכנסות · שבוע ${R.week}`), table(DAY_HEAD, R.l.rows.map(r=>dayCells(r,R)), [2538,1500,1500,1100,1300,1700], totalDay(R)),
+      para(laborNote(R), {size:18, color:col(XC.fg2)}, {spacing:{before:80,after:120}}),
+      ...R.notes.map(([t,v]) => new D.Paragraph({bidirectional:true, spacing:{after:50}, children:[run(t+': ',{bold:true}), run(v)]})),
+      h2('הכנסות מול הוצאות · 6 חודשים', {pageBreakBefore:true}), new D.Paragraph({bidirectional:true, alignment:D.AlignmentType.CENTER, spacing:{after:120}, children:[new D.ImageRun({data:await financePng(R.rows), transformation:{width:560,height:258}})]}),
+      table(MONTH_HEAD, R.rows.map(monthCells), eq(6)),
+      h2(`שעות ושכר לפי עובד · ${eomMonthName(R.sel)}`), ...(R.people.length ? [table(STAFF_HEAD, R.people.map(staffCells), eq(6), totalStaff(R))] : [para('אין משמרות בחודש זה')]),
+    ]}]});
+  return D.Packer.toBlob(doc);
+}
+
+/* The PDF pages are drawn here and stored as pictures: the browser lays out the Hebrew, so it looks the same everywhere. */
+async function makePdf(R){
+  await fontsReady();
+  const W = 595, H = 842, M = 40, K = 3, pages = []; let c, y;
+  const font = (px, b) => { c.font = `${b?700:400} ${px}px Heebo, Arial, sans-serif`; };
+  const page = () => { const cv = document.createElement('canvas'); cv.width = W*K; cv.height = H*K; c = cv.getContext('2d'); c.scale(K,K); c.fillStyle = '#fff'; c.fillRect(0,0,W,H); c.direction = 'rtl'; c.textAlign = 'right'; pages.push(cv); y = M; };
+  const text = (t, x, yy, px, o={}) => { font(px, o.b); c.fillStyle = o.c||XC.fg; c.textAlign = o.a||'right'; c.fillText(t, x, yy, o.w); };
+  const wrap = (t, px, w) => { font(px); const out = []; let l = ''; String(t).split(' ').forEach(q => { const n = l ? l+' '+q : q; if(c.measureText(n).width > w && l){ out.push(l); l = q; } else l = n; }); return [...out, l]; };
+  const need = h => { if(y+h > H-M-14) page(); };
+  const h2 = (t, keep=80) => { need(keep); y += 22; text(t, W-M, y, 14, {b:1, c:XC.head}); y += 10; };
+  const table = (head, rows, w, total) => {
+    const TW = W-2*M, sum = w.reduce((a,b)=>a+b,0), xs = []; let x = W-M; w.forEach(q => { xs.push(x-7); x -= q/sum*TW; });
+    const row = (r, kind) => { if(kind){ c.fillStyle = kind==='h' ? XC.head : XC.soft; c.fillRect(M,y,TW,20); } r.forEach((t,i) => text(String(t), xs[i], y+13.5, 9.5, {b:!!kind, c:kind==='h'?'#fff':XC.fg, w:w[i]/sum*TW-9})); y += 20; if(!kind){ c.strokeStyle = XC.line; c.lineWidth = .6; c.beginPath(); c.moveTo(M,y); c.lineTo(W-M,y); c.stroke(); } };
+    need(60); row(head,'h'); rows.forEach(r => { if(y+20 > H-M-14){ page(); row(head,'h'); } row(r); }); if(total){ need(20); row(total,'t'); }
+  };
+  page();
+  c.font = '700 40px Karantina, Heebo, Arial'; c.fillStyle = XC.wages; c.fillText('קפה רון', W-M, y+28); text('דשבורד מנהל', W-M, y+48, 15, {b:1, c:XC.head}); text(`הופק ${R.made}`, M, y+28, 9.5, {a:'left', c:XC.fg2}); y += 64;
+  const cw = (W-2*M-24)/4; R.cards.forEach(([l,v],i) => { const x = W-M-i*(cw+8); c.fillStyle = XC.soft; c.beginPath(); c.roundRect(x-cw,y,cw,54,8); c.fill(); text(l, x-10, y+19, 9.5, {c:XC.fg2}); text(v, x-10, y+42, 17, {b:1, c:XC.head}); }); y += 56;
+  h2(`עלות עבודה מול הכנסות · שבוע ${R.week}`); table(DAY_HEAD, R.l.rows.map(r=>dayCells(r,R)), [27,15,16,11,13,16], totalDay(R));
+  y += 14; wrap(laborNote(R), 8.5, W-2*M).forEach(t => { text(t, W-M, y, 8.5, {c:XC.fg2}); y += 12; }); y += 6;
+  R.notes.forEach(([t,v]) => { wrap(`${t}: ${v}`, 10, W-2*M).forEach(q => { need(16); text(q, W-M, y, 10); y += 15; }); });
+  page(); y -= 14; h2('הכנסות מול הוצאות · 6 חודשים'); drawFinance(c, R.rows, M, y, W-2*M, 170); y += 184; drawLegend(c, W-M, y); y += 14;
+  table(MONTH_HEAD, R.rows.map(monthCells), [1,1,1,1,1,1]);
+  h2(`שעות ושכר לפי עובד · ${eomMonthName(R.sel)}`);
+  if(R.people.length) table(STAFF_HEAD, R.people.map(staffCells), [20,18,12,12,14,16], totalStaff(R)); else { y += 14; text('אין משמרות בחודש זה', W-M, y, 10); }
+  pages.forEach((cv,i) => { c = cv.getContext('2d'); text(`עמוד ${i+1} מתוך ${pages.length}`, W/2, H-20, 8.5, {a:'center', c:XC.fg2}); });
+  const enc = new TextEncoder(), parts = [], off = []; let pos = 0;
+  const add = b => { const u = typeof b==='string' ? enc.encode(b) : b; parts.push(u); pos += u.length; };
+  const obj = (n, ...body) => { off[n] = pos; add(`${n} 0 obj\n`); body.forEach(add); add('\nendobj\n'); };
+  add('%PDF-1.4\n'); add(new Uint8Array([37,226,227,207,211,10]));
+  obj(1,'<</Type/Catalog/Pages 2 0 R/Lang(he)>>'); obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]>>`);
+  for(let i=0;i<pages.length;i++){
+    const cv = pages[i], n = 3+i*3, img = new Uint8Array(await (await new Promise(r => cv.toBlob(r,'image/jpeg',.93))).arrayBuffer()), st = `q ${W} 0 0 ${H} 0 0 cm /I Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+    obj(n+1,`<</Length ${st.length}>>stream\n${st}\nendstream`);
+    obj(n+2,`<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>stream\n`, img, '\nendstream');
+  }
+  const xref = pos, N = off.length;
+  add(`xref\n0 ${N}\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+const EXPORTS = {xlsx:['אקסל',makeXlsx], docx:['וורד',makeDocx], pdf:['PDF',makePdf]};
+function ExportButtons({sel, offset}){
+  const [dl, setDl] = useState(undefined), [busy, setBusy] = useState(null);
+  useEffect(() => { window.claude.use('downloads').then(d => setDl(d||null)).catch(()=>setDl(null)); }, []);
+  const run = async ext => {
+    setBusy(ext);
+    let data;
+    try { data = await EXPORTS[ext][1](reportData(sel, offset)); }
+    catch(e) { console.error(e); setBusy(null); return toast('הכנת הקובץ נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.'); }
+    try { await dl.save({filename:`קפה רון - דשבורד ${iso(new Date())}.${ext}`, data}); toast('הקובץ נשמר'); }
+    catch(e) { if(e?.code!=='declined') toast(e?.code==='rate_limited' ? 'יש כבר חלון שמירה פתוח. סיימו אותו ונסו שוב.' : 'אי אפשר לשמור קבצים בתצוגה הזו'); }
+    setBusy(null);
+  };
+  if(dl===undefined) return null;
+  if(!dl) return html`<span class="muted small">ייצוא לקובץ לא זמין בתצוגה הזו</span>`;
+  return html`<span class="muted small">ייצוא:</span>${Object.entries(EXPORTS).map(([ext,[l]]) => html`<button class="btn sm out" disabled=${!!busy} onClick=${()=>run(ext)} aria-label=${`ייצוא ל-${l}`}><${Ic} n="down" s=${15}/>${busy===ext ? 'מכין…' : l}</button>`)}`;
 }
 function niceMax(v){ if(v<=0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
 function FinanceChart({rows}){
@@ -2204,9 +2667,9 @@ function RevenueEditor(){
 
 /* ---------------- sign-in screen ---------------- */
 const CAN = {
-  mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'אישור זמינות, החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה', 'הודעות ודוחות משמרת מכל הצוות'],
-  lead: ['המשמרות והשעות שלך', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'הגשת זמינות, בקשות החלפה והודעות למנהל'],
-  emp: ['המשמרות, המשימות והשעות שלך', 'הגשת זמינות שבועית', 'בקשות להחלפת משמרת', 'הודעות מהמנהל ומאחראי המשמרת'],
+  mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'זמינות לכל עובד, אישור החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה', 'הודעות ודוחות משמרת מכל הצוות'],
+  lead: ['המשמרות והשעות שלך', 'שינוי שיבוצים ואישור החלפות במשמרות שלך', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'בקשות החלפה והודעות למנהל'],
+  emp: ['המשמרות, המשימות והשעות שלך', 'בקשות להחלפת משמרת', 'הודעות מהמנהל ומאחראי המשמרת'],
 };
 function LoginScreen(){
   const s = useStore();
@@ -2264,7 +2727,7 @@ function App(){
   if(!s.isMgr && !myEmp()) return html`<${JoinScreen}/>`;
   const r = ROUTES.find(x=>x.id===route);
   const page = (r && !canSee(r)) ? 'dashboard' : route;
-  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, availability:Availability, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis}[page];
+  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis}[page];
   return html`<${Header} route=${page}/><main><${Page}/></main>${s.toast && html`<div class="toast" role="status">${s.toast}</div>`}`;
 }
 render(html`<${App}/>`, document.getElementById('app'));

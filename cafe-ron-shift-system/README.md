@@ -1,6 +1,6 @@
 # Cafe Ron: a shift management system for a small cafe
 
-A full shift management system for a cafe with 10 employees: scheduling, availability, shift swaps, tasks, end-of-shift reports and labor cost, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
+A full shift management system for a cafe with 10 employees: scheduling, availability, shift swaps, tasks with reminders, end-of-shift reports, labor cost and exports, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
 
 ## The problem
 
@@ -8,37 +8,40 @@ In a small cafe, schedules live in WhatsApp groups and Excel. Swap requests get 
 
 ## The goal
 
-One place where the manager builds and publishes the schedule, employees submit availability and requests, and the shift lead reports at the end of every shift, so the numbers update on their own.
+One place where the manager builds and publishes the schedule, employees send their requests, and the shift lead handles changes in their own shift and reports at the end of it, so the numbers update on their own.
 
 ## Users and permissions
 
 | User | What they need | What they see and do |
 | --- | --- | --- |
-| Manager | A schedule with no gaps, and control over costs | Everything: schedule, approvals, wages, reports, labor cost dashboard |
-| Shift lead | A well-run shift | Opening and closing tasks, end-of-shift report, team announcements |
-| Employee | To know when they work and to ask for changes | Their own shifts, availability, swap requests, messages to the manager |
+| Manager | A schedule with no gaps, and control over costs | Everything: schedule, each employee's availability, exceptions, wages, reports, labor cost dashboard and exports |
+| Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, opening and closing tasks, end-of-shift report, team announcements |
+| Employee | To know when they work and to ask for changes | Their own shifts and tasks, swap requests, team messages, a direct line to the manager |
 
 ## What it does
 
-- **Drag-and-drop scheduling** with warnings when someone is scheduled outside their availability or over their hour limit, plus auto-fill for open shifts.
-- **Availability and swaps** that employees submit and the manager approves or rejects.
+- **Drag-and-drop scheduling** with warnings when someone is scheduled outside their availability or over their hour limit.
+- **Availability in each employee's card:** the manager sets the days and hours each person can work. Auto-fill staffs open shifts from it, keeps to weekly hour limits and one shift a day, and spreads weekend shifts fairly.
+- **Swaps handled by the shift lead:** a request goes to the lead of that shift, who approves it or changes the staffing directly. The schedule updates, and the manager gets an automatic message and can undo the change.
+- **Exceptions go to the manager:** a replacement who is unavailable, over their hour limit or already working that day, a lead's own request, or a request left unanswered for 24 hours.
 - **Publishing the schedule** to the team, and copying last week's schedule in one click.
-- **Shift tasks:** fixed checklists for morning and evening, and one-off tasks for a specific employee.
+- **Shift tasks with due times:** fixed checklists for morning and evening, and one-off tasks. If something is still open 20 minutes before the shift ends, the shift lead gets a reminder in the app.
 - **End-of-shift report:** attendance, late arrivals, revenue, tips and incidents.
-- **Dashboard:** labor cost as a percentage of revenue by day and by week, and trends over months.
-- **Messages:** private messages between an employee and the manager, and team announcements from the shift lead.
+- **Dashboard:** labor cost as a percentage of revenue by day and by week, and trends over months, with export to Excel (with working formulas), Word and PDF.
+- **Messages:** private messages between an employee and the manager, team announcements from the shift lead, and a festive "employee of the month" post from the manager, with a reminder at the end of each month.
 
 ## Product decisions
 
-1. **Three permission levels, not two.** As the team grew, the shift lead got tools of their own (tasks, reports, team announcements) without seeing wages.
+1. **Three permission levels, not two.** As the team grew, the shift lead got tools of their own (tasks, reports, team announcements, and later swaps) without seeing wages.
 2. **The report is written at the end of each shift, not at the end of the month.** That way labor cost is calculated from real numbers the same day.
-3. **Warn, don't block.** The system flags hour and availability conflicts, but the decision stays with the manager.
-4. **Permissions enforced in the database.** An employee can't read wage data even by going around the screen.
+3. **Warn the manager, route the lead.** The manager sees hour and availability conflicts as warnings and decides. A shift lead can make clean changes alone, and anything that breaks a rule goes to the manager.
+4. **Decisions close to the shift, with a record.** Everyday swaps don't wait for the manager, but every change is reported and can be undone. Pay, personal matters and complaints still go straight to the manager.
+5. **Permissions enforced in the database.** An employee can't read wage data even by going around the screen. Only the manager can write to the schedule: a lead's change is saved in the lead's own area, and the app applies it only if that person leads that exact shift.
 
 ## How I worked
 
 - I wrote a requirements document and built the system in rounds with Claude: I defined what was needed, tested each version and fixed what didn't work.
-- I added features as needs came up: the shift lead role, tasks, team announcements and the cost dashboard.
+- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports and lead-managed swaps.
 - Claude wrote the code. I defined the product, made the decisions and checked the result.
 
 ## Connection to ERP work
@@ -47,8 +50,13 @@ The same skills I use on SAP projects went into this one: mapping a business pro
 
 ## Result
 
-A working system tested with six months of demo data: 10 employees, about 30 weeks of schedules and dozens of shift reports. In the demo, labor cost comes to about 24% of revenue. The data is made up, and the system hasn't been used in a real cafe yet.
+A working system tested with eight months of demo data: 10 employees, 36 weeks of schedules and about 140 shift reports. In the demo, labor cost comes to about 23% of revenue on the shifts that have a report. The data is made up, and the system hasn't been used in a real cafe yet.
+
+## Known limits
+
+- Reminders appear inside the app. It can't send push notifications to a phone.
+- The weekly hour limit is a number the manager sets. The system doesn't check labor law, such as overtime or rest between shifts.
 
 ## About the code
 
-[index.html](index.html) is the whole app: one page built with Preact and htm. It runs as a Claude artifact and uses Claude's built-in database and sign-in, so opening the file on its own shows a message that those services are missing. The demo data lives in that database, not in this file.
+[index.html](index.html) is the whole app: one page built with Preact and htm. It runs as a Claude artifact and uses Claude's built-in database and sign-in, so opening the file on its own shows a message that those services are missing. Excel and Word exports load the ExcelJS and docx libraries when they are needed. The demo data lives in that database, not in this file.
