@@ -2,6 +2,26 @@
 
 A full shift management system for a cafe with 10 employees: scheduling, availability, shift swaps, tasks with reminders, end-of-shift reports, labor cost and exports, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
 
+## What it looks like
+
+All names and numbers in the screenshots are made up.
+
+**The manager's schedule.** Drag and drop, with warnings for missing staff, availability and hour limits.
+
+![Weekly schedule with morning and evening shifts, color-coded employees and warnings](images/schedule.png)
+
+**A swap waiting for the shift lead.** The lead approves it, the schedule updates and the manager gets a message.
+
+![Swap request in the shift lead's view with approve and decline buttons](images/swap-approval.png)
+
+**The manager's dashboard.** Labor cost against revenue by day, with export to Excel, Word and PDF.
+
+![Dashboard with monthly revenue, wages and profit, and daily labor cost bars](images/dashboard.png)
+
+**The employee's view on a phone.** Hours this week, their own shifts and swap requests, with no wage data.
+
+![Three phone screens: home, schedule and swaps](images/employee-phone.png)
+
 ## The problem
 
 In a small cafe, schedules live in WhatsApp groups and Excel. Swap requests get lost, employees go over their hour limits, and the manager has no view of what each shift costs compared with what it brings in.
