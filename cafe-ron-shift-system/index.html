@@ -56,7 +56,8 @@ h1,h2,h3{text-wrap:balance;margin:0;color:var(--head)}
 .brand-name em{font-style:normal;color:var(--accent)}
 @media (max-width:860px){.who{display:none}.brand-name{font-size:25px}}
 @media (max-width:700px){.top-in{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.top-in .brand{flex:1}.nav{order:3;flex-basis:100%;margin-inline:0;justify-content:space-between}}
-@media (max-width:860px){.nav a span.lbl{display:none}.nav a{padding:8px 10px}}
+@media (max-width:1200px){.nav a{padding:7px 6px;font-size:13px;gap:4px}}
+@media (max-width:1040px){.nav a span.lbl{display:none}.nav a{padding:8px 10px}}
 
 main{max-width:1320px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
 .page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -87,7 +88,7 @@ main{max-width:1320px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
 .meter i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .meter i.over{background:var(--danger)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;text-decoration:none;border-radius:var(--r-sm);border:1px solid transparent;background:var(--accent);color:var(--accent-fg);font-weight:600;cursor:pointer;white-space:nowrap;font-size:14px}
 .btn:hover{filter:brightness(1.05)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.sm{height:30px;padding:0 10px;font-size:13px}
@@ -260,6 +261,10 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .post.eom-post{padding:0 0 14px;border-radius:18px;overflow:hidden}
 .eom-post>*:not(.eom){margin-inline:16px}
 .eom-post>.eom{border-radius:0;box-shadow:none}
+.slip{position:relative}
+.slip-wm{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:58px;color:var(--accent);opacity:.11;transform:rotate(-24deg);pointer-events:none;white-space:nowrap;overflow:visible}
+.slip-row{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:12px;cursor:pointer}
+.slip-row:hover{border-color:var(--accent)}
 .replies{display:grid;gap:6px;border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-inline-start:6px}
 .reply{font-size:14px}
 .reply b{color:var(--head)}
@@ -397,6 +402,7 @@ const mins = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
 const hours = (a,b) => Math.max(0,(mins(b)-mins(a))/60);
 const fh = h => Number.isInteger(h) ? String(h) : h.toFixed(1);
 const money = n => '₪' + Math.round(n).toLocaleString('he-IL');
+const rate = n => '₪' + Number(n).toLocaleString('he-IL', {maximumFractionDigits:2}); // hourly pay keeps its agorot
 const monthKey = s => s.slice(0,7);
 const monthName = k => { const [y,m]=k.split('-').map(Number); return `${MONTHS[m-1]} ${String(y).slice(2)}'`; };
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
@@ -427,6 +433,7 @@ const P = {
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
   down:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
   arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}></svg>`;
@@ -434,7 +441,7 @@ const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fi
 /* ---------------- store ---------------- */
 const S = {
   status:'loading', db:null, user:null, me:null, isMgr:false,
-  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
+  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, pay:{}, paySeen:{}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
   threads:{}, notes:[], loaded:{}, toast:null,
 };
 const listeners = new Set();
@@ -566,6 +573,7 @@ function syncThreads(){
   else if(S.me?.id) subThread(S.me.id);
   syncReports();
   syncBoard();
+  syncPay();
 }
 const reportSubs = {};
 function subReports(key){
@@ -612,6 +620,31 @@ function syncBoard(){
   const mine = S.realMgr ? S.me.id : S.me?.id;
   if(mine){ both(mine); subSeen(mine); }
 }
+/* ---------------- documents: payslips and form 101 ----------------
+   pay/<employee key>/items: slip-<YYYY-MM> and form101. Only the manager writes them and only that employee can read them (enforced by the database).
+   payseen/<employee key> is written by the employee: when each payslip was opened.
+   Everything here is a labelled sample. The app does not calculate real payroll and must not hold real payslips. */
+const paySubs = {};
+function subPay(key){
+  if(paySubs[key] || !key || !S.db) return;
+  paySubs[key] = [
+    S.db.collection(`pay/${key}/items`).onSnapshot(snap => { S.pay[key] = docsToMap(snap); emit(); }, () => {}),
+    S.db.doc(`payseen/${key}`).onSnapshot(d => { S.paySeen[key] = d.exists ? (d.data().seen||{}) : {}; emit(); }, () => {})];
+}
+function syncPay(){
+  if(!S.db) return;
+  if(S.realMgr) teamList().forEach(e => subPay(empKey(e))); else if(myEmp()) subPay(S.me.id);
+}
+const slipOf = (e, month) => S.pay[empKey(e)]?.['slip-'+month] || null;
+const slipsOf = e => Object.entries(S.pay[empKey(e)]||{}).filter(([k]) => k.startsWith('slip-')).map(([,v]) => v).sort((a,b)=>b.month.localeCompare(a.month));
+const seenAt = (e, month) => S.paySeen[empKey(e)]?.[month] || null;
+const form101 = e => S.pay[empKey(e)]?.form101?.years || {};
+/* from 15 December the coming year is the one to collect */
+const year101 = () => { const n = new Date(); return n.getMonth()===11 && n.getDate()>=15 ? n.getFullYear()+1 : n.getFullYear(); };
+const missing101 = () => teamList().filter(e => S.pay[empKey(e)] && !form101(e)[year101()]);
+/* the manager is reminded while last month's payslips are missing */
+const slipsDue = () => { const m = prevMonth(); return teamList().some(e => S.pay[empKey(e)] && wageOf(e.id) && !slipOf(e, m) && eomStats(e.id, m).n) ? m : null; };
+
 /* ---------------- shift tasks ----------------
    A checklist per shift: the template for that shift type (meta/tasks) plus one-off tasks on the shift.
    Ticks live in checks/<person>/shifts/<shiftId>; a tick counts only from the manager, the shift lead,
@@ -1017,6 +1050,7 @@ const ROUTES = [
   {id:'swaps', label:'החלפות', icon:'swap'},
   {id:'messages', label:'הודעות', icon:'msg'},
   {id:'reports', label:'דוחות', icon:'clip', lead:true},
+  {id:'docs', label:'מסמכים', icon:'file'},
   {id:'employees', label:'עובדים', icon:'users', mgr:true},
   {id:'kpis', label:'דשבורד', icon:'chart', mgr:true},
 ];
@@ -1071,6 +1105,10 @@ function Bell(){
     if(mr) items.push({body:`${mr} דוחות סוף משמרת חסרים`, page:'reports', unread:true});
     const bu = boardUnread();
     if(bu) items.push({body:`${bu} הודעות צוות חדשות`, page:'messages', tab:'team', unread:true});
+    const sd = slipsDue();
+    if(sd) items.push({body:`עוד לא הופקו כל התלושים לדוגמה של ${eomMonthName(sd)}`, page:'docs', unread:true});
+    const m1 = missing101().length;
+    if(m1) items.push({body:`חסרים ${m1} טפסי 101 לשנת ${year101()}`, page:'docs', unread:true});
     const em = eomDue();
     if(em) items.push({body:`🏆 הגיע הזמן לבחור עובד/ת החודש של ${eomMonthName(em)} ולכתוב כמה מילים`, page:'messages', tab:'team', eom:true, unread:true});
     todayReminders().filter(r => !shiftEnded(r.x)).forEach(r => items.push({body:`תזכורת אוטומטית לאחראי/ת ${empName(r.x.lead)}: ${nTasks(r.open.length)} לא בוצעו במשמרת ${r.x.title}`, page:'tasks', unread:true}));
@@ -1085,6 +1123,9 @@ function Bell(){
     const me = myEmp(); const mr = me ? missingReports(me.id).length : 0;
     if(mr) items.unshift({body:`יש לך ${mr} דוחות סוף משמרת למילוי`, page:'reports', unread:true});
     if(me){
+      const ns = slipsOf(me).filter(d => !seenAt(me, d.month));
+      if(ns.length) items.unshift({body: ns.length===1 ? `תלוש חדש: ${eomMonthName(ns[0].month)}` : `${ns.length} תלושים שעוד לא פתחת`, page:'docs', unread:true});
+      if(S.pay[empKey(me)] && !form101(me)[year101()]) items.unshift({body:`צריך למסור למנהל טופס 101 לשנת ${year101()}`, page:'docs', unread:true});
       const ls = leadSwaps().filter(r => routeOf(r).who==='lead').length;
       if(ls) items.unshift({body:`${ls} בקשות החלפה במשמרות שלך ממתינות לאישורך`, page:'swaps', unread:true});
       leadLog().filter(c => !c.undone && c.by.id!==me.id && (c.in===me.id || c.out===me.id) && c.at > Date.now()-2*86400000 && !shiftEnded(c.x)).forEach(c => items.unshift({body:`${c.by.name}: ${c.in===me.id ? 'שובצת למשמרת' : 'הוחלפת במשמרת'} ${shiftLabel(c.x)}`, page:'schedule', unread:true}));
@@ -2143,7 +2184,7 @@ function Employees(){
         <td><${WeekDots} e=${e}/></td>
         <td><span class=${'num'+(e.maxHours && (wk[e.id]||0) > Number(e.maxHours) ? ' over-txt' : '')}>${fh(wk[e.id]||0)}${e.maxHours ? ' / '+fh(Number(e.maxHours)) : ''}</span></td>
         <td><span class="num">${fh(mo[e.id]||0)}</span></td>
-        <td>${wageOf(e.id) ? html`<span class="num">${money(wageOf(e.id))}</span>` : '—'}</td>
+        <td>${wageOf(e.id) ? html`<span class="num">${rate(wageOf(e.id))}</span>` : '—'}</td>
         <td><span class="num">${e.phone || '—'}</span></td>
         <td>${e.userId ? html`<span class="pill p-approved">מחובר</span>` : html`<span class="pill p-muted">לא מחובר</span>`}</td>
       </tr>`)}</tbody></table></div>`}</div>
@@ -2212,6 +2253,10 @@ async function resetDemo(){
   }
   for(const id of ids){
     if(S.avail[id]) await write('avail/'+id, () => db.doc('avail/'+id).delete());
+    const pays = await db.collection(`pay/${id}/items`).get();
+    for(const d of pays.docs) await write(`pay/${id}/items/${d.id}`, () => db.doc(`pay/${id}/items/${d.id}`).delete());
+    if(S.paySeen[id]) await write('payseen/'+id, () => db.doc('payseen/'+id).delete());
+    delete S.pay[id]; delete S.paySeen[id];
     if(S.raw.leadops[id]) await write('leadops/'+id, () => db.doc('leadops/'+id).delete());
     if(S.swaps[id]) await write('swaps/'+id, () => db.doc('swaps/'+id).delete());
     const chk = await db.collection(`checks/${id}/shifts`).get();
@@ -2315,7 +2360,7 @@ function EmployeeCard({id, onClose}){
       <div class="fgrid">
         <label class="f">שם מלא<input class="i" id="ec-name" required value=${f.name} onInput=${set('name')}/></label>
         <label class="f">תפקיד<input class="i" id="ec-pos" value=${f.position} onInput=${set('position')}/></label>
-        <label class="f">שכר שעתי (₪)<input class="i" id="ec-wage" type="number" min="0" step="0.5" value=${f.wage} onInput=${set('wage')}/></label>
+        <label class="f">שכר שעתי (₪)<input class="i" id="ec-wage" type="number" min="0" step="0.01" value=${f.wage} onInput=${set('wage')}/></label>
         <label class="f">מכסת שעות שבועית<input class="i" id="ec-max" type="number" min="0" step="0.5" value=${f.maxHours} onInput=${set('maxHours')}/></label>
         <label class="f">טלפון<input class="i ltr" id="ec-phone" type="tel" value=${f.phone} onInput=${set('phone')}/></label>
         <label class="f">אימייל<input class="i ltr" id="ec-email" type="email" value=${f.email} onInput=${set('email')}/></label>
@@ -2448,7 +2493,7 @@ const DAY_HEAD = ['יום','הכנסות','עלות עבודה','אחוז','טי
 const MONTH_HEAD = ['חודש','הכנסות','שכר','הוצאות אחרות','רווח','שכר מהכנסות'];
 const monthCells = r => [eomMonthName(r.m), money(r.rev), money(r.wages), money(r.other), money(r.profit), pct(r.wages, r.rev)];
 const STAFF_HEAD = ['עובד/ת','תפקיד','משמרות','שעות','שכר שעתי','שכר לחודש'];
-const staffCells = p => [p.name, p.position||'—', String(p.shifts), fh(p.hours), p.wage ? money(p.wage) : '—', p.wage ? money(p.pay) : '—'];
+const staffCells = p => [p.name, p.position||'—', String(p.shifts), fh(p.hours), p.wage ? rate(p.wage) : '—', p.wage ? money(p.pay) : '—'];
 const LABOR_NOTE = 'הכנסות וטיפים מדוחות סוף המשמרת. עלות = שעות × שכר שעתי. האחוז והסיכום מחושבים רק על משמרות שיש להן דוח.';
 const PART_NOTE = ' * לחלק מהמשמרות ביום הזה עוד אין דוח.';
 const laborNote = R => LABOR_NOTE + (R.l.rows.some(r => r.reported && !r.full) ? PART_NOTE : '');
@@ -2513,7 +2558,7 @@ async function makeXlsx(R){
   put(m, 11, ['סה"כ', F('SUM(B5:B10)',sum('rev')), F('SUM(C5:C10)',sum('wages')), F('SUM(D5:D10)',sum('other')), F('SUM(E5:E10)',sum('profit')), F('IF(B11=0,"",C11/B11)', sum('rev') ? sum('wages')/sum('rev') : '')], mf, true);
   m.addImage(wb.addImage({buffer:(await financePng(R.rows)).buffer, extension:'png'}), {tl:{col:0,row:12}, ext:{width:650,height:300}});
   const e = sheet('עובדים', `שעות ושכר לפי עובד · ${eomMonthName(R.sel)}`, 'לפי המשמרות בסידור של החודש', STAFF_HEAD, [20,18,11,11,13,15]);
-  const ef = [null,null,'0','0.0',NIS,NIS], z = 4+R.people.length;
+  const ef = [null,null,'0','0.0','"₪"#,##0.00',NIS], z = 4+R.people.length;
   R.people.forEach((p,i) => { const n = 5+i; put(e, n, [p.name, p.position, p.shifts, p.hours, p.wage||null, F(`ROUND(D${n}*N(E${n}),0)`, p.pay)], ef); });
   if(R.people.length) put(e, z+1, ['סה"כ', null, F(`SUM(C5:C${z})`,R.people.reduce((q,p)=>q+p.shifts,0)), F(`SUM(D5:D${z})`,R.people.reduce((q,p)=>q+p.hours,0)), null, F(`SUM(F5:F${z})`,R.people.reduce((q,p)=>q+p.pay,0))], ef, true);
   [['הכנסות החודש','B',R.cur.rev],['עלות שכר החודש','C',R.cur.wages],['הוצאות אחרות','D',R.cur.other],['רווח משוער','E',R.cur.profit]].forEach(([t,c,v],i) => put(main, 4+i, [t, F(`'חודשים'!${c}10`,v)], [null,NIS]));
@@ -2577,6 +2622,10 @@ async function makePdf(R){
   h2(`שעות ושכר לפי עובד · ${eomMonthName(R.sel)}`);
   if(R.people.length) table(STAFF_HEAD, R.people.map(staffCells), [20,18,12,12,14,16], totalStaff(R)); else { y += 14; text('אין משמרות בחודש זה', W-M, y, 10); }
   pages.forEach((cv,i) => { c = cv.getContext('2d'); text(`עמוד ${i+1} מתוך ${pages.length}`, W/2, H-20, 8.5, {a:'center', c:XC.fg2}); });
+  return pagesToPdf(pages, W, H);
+}
+/* one JPEG per page inside a minimal PDF */
+async function pagesToPdf(pages, W, H){
   const enc = new TextEncoder(), parts = [], off = []; let pos = 0;
   const add = b => { const u = typeof b==='string' ? enc.encode(b) : b; parts.push(u); pos += u.length; };
   const obj = (n, ...body) => { off[n] = pos; add(`${n} 0 obj\n`); body.forEach(add); add('\nendobj\n'); };
@@ -2665,9 +2714,121 @@ function RevenueEditor(){
     </div></div>`;
 }
 
+/* ---------------- documents page ---------------- */
+const SAMPLE = 'לדוגמה בלבד';
+const SLIP_CUTS = [['מס הכנסה',3],['ביטוח לאומי ובריאות',4],['פנסיה',6]]; // made-up round rates, not real payroll rules
+function buildSlip(e, month){
+  const st = eomStats(e.id, month), wage = wageOf(e.id), gross = Math.round(st.h*wage);
+  const cuts = SLIP_CUTS.map(([name,p]) => ({name, pct:p, sum:Math.round(gross*p/100)}));
+  return {month, shifts:st.n, hours:Math.round(st.h*100)/100, wage, gross, cuts, net:gross-cuts.reduce((a,c)=>a+c.sum,0), sample:true, at:Date.now()};
+}
+async function slipPdf(e, d){
+  await fontsReady();
+  const W = 595, H = 842, M = 48, K = 3, cv = document.createElement('canvas'); cv.width = W*K; cv.height = H*K;
+  const c = cv.getContext('2d'); c.scale(K,K); c.fillStyle = '#fff'; c.fillRect(0,0,W,H); c.direction = 'rtl';
+  const text = (t, x, y, px, o={}) => { c.font = `${o.b?700:400} ${px}px Heebo, Arial, sans-serif`; c.fillStyle = o.c||XC.fg; c.textAlign = o.a||'right'; c.fillText(t, x, y); };
+  c.save(); c.translate(W/2, H/2-60); c.rotate(-Math.PI/7); c.globalAlpha = .13; text(SAMPLE, 0, 0, 82, {b:1, a:'center', c:XC.wages}); c.restore();
+  c.font = '700 40px Karantina, Heebo, Arial'; c.fillStyle = XC.wages; c.textAlign = 'right'; c.fillText('קפה רון', W-M, 80);
+  text(`תלוש שכר · ${eomMonthName(d.month)}`, W-M, 104, 16, {b:1, c:XC.head}); text(SAMPLE, M, 80, 14, {a:'left', b:1, c:XC.wages});
+  text(e.name, W-M, 140, 14, {b:1}); text(e.position||'', W-M, 158, 11, {c:XC.fg2});
+  let y = 190; const row = (a, b, o={}) => { if(o.bg){ c.fillStyle = o.bg; c.fillRect(M, y-17, W-2*M, 26); } text(a, W-M-10, y, 12, o); text(b, M+10, y, 12, {...o, a:'left'}); y += 27; if(!o.bg){ c.strokeStyle = XC.line; c.lineWidth = .7; c.beginPath(); c.moveTo(M,y-18); c.lineTo(W-M,y-18); c.stroke(); } };
+  row('תשלומים', '', {b:1, bg:XC.soft}); row('משמרות', String(d.shifts)); row('שעות', fh(d.hours)); row('שכר לשעה', rate(d.wage)); row('ברוטו', money(d.gross), {b:1});
+  y += 10; row('ניכויים (אחוזים לדוגמה)', '', {b:1, bg:XC.soft}); d.cuts.forEach(q => row(`${q.name} · ${q.pct}%`, money(q.sum)));
+  y += 10; row('נטו לתשלום', money(d.net), {b:1, bg:'#e3e9da'});
+  y += 14; ['המסמך הופק להדגמת המערכת ואינו תלוש שכר תקף.','הניכויים הם אחוזים עגולים לדוגמה ולא חישוב מס, ביטוח לאומי או פנסיה.'].forEach(t => { text(t, W-M, y, 10, {c:XC.fg2}); y += 16; });
+  return pagesToPdf([cv], W, H);
+}
+function SlipDialog({e, d, onClose}){
+  const s = useStore();
+  const [dl, setDl] = useState(null);
+  useEffect(() => { window.claude.use('downloads').then(x => setDl(x||null)).catch(()=>{}); }, []);
+  useEffect(() => {
+    if(s.isMgr || S.previewAs || seenAt(e, d.month)) return;
+    const path = 'payseen/'+meKey();
+    write(path, () => S.db.doc(path).set({seen:{...(S.paySeen[meKey()]||{}), [d.month]:Date.now()}})).catch(()=>{});
+  }, [d.month]);
+  const save = async () => { try { await dl.save({filename:`תלוש לדוגמה - ${e.name} - ${d.month}.pdf`, data:await slipPdf(e, d)}); toast('הקובץ נשמר'); } catch(x) { if(x?.code!=='declined') toast('אי אפשר לשמור קבצים בתצוגה הזו'); } };
+  const row = (a, b, bold) => html`<div class="row" style=${{justifyContent:'space-between', borderBottom:'1px solid var(--line)', padding:'7px 0', fontWeight:bold?700:400}}><span>${a}</span><span class="num">${b}</span></div>`;
+  return html`<${Modal} onClose=${onClose}><div class="slip"><div class="slip-wm" aria-hidden="true">${SAMPLE}</div>
+    <h2>תלוש שכר · ${eomMonthName(d.month)}</h2><p class="muted" style="margin:0 0 12px">${e.name}${e.position ? ' · '+e.position : ''} · <b style="color:var(--accent)">${SAMPLE}</b></p>
+    ${row('משמרות', d.shifts)}${row('שעות', fh(d.hours))}${row('שכר לשעה', rate(d.wage))}${row('ברוטו', money(d.gross), true)}
+    <div class="muted small" style="margin:14px 0 2px">ניכויים, באחוזים עגולים לדוגמה</div>${d.cuts.map(q => row(`${q.name} · ${q.pct}%`, money(q.sum)))}
+    <div class="row" style="justify-content:space-between;background:var(--sage-soft);color:var(--sage-fg);border-radius:var(--r-sm);padding:10px 12px;margin-top:14px;font-weight:800;font-size:17px"><span>נטו</span><span class="num">${money(d.net)}</span></div>
+    <p class="muted small" style="margin:12px 0">זה תלוש להדגמת המערכת, לא מסמך תקף ולא חישוב שכר אמיתי.</p>
+    ${dl ? html`<button class="btn sm out" onClick=${save}><${Ic} n="down" s=${15}/>הורדה כ-PDF</button>` : null}</div></${Modal}>`;
+}
+/* monthly hours for the accountant: a summary sheet and every shift */
+async function hoursXlsx(month){
+  const X = await loadLib('https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','ExcelJS'), wb = new X.Workbook(); wb.creator = 'קפה רון';
+  const col = h => ({argb:'FF'+h.slice(1).toUpperCase()}), al = {horizontal:'right', readingOrder:'rtl'};
+  const sheet = (name, title, head, widths) => { const ws = wb.addWorksheet(name, {views:[{rightToLeft:true, state:'frozen', ySplit:3}], pageSetup:{paperSize:9, orientation:'landscape', fitToPage:true, fitToWidth:1, fitToHeight:0}}); ws.columns = widths.map(width=>({width}));
+    ws.getCell('A1').value = title; ws.getCell('A1').font = {name:'Arial', bold:true, size:14, color:col(XC.head)}; ws.getCell('A1').alignment = al;
+    head.forEach((h,i) => { const c = ws.getRow(3).getCell(i+1); c.value = h; c.font = {name:'Arial', bold:true, color:{argb:'FFFFFFFF'}}; c.fill = {type:'pattern', pattern:'solid', fgColor:col(XC.head)}; c.alignment = al; }); return ws; };
+  const put = (ws, n, vals, fmt, bold) => vals.forEach((v,i) => { const c = ws.getRow(n).getCell(i+1); c.value = v; c.alignment = al; c.font = {name:'Arial', bold:!!bold}; if(fmt[i]) c.numFmt = fmt[i]; });
+  const team = teamList(), det = [];
+  allShifts().filter(x => x.date.startsWith(month) && shiftEnded(x)).forEach(x => (x.assignees||[]).forEach(a => { const r = reportOf(x.id), at = r?.att?.[a], st = at?.status||'ok', from = at?.start||x.start, to = at?.end||x.end; det.push({a, x, st, from, to, h: st==='absent' ? 0 : hours(from,to), src: at ? 'דוח משמרת' : 'סידור'}); }));
+  const sum = sheet('סיכום', `שעות עבודה · ${eomMonthName(month)}`, ['עובד/ת','תפקיד','משמרות','שעות','איחורים','היעדרויות'], [22,20,11,11,11,13]);
+  const rows = team.map(e => ({e, l:det.filter(d => d.a===e.id)})).filter(r => r.l.length), z = 3+rows.length, N = det.length+3, sf = [null,null,'0','0.00','0','0'];
+  rows.forEach(({e,l},i) => { const n = 4+i, w = l.filter(d=>d.st!=='absent'); put(sum, n, [e.name, e.position||'', w.length, {formula:`SUMIF('פירוט'!A$4:A$${N},A${n},'פירוט'!F$4:F$${N})`, result:w.reduce((q,d)=>q+d.h,0)}, l.filter(d=>d.st==='late').length, l.filter(d=>d.st==='absent').length], sf); });
+  if(rows.length) put(sum, z+1, ['סה"כ','',...['C','D','E','F'].map((c,i) => ({formula:`SUM(${c}4:${c}${z})`, result: i===1 ? det.reduce((q,d)=>q+d.h,0) : i===0 ? det.filter(d=>d.st!=='absent').length : det.filter(d=>d.st===(i===2?'late':'absent')).length}))], sf, true);
+  const ws = sheet('פירוט', `פירוט משמרות · ${eomMonthName(month)}`, ['עובד/ת','תאריך','משמרת','כניסה','יציאה','שעות','נוכחות','מקור'], [22,13,10,10,10,10,13,14]);
+  det.forEach((d,i) => { const [y,m,q] = d.x.date.split('-').map(Number); put(ws, 4+i, [empName(d.a), new Date(Date.UTC(y,m-1,q)), d.x.title, d.st==='absent'?'':d.from, d.st==='absent'?'':d.to, d.h, ATT[d.st], d.src], [null,'dd/mm/yyyy',null,null,null,'0.00',null,null]); });
+  return new Blob([await wb.xlsx.writeBuffer()]);
+}
+const when = t => { const d = new Date(t); return `${dm(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const FORM_LINK = 'https://www.gov.il/he/service/itc101';
+function Docs(){
+  const s = useStore();
+  const [open, setOpen] = useState(null);
+  if(s.isMgr) return html`<${DocsManager}/>`;
+  const e = myEmp(), list = slipsOf(e), y = year101(), got = form101(e)[y];
+  return html`<div><${PageHead} title="המסמכים שלי" desc="התלושים וטופס 101 שלך. רק את/ה והמנהל רואים אותם."/>
+    <div class="note" style="margin-bottom:16px"><b>להדגמה בלבד.</b> התלושים כאן הם לדוגמה ואינם מסמכים תקפים.</div>
+    <div class="grid side"><div class="card"><div class="card-h"><h2>תלושי שכר</h2></div><div class="card-b stack">
+      ${list.length===0 ? html`<${Empty}>עוד אין תלושים</${Empty}>` : list.map(d => html`<button class="slip-row" key=${d.month} onClick=${()=>setOpen(d.month)}>
+        <span style="color:var(--accent);display:grid"><${Ic} n="file" s=${20}/></span><span style="flex:1;text-align:right"><b>${eomMonthName(d.month)}</b><span class="muted small" style="display:block">${d.shifts} משמרות · ${fh(d.hours)} שעות</span></span>
+        ${seenAt(e, d.month) ? null : html`<span class="pill p-pending">חדש</span>`}<b class="num">${money(d.net)}</b></button>`)}</div></div>
+      <div class="card" style="align-self:start"><div class="card-h"><h2>טופס 101 לשנת ${y}</h2></div><div class="card-b stack">
+        ${got ? html`<div class="ok">הטופס התקבל אצל המנהל ב-${dm(new Date(got))}</div>` : html`<div class="remind"><${Ic} n="bell" s=${16}/><div>הטופס עוד לא התקבל. ממלאים את הטופס הרשמי ומוסרים אותו למנהל.</div></div>`}
+        <p class="muted small" style="margin:0">ממלאים אותו בתחילת כל שנה, ובכל שינוי בפרטים האישיים. לא מזינים כאן מספר זהות או פרטי בנק.</p>
+        <a class="btn sm out" href=${FORM_LINK} target="_blank" rel="noopener">לטופס באתר רשות המסים</a></div></div></div>
+    ${open && slipOf(e, open) ? html`<${SlipDialog} e=${e} d=${slipOf(e, open)} onClose=${()=>setOpen(null)}/>` : null}</div>`;
+}
+function DocsManager(){
+  const s = useStore();
+  const months = kpiMonths().slice().reverse(), now = months[0];
+  const [m, setM] = useState(months[1]), [open, setOpen] = useState(null), [busy, setBusy] = useState(false), [dl, setDl] = useState(null);
+  useEffect(() => { window.claude.use('downloads').then(x => setDl(x||null)).catch(()=>{}); }, []);
+  const team = teamList(), y = year101(), years = [y-1, y];
+  const rows = team.map(e => ({e, d:slipOf(e, m), st:eomStats(e.id, m), wage:wageOf(e.id)}));
+  const can = rows.filter(r => r.wage && r.st.n), have = rows.filter(r => r.d), noWage = rows.filter(r => !r.wage && r.st.n).map(r => r.e.name);
+  const make = async () => { setBusy(true); try { for(const r of can) await setDoc(`pay/${empKey(r.e)}/items/slip-${m}`, buildSlip(r.e, m)); toast(`הופקו ${can.length} תלושים לדוגמה`); } catch {} setBusy(false); };
+  const hoursFile = async () => { setBusy(true); let data; try { data = await hoursXlsx(m); } catch { setBusy(false); return toast('הכנת הקובץ נכשלה. בדקו את החיבור לאינטרנט ונסו שוב.'); } try { await dl.save({filename:`קפה רון - שעות ${m}.xlsx`, data}); toast('הקובץ נשמר'); } catch(x) { if(x?.code!=='declined') toast('אי אפשר לשמור קבצים בתצוגה הזו'); } setBusy(false); };
+  const mark = (e, yr) => { const cur = {...form101(e)}; if(cur[yr]) delete cur[yr]; else cur[yr] = Date.now(); setDoc(`pay/${empKey(e)}/items/form101`, {years:cur}).catch(()=>{}); };
+  const miss = missing101().length;
+  return html`<div><${PageHead} title="מסמכים" desc="תלושים לדוגמה, שעות לרואה החשבון ומעקב אחרי טופסי 101"/>
+    <div class="note" style="margin-bottom:16px;background:var(--warn-soft);color:var(--fg)"><b style="color:var(--warn)">להדגמה בלבד.</b> המערכת לא מחשבת שכר אמיתי. אל תכניסו לכאן תלושים אמיתיים, מספרי זהות או פרטי בנק.</div>
+    <div class="card"><div class="card-h"><div><h2>תלושי שכר</h2><p>כל עובד/ת רואה רק את התלושים שלו/ה.</p></div>
+      <div class="row"><select class="i" id="dc-month" style="width:auto;height:36px" value=${m} onChange=${e=>setM(e.target.value)}>${months.map(k => html`<option value=${k}>${eomMonthName(k)}</option>`)}</select>
+        ${dl ? html`<button class="btn sm out" disabled=${busy} onClick=${hoursFile}><${Ic} n="down" s=${15}/>שעות לרואה החשבון</button>` : null}
+        ${m===now ? null : have.length ? html`<${ConfirmBtn} label="הפקה מחדש" confirmLabel="להחליף? לחצו שוב" onConfirm=${make}/>` : html`<button class="btn sm" disabled=${busy || !can.length} onClick=${make}>הפקת תלושים לדוגמה</button>`}</div></div>
+      <div class="card-b">${m===now ? html`<div class="muted small" style="margin-bottom:10px">החודש עוד לא הסתיים. אפשר להוריד את השעות עד עכשיו, ואת התלושים להפיק אחרי סוף החודש.</div>` : null}
+        ${noWage.length ? html`<div class="muted small" style="margin-bottom:10px">בלי תלוש כי לא הוגדר שכר שעתי: ${noWage.join(', ')}</div>` : null}
+        <div class="tbl-wrap"><table class="t" style="min-width:680px"><thead><tr><th>שם</th><th>משמרות</th><th>שעות</th><th>ברוטו</th><th>נטו</th><th>מצב</th><th></th></tr></thead><tbody>
+        ${rows.map(({e,d,st}) => { const v = d && seenAt(e, m); return html`<tr key=${e.id}><td><b>${e.name}</b></td><td><span class="num">${d ? d.shifts : st.n}</span></td><td><span class="num">${fh(d ? d.hours : Math.round(st.h*100)/100)}</span></td><td><span class="num">${d ? money(d.gross) : '—'}</span></td><td><span class="num">${d ? money(d.net) : '—'}</span></td>
+          <td>${!d ? html`<span class="pill p-muted">לא הופק</span>` : v ? html`<span class="pill p-approved">נצפה ${when(v)}</span>` : html`<span class="pill p-pending">עוד לא נצפה</span>`}</td>
+          <td style="text-align:left">${d ? html`<button class="btn sm ghost" onClick=${()=>setOpen(e.id)}>צפייה</button>` : null}</td></tr>`; })}</tbody></table></div></div></div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>טופסי 101</h2><p>${miss ? `חסרים ${miss} טפסים לשנת ${y}.` : `כל הטפסים לשנת ${y} התקבלו.`} המערכת רק עוקבת. את הטופס ממלאים בטופס הרשמי או במערכת שאושרה.</p></div>
+        <a class="btn sm out" href=${FORM_LINK} target="_blank" rel="noopener">לטופס הרשמי</a></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="t" style="min-width:460px"><thead><tr><th>שם</th>${years.map(k => html`<th>${k}</th>`)}</tr></thead><tbody>
+        ${team.map(e => html`<tr key=${e.id}><td><b>${e.name}</b></td>${years.map(k => { const g = form101(e)[k]; return html`<td><label class="check" style="font-weight:400"><input type="checkbox" checked=${!!g} onChange=${()=>mark(e, k)} aria-label=${`טופס 101 של ${e.name} לשנת ${k} התקבל`}/>${g ? html`<span class="pill p-approved">התקבל ${dm(new Date(g))}</span>` : html`<span class="pill p-pending">חסר</span>`}</label></td>`; })}</tr>`)}</tbody></table></div>
+        <p class="muted small" style="margin:10px 0 0">עובד חדש מוסר טופס תוך 7 ימים מתחילת העבודה, וכולם מחדשים בתחילת כל שנה.</p></div></div>
+    ${open && slipOf(empById(open), m) ? html`<${SlipDialog} e=${empById(open)} d=${slipOf(empById(open), m)} onClose=${()=>setOpen(null)}/>` : null}</div>`;
+}
+
 /* ---------------- sign-in screen ---------------- */
 const CAN = {
-  mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'זמינות לכל עובד, אישור החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה', 'הודעות ודוחות משמרת מכל הצוות'],
+  mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'זמינות לכל עובד, אישור החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה, תלושים לדוגמה וטופסי 101', 'הודעות ודוחות משמרת מכל הצוות'],
   lead: ['המשמרות והשעות שלך', 'שינוי שיבוצים ואישור החלפות במשמרות שלך', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'בקשות החלפה והודעות למנהל'],
   emp: ['המשמרות, המשימות והשעות שלך', 'בקשות להחלפת משמרת', 'הודעות מהמנהל ומאחראי המשמרת'],
 };
@@ -2727,7 +2888,7 @@ function App(){
   if(!s.isMgr && !myEmp()) return html`<${JoinScreen}/>`;
   const r = ROUTES.find(x=>x.id===route);
   const page = (r && !canSee(r)) ? 'dashboard' : route;
-  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis}[page];
+  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis, docs:Docs}[page];
   return html`<${Header} route=${page}/><main><${Page}/></main>${s.toast && html`<div class="toast" role="status">${s.toast}</div>`}`;
 }
 render(html`<${App}/>`, document.getElementById('app'));

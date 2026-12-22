@@ -1,6 +1,6 @@
 # Cafe Ron: a shift management system for a small cafe
 
-A full shift management system for a cafe with 10 employees: scheduling, availability, shift swaps, tasks with reminders, end-of-shift reports, labor cost and exports, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
+A full shift management system for a cafe with 11 employees: scheduling, availability, shift swaps, tasks with reminders, end-of-shift reports, labor cost, exports and sample payslips, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
 
 ## What it looks like
 
@@ -18,7 +18,11 @@ All names and numbers in the screenshots are made up.
 
 ![Dashboard with monthly revenue, wages and profit, and daily labor cost bars](images/dashboard.png)
 
-**The employee's view on a phone.** Hours this week, their own shifts and swap requests, with no wage data.
+**Documents.** Sample payslips with who has opened theirs, monthly hours for the accountant, and form 101 tracking.
+
+![Documents page with sample payslips per employee and whether each was viewed](images/documents.png)
+
+**The employee's view on a phone.** Hours this week, their own shifts and swap requests. No one else's pay is visible.
 
 ![Three phone screens: home, schedule and swaps](images/employee-phone.png)
 
@@ -34,9 +38,9 @@ One place where the manager builds and publishes the schedule, employees send th
 
 | User | What they need | What they see and do |
 | --- | --- | --- |
-| Manager | A schedule with no gaps, and control over costs | Everything: schedule, each employee's availability, exceptions, wages, reports, labor cost dashboard and exports |
+| Manager | A schedule with no gaps, and control over costs | Everything: schedule, each employee's availability, exceptions, wages, reports, labor cost dashboard, exports and documents |
 | Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, opening and closing tasks, end-of-shift report, team announcements |
-| Employee | To know when they work and to ask for changes | Their own shifts and tasks, swap requests, team messages, a direct line to the manager |
+| Employee | To know when they work and to ask for changes | Their own shifts and tasks, swap requests, their own payslips, team messages, a direct line to the manager |
 
 ## What it does
 
@@ -49,6 +53,7 @@ One place where the manager builds and publishes the schedule, employees send th
 - **End-of-shift report:** attendance, late arrivals, revenue, tips and incidents.
 - **Dashboard:** labor cost as a percentage of revenue by day and by week, and trends over months, with export to Excel (with working formulas), Word and PDF.
 - **Messages:** private messages between an employee and the manager, team announcements from the shift lead, and a festive "employee of the month" post from the manager, with a reminder at the end of each month.
+- **Documents:** sample payslips built from the hours worked, which each employee can open and save as PDF, an Excel file of monthly hours for the accountant, and tracking of who has handed in form 101 (Israel's yearly employee tax card), with reminders.
 
 ## Product decisions
 
@@ -56,12 +61,13 @@ One place where the manager builds and publishes the schedule, employees send th
 2. **The report is written at the end of each shift, not at the end of the month.** That way labor cost is calculated from real numbers the same day.
 3. **Warn the manager, route the lead.** The manager sees hour and availability conflicts as warnings and decides. A shift lead can make clean changes alone, and anything that breaks a rule goes to the manager.
 4. **Decisions close to the shift, with a record.** Everyday swaps don't wait for the manager, but every change is reported and can be undone. Pay, personal matters and complaints still go straight to the manager.
-5. **Permissions enforced in the database.** An employee can't read wage data even by going around the screen. Only the manager can write to the schedule: a lead's change is saved in the lead's own area, and the app applies it only if that person leads that exact shift.
+5. **Track documents, don't replace payroll.** Real payslips have legal rules on what they show and how they are delivered, and an electronic form 101 needs a system approved by the Tax Authority. So the app prepares the hours, shows samples and tracks forms, and leaves the calculation to the accountant.
+6. **Permissions enforced in the database.** An employee can't read anyone else's wage data or payslips, even by going around the screen. Only the manager can write to the schedule: a lead's change is saved in the lead's own area, and the app applies it only if that person leads that exact shift.
 
 ## How I worked
 
 - I wrote a requirements document and built the system in rounds with Claude: I defined what was needed, tested each version and fixed what didn't work.
-- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports and lead-managed swaps.
+- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports, lead-managed swaps and documents.
 - Claude wrote the code. I defined the product, made the decisions and checked the result.
 
 ## Connection to ERP work
@@ -70,12 +76,13 @@ The same skills I use on SAP projects went into this one: mapping a business pro
 
 ## Result
 
-A working system tested with eight months of demo data: 10 employees, 36 weeks of schedules and about 140 shift reports. In the demo, labor cost comes to about 23% of revenue on the shifts that have a report. The data is made up, and the system hasn't been used in a real cafe yet.
+A working system tested with eight months of demo data: 11 employees, 36 weeks of schedules and about 140 shift reports. In the demo, labor cost comes to about 23% of revenue on the shifts that have a report. The data is made up, and the system hasn't been used in a real cafe yet.
 
 ## Known limits
 
 - Reminders appear inside the app. It can't send push notifications to a phone.
 - The weekly hour limit is a number the manager sets. The system doesn't check labor law, such as overtime or rest between shifts.
+- Payslips are samples with made-up deduction rates, and are marked that way. The app should not hold real payslips, ID numbers or bank details.
 
 ## About the code
 
