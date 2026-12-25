@@ -56,8 +56,9 @@ h1,h2,h3{text-wrap:balance;margin:0;color:var(--head)}
 .brand-name em{font-style:normal;color:var(--accent)}
 @media (max-width:860px){.who{display:none}.brand-name{font-size:25px}}
 @media (max-width:700px){.top-in{flex-wrap:wrap;row-gap:4px;padding-bottom:6px}.top-in .brand{flex:1}.nav{order:3;flex-basis:100%;margin-inline:0;justify-content:space-between}}
-@media (max-width:1200px){.nav a{padding:7px 6px;font-size:13px;gap:4px}}
-@media (max-width:1040px){.nav a span.lbl{display:none}.nav a{padding:8px 10px}}
+@media (max-width:1300px){.nav a{padding:7px 6px;font-size:13px;gap:4px}}
+@media (max-width:1140px){.nav a span.lbl{display:none}.nav a{padding:8px 10px}}
+@media (max-width:460px){.nav a{padding:8px 7px}}
 
 main{max-width:1320px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
 .page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
@@ -265,6 +266,51 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .slip-wm{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:58px;color:var(--accent);opacity:.11;transform:rotate(-24deg);pointer-events:none;white-space:nowrap;overflow:visible}
 .slip-row{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:12px;cursor:pointer}
 .slip-row:hover{border-color:var(--accent)}
+/* floor map */
+.fl-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.fl-grid{grid-template-columns:minmax(0,1fr)}}
+.fl-wrap{overflow-x:auto}.fl-hint{display:none;margin-bottom:8px}@media (max-width:720px){.fl-hint{display:block}}
+.fl{display:block;width:100%;min-width:700px;height:auto;font-family:var(--font);user-select:none;-webkit-user-select:none}
+.fl.edit{touch-action:none}.fl.edit .ft{cursor:grab}
+.fl text{text-anchor:middle;direction:rtl}
+.fl{--leaf:#6f8f5a;--leaf2:#8aa873;--wood:#b98a5e;--wood2:#d2a878;--steel:#c9ced1;--ink:#4a3a30;--glass:#bcd9e4;--cream:#fffaf0}
+:root[data-theme="dark"] .fl{--leaf:#5c7a4a;--leaf2:#75935f;--wood:#8a6442;--wood2:#a27a54;--steel:#8d9498;--ink:#17110d;--glass:#5f8494;--cream:#e9dcc8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl{--leaf:#5c7a4a;--leaf2:#75935f;--wood:#8a6442;--wood2:#a27a54;--steel:#8d9498;--ink:#17110d;--glass:#5f8494;--cream:#e9dcc8}}
+.fl .fw{fill:var(--surface);stroke:var(--head);stroke-width:9}.fl .fo{fill:var(--sage-soft);stroke:var(--sage);stroke-width:3;stroke-dasharray:14 6}
+.fl .fr{fill:var(--muted);stroke:transparent;stroke-width:3}.fl .frp{pointer-events:none}
+.fl .k-patio{fill:var(--sage-soft)}.fl .k-bar{fill:var(--accent-soft)}.fl .k-window{fill:var(--warn-soft)}
+.fl .pt{stroke:var(--head);stroke-opacity:.11;stroke-width:1;fill:none}
+.fl .fa.can,.fl .ft.can{cursor:pointer;outline:none}
+.fl .fa.can:hover .fr,.fl .fa.can:focus-visible .fr{stroke:var(--accent)}.fl .fa.on .fr,.fl .fa.mine .fr{stroke:var(--accent)}
+.fl .ftp{fill:var(--surface);stroke:var(--line)}.fl .ft-n{font-size:16px;font-weight:700;fill:var(--head)}
+.fl .ft-w{font-size:14px;font-weight:600;fill:var(--fg);text-anchor:end}.fl .ft-w.mid{text-anchor:middle}.fl .ft-w.none{fill:var(--fg2);font-weight:400}
+.fl .ft-d{font-size:13px;font-weight:600;fill:var(--fg2);text-anchor:start}
+.fl .fsh{fill:#2a1a10;opacity:.16}
+.fl .fc{fill:var(--wood2);stroke:var(--wood);stroke-width:1.2}.fl .fcb{fill:var(--wood)}
+.fl .fb{fill:var(--surface);stroke:var(--fg2);stroke-width:2;stroke-dasharray:5 4}.fl .fb.has{stroke:var(--cream);stroke-width:2.5;stroke-dasharray:none}
+.fl .fbi{fill:none;stroke:var(--fg2);stroke-opacity:.2}.fl .fb.has+.fbi{stroke:#fff;stroke-opacity:.35}
+.fl .ft.can:hover .fb,.fl .ft.can:focus-visible .fb,.fl .ft.sel .fb,.fl .ft.mine .fb{stroke:var(--fg);stroke-width:3.5}
+.fl .fn{font-size:20px;font-weight:800}.fl .fp{font-size:13px;font-weight:600}.fl .fp.chip{font-size:14px}.fl .fch{stroke:var(--cream);stroke-width:1.5}
+.fl .fum{opacity:.55}.fl .fum .a{fill:var(--accent)}.fl .fum .b{fill:var(--cream)}
+.dec{pointer-events:none}
+.fpl .pot{fill:#b5673f}.fpl .l1{fill:var(--leaf)}.fpl .l2{fill:var(--leaf2)}.fpl .l3{fill:var(--leaf)}
+.dec .hedge{fill:var(--leaf)}.dec .hedge.b{fill:var(--leaf2)}
+.dec .wire{fill:none;stroke:var(--fg2);stroke-width:1.3}.dec .bulb{fill:#ffd36b;stroke:#e0a526;stroke-width:.8}
+.dec .rug{fill:var(--accent);fill-opacity:.17;stroke:var(--accent);stroke-opacity:.45;stroke-width:2}.dec .rug.in{fill:none;stroke-dasharray:3 5}
+.dec .cnt{fill:var(--wood)}.dec .cnt-i{fill:var(--wood2)}.dec .cnt.k{fill:var(--cream);stroke:var(--steel);stroke-width:2}
+.dec .steel{fill:var(--steel);stroke:#8a9195;stroke-width:1}.dec .dk{fill:var(--ink)}.dec .red{fill:#cf4b36}.dec .cup{fill:#fff;stroke:#b9aa98;stroke-width:1}.dec .plate{fill:none;stroke:#cfc2b0}
+.dec .glass{fill:var(--glass);fill-opacity:.75;stroke:#8fb0bd;stroke-width:1.2}.dec .pastry{fill:#d9984a}.dec .pastry.b{fill:#8a4f2d}.dec .screen{fill:#9fd0c4}
+.dec .stool{fill:var(--wood)}.dec .stool.in{fill:var(--accent);opacity:.8}
+.dec .burn{fill:none;stroke:#d8573d;stroke-width:1.6}.dec .soup{fill:#e0a03c}.dec .water{fill:var(--glass)}.dec .board{fill:var(--wood2);stroke:var(--wood);stroke-width:1}
+.dec .tap,.dec .ln{fill:none;stroke:#7b8387;stroke-width:2;stroke-linecap:round}.dec .ln{stroke-width:1.4}
+.dec .wc{fill:var(--bg);stroke:var(--head);stroke-width:5}.dec .wall{fill:none;stroke:var(--head);stroke-width:5}.dec .wcw{fill:#fff;stroke:#b9b4ad;stroke-width:1.4}
+.dec .win{fill:var(--glass);stroke:var(--cream);stroke-width:2}.dec .winl{stroke:var(--cream);stroke-width:2}
+.dec .gap{fill:var(--wood2)}.dec .swing{fill:none;stroke:var(--fg2);stroke-width:1.3;stroke-dasharray:4 4}.dec .door{stroke:var(--wood);stroke-width:6;stroke-linecap:round}
+.dec .mat{fill:var(--wood);opacity:.8}.dec .matl{stroke:var(--cream);stroke-opacity:.5;stroke-width:1.5}
+.fl-p{display:flex;gap:10px;align-items:flex-start;text-align:right;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;color:var(--fg)}
+.fl-p:disabled{cursor:default;opacity:1}.fl-p .cdot{margin-top:6px}
+.fl-p.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}.fl-p.me{border-color:var(--accent)}
+.fl-pl{display:block;font-size:13px;font-weight:600;margin-top:2px}.fl-pl.none{color:var(--fg2);font-weight:400}
 .replies{display:grid;gap:6px;border-inline-start:2px solid var(--line);padding-inline-start:12px;margin-inline-start:6px}
 .reply{font-size:14px}
 .reply b{color:var(--head)}
@@ -434,6 +480,8 @@ const P = {
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>',
   down:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>',
+  wand:'<path d="m4 20 11-11M15 4v3M20 9h-3M18.5 5.5l-1.5 1.5M11 5l1 1"/>',
   arrow:'<path d="M19 12H5M12 19l-7-7 7-7"/>', lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}></svg>`;
@@ -441,7 +489,7 @@ const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fi
 /* ---------------- store ---------------- */
 const S = {
   status:'loading', db:null, user:null, me:null, isMgr:false,
-  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, pay:{}, paySeen:{}, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
+  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, pay:{}, paySeen:{}, floor:{}, floorPlan:null, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
   threads:{}, notes:[], loaded:{}, toast:null,
 };
 const listeners = new Set();
@@ -546,6 +594,7 @@ async function boot(){
   db.collection('team').onSnapshot(s => { S.team = docsToMap(s); mergeLead(); mark('team'); syncThreads(); }, fail('team'));
   db.collection('weeks').onSnapshot(s => { S.raw.weeks = docsToMap(s); mergeLead(); mark('weeks'); syncReports(); syncBoard(); }, fail('weeks'));
   db.doc('meta/tasks').onSnapshot(d => { S.taskTpl = d.exists ? d.data() : {}; emit(); }, ()=>{});
+  db.doc('meta/floor').onSnapshot(d => { S.floorPlan = d.exists ? d.data() : null; emit(); }, ()=>{});
   db.doc('meta/owner').onSnapshot(d => {
     S.ownerUid = d.exists ? d.data().uid : null;
     // the manager's id is published so the team can read the manager's announcements
@@ -611,6 +660,7 @@ function subSeen(key){
 }
 const isLeadEmp = e => !!e && (e.isLead || allShifts().some(x => x.lead===e.id));
 function syncBoard(){
+  syncFloor();
   if(!S.db) return;
   const both = k => { subBoard(k); subChecks(k); };
   if(S.ownerUid) both(S.ownerUid);
@@ -644,6 +694,90 @@ const year101 = () => { const n = new Date(); return n.getMonth()===11 && n.getD
 const missing101 = () => teamList().filter(e => S.pay[empKey(e)] && !form101(e)[year101()]);
 /* the manager is reminded while last month's payslips are missing */
 const slipsDue = () => { const m = prevMonth(); return teamList().some(e => S.pay[empKey(e)] && wageOf(e.id) && !slipOf(e, m) && eomStats(e.id, m).n) ? m : null; };
+
+/* ---------------- floor map ----------------
+   The plan is meta/floor (areas' names and tables), or DEFAULT_PLAN until the manager edits it.
+   Who works where is floor/<key of the shift's lead>/shifts/<shiftId>: {areas:{<area>:[employee ids]}, tables:{<table>:employee id}}.
+   Only that lead and the manager can write there, so a lead can only place people in their own shifts. */
+const AREAS = [
+  {id:'patio', name:'מרפסת', x:20, y:20, w:250, h:580},
+  {id:'bar', name:'דלפק וקופה', x:470, y:20, w:255, h:180},
+  {id:'kitchen', name:'מטבח', x:735, y:20, w:245, h:180},
+  {id:'hall', name:'אולם מרכזי', x:290, y:210, w:690, h:210},
+  {id:'window', name:'ליד החלון', x:290, y:430, w:690, h:170},
+];
+const DEFAULT_TABLES = [
+  ...[380,550,720,890].map((x,i) => ({id:'t'+(i+1), n:i+1, x, y:535, seats:i%2?4:2})),
+  ...[[380,300],[550,300],[720,300],[890,300]].map(([x,y],i) => ({id:'t'+(i+5), n:i+5, x, y, seats:4})),
+  ...[[465,372],[805,372]].map(([x,y],i) => ({id:'t'+(i+9), n:i+9, x, y, seats:2})),
+  ...[[90,130],[200,130],[90,290],[200,290],[90,450],[200,450]].map(([x,y],i) => ({id:'t'+(i+11), n:i+11, x, y, seats:i>3?4:2})),
+];
+const planOf = () => ({areas: AREAS.map(a => ({...a, name:S.floorPlan?.names?.[a.id] || a.name})), tables: S.floorPlan?.tables || DEFAULT_TABLES});
+const areaAt = (x, y) => AREAS.find(a => x>=a.x && x<=a.x+a.w && y>=a.y && y<=a.y+a.h) || null;
+const TABLE_AREAS = ['patio','hall','window'];
+const floorSubs = {};
+function subFloor(key){
+  if(floorSubs[key] || !key || !S.db) return;
+  floorSubs[key] = S.db.collection(`floor/${key}/shifts`).onSnapshot(snap => { S.floor[key] = docsToMap(snap); emit(); }, () => {});
+}
+function syncFloor(){ if(!S.db) return; teamList().filter(isLeadEmp).forEach(e => subFloor(empKey(e))); subFloor(S.ownerUid); }
+const floorKey = x => x.lead && S.team[x.lead] ? empKey(empById(x.lead)) : S.ownerUid;
+/* people who left the shift drop off the map, and their tables show as free */
+function floorOf(x){
+  const d = S.floor[floorKey(x)]?.[x.id] || {}, on = new Set(x.assignees||[]), ids = new Set(planOf().tables.map(t=>t.id));
+  return {areas: Object.fromEntries(AREAS.map(a => [a.id, (d.areas?.[a.id]||[]).filter(e => on.has(e))])),
+    tables: Object.fromEntries(Object.entries(d.tables||{}).filter(([t,e]) => ids.has(t) && on.has(e)))};
+}
+const floorEmpty = f => !Object.values(f.areas).some(l => l.length);
+const canFloor = x => { if(shiftEnded(x)) return false; if(S.isMgr) return true; const e = myEmp(); return !!e && x.lead===e.id; };
+async function saveFloor(x, f){
+  const key = floorKey(x); if(!key) return;
+  const doc = {...f, week:x.week || weekId(x.date), date:x.date, at:Date.now()};
+  await setDoc(`floor/${key}/shifts/${x.id}`, doc);
+  S.floor[key] = {...(S.floor[key]||{}), [x.id]:doc}; subFloor(key); emit();
+}
+const tablesIn = aid => planOf().tables.filter(t => areaAt(t.x, t.y)?.id===aid);
+function togglePerson(f, aid, e){
+  const n = clone(f), l = n.areas[aid], ts = tablesIn(aid);
+  if(l.includes(e)){ n.areas[aid] = l.filter(q => q!==e); ts.forEach(t => { if(n.tables[t.id]===e) delete n.tables[t.id]; }); }
+  else { n.areas[aid] = [...l, e]; ts.forEach(t => { n.tables[t.id] ??= e; }); }
+  return n;
+}
+function toggleTable(f, t, e){
+  const n = clone(f), aid = areaAt(t.x, t.y).id;
+  if(n.tables[t.id]===e) delete n.tables[t.id];
+  else { n.tables[t.id] = e; if(!n.areas[aid].includes(e)) n.areas[aid].push(e); }
+  return n;
+}
+/* first draft: cooks to the kitchen, baristas and cashiers to the counter, table areas split by seats among the rest */
+function suggestFloor(x){
+  let f = {areas:Object.fromEntries(AREAS.map(a=>[a.id,[]])), tables:{}};
+  const crew = (x.assignees||[]).filter(a => S.team[a]), pos = a => S.team[a].position||'', left = new Set(crew), load = Object.fromEntries(crew.map(a=>[a,0]));
+  if(!crew.length) return f;
+  const take = re => { const a = [...left].find(q => q!==x.lead && re.test(pos(q))); if(a) left.delete(a); return a; };
+  const cook = take(/טבח|מטבח/) || (crew.length>3 ? [...left].find(q => q!==x.lead && !/בריסטה|קופא|מלצר/.test(pos(q))) : null);
+  if(cook) left.delete(cook);
+  const bar = take(/בריסטה|קופא/) || (left.size>1 ? x.lead : null);
+  if(bar) left.delete(bar);
+  const put = (aid, a, w) => { f = togglePerson(f, aid, a); load[a] += w; };
+  if(cook) put('kitchen', cook, 99); if(bar) put('bar', bar, 25); // the counter helps with the smallest table area when only one person is left
+  const floor = left.size>1 || !bar ? (left.size ? [...left] : crew) : [...left, bar], seats = aid => tablesIn(aid).reduce((q,t)=>q+t.seats,0);
+  TABLE_AREAS.slice().sort((a,b)=>seats(b)-seats(a)).forEach(aid => put(aid, floor.slice().sort((a,b)=>load[a]-load[b])[0], seats(aid)));
+  const least = crew.slice().sort((a,b)=>load[a]-load[b])[0];
+  if(!cook) put('kitchen', bar && bar!==x.lead && left.has(x.lead) ? x.lead : least, 5);
+  if(!bar) put('bar', least, 5);
+  return f;
+}
+/* "ליד החלון, שולחנות 1–4" */
+function numRanges(ns){
+  const a = [...ns].sort((p,q)=>p-q), out = [];
+  a.forEach(n => { const l = out[out.length-1]; if(l && n===l[1]+1) l[1] = n; else out.push([n,n]); });
+  return out.map(([p,q]) => p===q ? `${p}` : `\u2066${p}–${q}\u2069`).join(', ');
+}
+function placesOf(f, e){
+  return planOf().areas.filter(a => f.areas[a.id].includes(e)).map(a => { const ts = tablesIn(a.id).filter(t => f.tables[t.id]===e).map(t=>t.n); return {name:a.name, tables:ts, has:tablesIn(a.id).length>0}; });
+}
+const placeText = p => p.tables.length ? `${p.name}, ${p.tables.length===1?'שולחן':'שולחנות'} ${numRanges(p.tables)}` : p.name;
 
 /* ---------------- shift tasks ----------------
    A checklist per shift: the template for that shift type (meta/tasks) plus one-off tasks on the shift.
@@ -1047,6 +1181,7 @@ const ROUTES = [
   {id:'dashboard', label:'סיכום', icon:'grid'},
   {id:'schedule', label:'משמרות', icon:'cal'},
   {id:'tasks', label:'משימות', icon:'list'},
+  {id:'floor', label:'אזורים', icon:'map'},
   {id:'swaps', label:'החלפות', icon:'swap'},
   {id:'messages', label:'הודעות', icon:'msg'},
   {id:'reports', label:'דוחות', icon:'clip', lead:true},
@@ -1123,6 +1258,12 @@ function Bell(){
     const me = myEmp(); const mr = me ? missingReports(me.id).length : 0;
     if(mr) items.unshift({body:`יש לך ${mr} דוחות סוף משמרת למילוי`, page:'reports', unread:true});
     if(me){
+      const td = iso(new Date());
+      allShifts().filter(x => x.date===td && !shiftEnded(x) && (x.assignees||[]).includes(me.id)).forEach(x => {
+        const f = floorOf(x), pl = placesOf(f, me.id);
+        if(pl.length) items.unshift({body:`האזור שלך היום (${x.title}): ${pl.map(placeText).join(' · ')}`, page:'floor', unread:true});
+        if(x.lead===me.id && floorEmpty(f)) items.unshift({body:`עוד לא חילקת אזורים למשמרת ${x.title} היום`, page:'floor', unread:true});
+      });
       const ns = slipsOf(me).filter(d => !seenAt(me, d.month));
       if(ns.length) items.unshift({body: ns.length===1 ? `תלוש חדש: ${eomMonthName(ns[0].month)}` : `${ns.length} תלושים שעוד לא פתחת`, page:'docs', unread:true});
       if(S.pay[empKey(me)] && !form101(me)[year101()]) items.unshift({body:`צריך למסור למנהל טופס 101 לשנת ${year101()}`, page:'docs', unread:true});
@@ -1254,6 +1395,7 @@ function Dashboard(){
       ${emp && missingReports(emp.id).length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
         <span><b style="color:var(--warn)">דוח סוף משמרת:</b> יש לך ${missingReports(emp.id).length} דוחות למילוי.</span><button class="btn sm" onClick=${()=>go('reports')}>למילוי</button></div>` : null}
       ${emp && allShifts().some(x => x.lead===emp.id && x.date===today && !shiftEnded(x)) ? html`<div class="note" style="margin-top:16px">את/ה אחראי/ת משמרת היום. בסוף המשמרת מלאו דוח קצר בדף "דוחות משמרת".</div>` : null}
+      ${emp && html`<${MyArea} emp=${emp}/>`}
       ${emp && html`<${MyTodayTasks} emp=${emp}/>`}
       <div class="card" style="margin-top:16px">
         <div class="card-h"><h2>המשמרות הקרובות שלי</h2><button class="btn sm out" onClick=${()=>go('schedule')}><${Ic} n="cal" s=${15}/>ללוח המשמרות</button></div>
@@ -1549,6 +1691,14 @@ function ShiftDialog({date, shift, onClose}){
 
 /* ---------------- tasks page ---------------- */
 const taskDay = { value:null };
+function MyArea({emp}){
+  const x = allShifts().find(q => !shiftEnded(q) && (q.assignees||[]).includes(emp.id)); if(!x) return null;
+  const f = floorOf(x), pl = placesOf(f, emp.id), lead = x.lead===emp.id && floorEmpty(f);
+  if(!pl.length && !lead) return null;
+  return html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <span>${lead ? html`<b>${shiftLabel(x)}:</b> עוד לא חילקת אזורים ושולחנות.` : html`<b>האזור שלך במשמרת הקרובה:</b> ${pl.map(placeText).join(' · ')}`}</span>
+    <button class="btn sm" onClick=${()=>go('floor')}>${lead ? 'לחלוקה' : 'למפה'}</button></div>`;
+}
 function MyTodayTasks({emp}){
   const today = iso(new Date());
   const list = allShifts().filter(x => x.date===today && (x.assignees||[]).includes(emp.id) && tasksOf(x).length);
@@ -2259,6 +2409,9 @@ async function resetDemo(){
     delete S.pay[id]; delete S.paySeen[id];
     if(S.raw.leadops[id]) await write('leadops/'+id, () => db.doc('leadops/'+id).delete());
     if(S.swaps[id]) await write('swaps/'+id, () => db.doc('swaps/'+id).delete());
+    const flr = await db.collection(`floor/${id}/shifts`).get();
+    for(const d of flr.docs) await write(`floor/${id}/shifts/${d.id}`, () => db.doc(`floor/${id}/shifts/${d.id}`).delete());
+    delete S.floor[id];
     const chk = await db.collection(`checks/${id}/shifts`).get();
     for(const d of chk.docs) await write(`checks/${id}/shifts/${d.id}`, () => db.doc(`checks/${id}/shifts/${d.id}`).delete());
     delete S.checks[id];
@@ -2714,6 +2867,145 @@ function RevenueEditor(){
     </div></div>`;
 }
 
+/* ---------------- floor map page ---------------- */
+function TableShape({t, color, name, mine, on, drag, sel, out}){
+  const r = t.seats>4 ? 40 : t.seats>2 ? 34 : 28, sq = t.seats>2, g = r+11;
+  // each chair: position and the way its back faces
+  const ch = t.seats>4 ? [[-23,-g,0],[0,-g,0],[23,-g,0],[-23,g,180],[0,g,180],[23,g,180]] : t.seats>2 ? [[0,-g,0],[g,0,90],[0,g,180],[-g,0,270]] : [[0,-g,0],[0,g,180]];
+  const fg = color ? readable(color) : 'var(--fg)', shape = (d, cls, st) => sq ? html`<rect x=${t.x-r+d} y=${t.y-r+d} width=${2*(r-d)} height=${2*(r-d)} rx=${10-d/2} class=${cls} style=${st||{}}/>` : html`<circle cx=${t.x} cy=${t.y} r=${r-d} class=${cls} style=${st||{}}/>`;
+  return html`<g class=${'ft'+(on?' can':'')+(mine?' mine':'')+(sel?' sel':'')} data-t=${t.id} role=${on||drag?'button':'img'} tabindex=${on?0:null} aria-label=${`שולחן ${t.n}, ${t.seats} מקומות, ${name || 'פנוי'}`}
+      onKeyDown=${on ? e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); on(e); } } : null} onClick=${on ? e => { e.stopPropagation(); on(e); } : null} onPointerDown=${drag||null}>
+    ${out ? html`<g class="fum">${[0,1,2,3,4,5,6,7].map(k => { const a = k*Math.PI/4+Math.PI/8, b = a+Math.PI/4, R = 54; return html`<path class=${k%2?'a':'b'} d=${`M${t.x} ${t.y}L${t.x+Math.cos(a)*R} ${t.y+Math.sin(a)*R}Q${t.x+Math.cos((a+b)/2)*R*.98} ${t.y+Math.sin((a+b)/2)*R*.98} ${t.x+Math.cos(b)*R} ${t.y+Math.sin(b)*R}Z`}/>`; })}</g>` : null}
+    ${ch.map(([x,y,a]) => html`<g transform=${`translate(${t.x+x} ${t.y+y}) rotate(${a})`}><rect x="-9" y="-6" width="18" height="16" rx="5" class="fc"/><rect x="-10" y="-9" width="20" height="6" rx="3" class="fcb"/></g>`)}
+    <ellipse cx=${t.x} cy=${t.y+5} rx=${r+2} ry=${r+1} class="fsh"/>
+    ${shape(0, 'fb'+(color?' has':''), color ? {fill:color} : null)}${shape(4, 'fbi')}
+    <text x=${t.x} y=${t.y+(name?-1:7)} class="fn" style=${{fill:fg}}>${t.n}</text>
+    ${name ? html`<text x=${t.x} y=${t.y+16} class="fp" style=${{fill:fg}}>${name}</text>` : null}</g>`;
+}
+/* people chips; from = the left edge, or centred on it */
+function FloorChips({who, x, y, max, mid}){
+  const list = who.slice(0, max).map(e => ({e, n:empName(e).split(' ')[0]})), ws = list.map(q => q.n.length*8.5+22), extra = who.length-list.length;
+  const total = ws.reduce((a,b)=>a+b+5,0)-5; let q = mid ? x-total/2 : x;
+  return html`<g>${list.map(({e,n},i) => { const c = q+ws[i]/2; q += ws[i]+5; return html`<g><rect x=${c-ws[i]/2} y=${y} width=${ws[i]} height="26" rx="13" class="fch" style=${{fill:empColor(e)}}/><text x=${c} y=${y+18} class="fp chip" style=${{fill:readable(empColor(e))}}>${n}</text></g>`; })}${extra>0 ? html`<text x=${q+12} y=${y+18} class="ft-w mid">+${extra}</text>` : null}</g>`;
+}
+const Plant = ({x, y, r=16, pot=true}) => html`<g class="fpl">${pot ? html`<circle cx=${x} cy=${y} r=${r*.62} class="pot"/>` : null}${[0,1,2,3,4,5,6].map(k => html`<ellipse cx=${x} cy=${y-r*.55} rx=${r*.27} ry=${r*.55} class=${k%2?'l1':'l2'} transform=${`rotate(${k*360/7} ${x} ${y})`}/>`)}<circle cx=${x} cy=${y} r=${r*.16} class="l3"/></g>`;
+/* drawn once, under the tables; decoration only */
+function FloorDecor(){
+  return html`<g class="dec" aria-hidden="true">
+    <g><rect x="492" y="262" width="286" height="138" rx="10" class="rug"/><rect x="501" y="271" width="268" height="120" rx="6" class="rug in"/></g>
+    <${Plant} x=${956} y=${394} r=${20}/><${Plant} x=${314} y=${396} r=${20}/>
+    ${[320,465,635,805,962].map(x => html`<${Plant} key=${x} x=${x} y=${588} r=${10}/>`)}
+    ${Array.from({length:21},(_,i)=>html`<circle cx=${23+(i%2)*3} cy=${64+i*25} r=${9+(i%3)} class=${i%2?'hedge':'hedge b'}/>`)}
+    <path d="M46 74Q95 90 145 74T258 74" class="wire"/>${[60,85,110,135,160,185,210,235].map((x,i)=>html`<circle cx=${x} cy=${[79,82,81,77,73,70,69,71][i]} r="3.6" class="bulb"/>`)}
+    <${Plant} x=${78} y=${560} r=${28} pot=${false}/><${Plant} x=${145} y=${566} r=${20} pot=${false}/><${Plant} x=${212} y=${558} r=${28} pot=${false}/>
+    <g transform="translate(492 116)">
+      <rect x="0" y="4" width="211" height="38" rx="9" class="fsh"/><rect x="0" y="0" width="211" height="36" rx="8" class="cnt"/><rect x="4" y="4" width="203" height="28" rx="6" class="cnt-i"/>
+      <g><rect x="146" y="5" width="50" height="26" rx="4" class="steel"/><circle cx="159" cy="12" r="2.6" class="dk"/><circle cx="171" cy="12" r="2.6" class="dk"/><circle cx="183" cy="12" r="2.6" class="red"/><rect x="153" y="18" width="12" height="4" rx="1.5" class="dk"/><rect x="176" y="18" width="12" height="4" rx="1.5" class="dk"/><circle cx="159" cy="26" r="3.6" class="cup"/><circle cx="182" cy="26" r="3.6" class="cup"/></g>
+      <g><rect x="66" y="6" width="68" height="24" rx="4" class="glass"/>${[75,87,99,111,125].map((x,i)=>html`<ellipse cx=${x} cy=${i%2?21:15} rx="5" ry="3.8" class=${i%2?'pastry b':'pastry'}/>`)}</g>
+      <g><rect x="16" y="7" width="34" height="22" rx="3" class="dk"/><rect x="20" y="10" width="26" height="9" rx="1.5" class="screen"/>${[22,29,36,43].map(x=>html`<rect x=${x-1.5} y="22" width="4" height="3.5" rx="1" class="steel"/>`)}</g>
+    </g>
+    ${[518,562,606,650,694].map(x => html`<g key=${x}><circle cx=${x} cy="176" r="10" class="fsh"/><circle cx=${x} cy="174" r="10" class="stool"/><circle cx=${x} cy="174" r="5.5" class="stool in"/></g>`)}
+    <g transform="translate(752 116)">
+      <rect x="0" y="4" width="212" height="42" rx="6" class="fsh"/><rect x="0" y="0" width="212" height="40" rx="5" class="cnt k"/>
+      <rect x="142" y="3" width="66" height="34" rx="4" class="dk"/>${[[158,13],[192,13],[158,28],[192,28]].map(([x,y])=>html`<circle cx=${x} cy=${y} r="6.5" class="burn"/><circle cx=${x} cy=${y} r="3" class="burn"/>`)}<circle cx="175" cy="20" r="8.5" class="steel"/><circle cx="175" cy="20" r="5.5" class="soup"/>
+      <rect x="84" y="5" width="46" height="30" rx="4" class="steel"/><rect x="88" y="10" width="17" height="21" rx="3" class="water"/><rect x="109" y="10" width="17" height="21" rx="3" class="water"/><path d="M107 4v9" class="tap"/>
+      <rect x="42" y="8" width="32" height="24" rx="3" class="board"/><circle cx="52" cy="17" r="4" class="red"/><circle cx="60" cy="23" r="4" class="red"/><path d="M68 12v16" class="tap"/>
+      <rect x="3" y="3" width="32" height="34" rx="3" class="steel"/><path d="M19 5v30M15 16v8M23 16v8" class="ln"/>
+    </g>
+    <g transform="translate(752 168)"><rect x="50" y="0" width="112" height="22" rx="4" class="board"/>${[68,92,116,140].map(x=>html`<circle cx=${x} cy="11" r="7" class="cup"/><circle cx=${x} cy="11" r="4" class="plate"/>`)}</g>
+    <g><rect x="298" y="28" width="164" height="164" rx="8" class="wc"/><rect x="298" y="28" width="164" height="164" rx="8" fill="url(#fl-tile)"/><path d="M380 92V192M298 92H326M354 92H406M434 92H462" class="wall"/>
+      ${[339,421].map(x=>html`<rect x=${x-13} y="168" width="26" height="13" rx="3" class="wcw"/><ellipse cx=${x} cy="154" rx="11" ry="14" class="wcw"/><ellipse cx=${x} cy="153" rx="6.5" ry="9" class="water"/><rect x=${x+(x<380?-37:22)} y="112" width="15" height="22" rx="4" class="wcw"/><circle cx=${x+(x<380?-29.5:29.5)} cy="123" r="5" class="water"/>`)}</g>
+    ${[330,500,670,840].map(x => html`<g key=${x}><rect x=${x} y="603" width="110" height="13" rx="2" class="win"/><path d=${`M${x+37} 603v13M${x+73} 603v13`} class="winl"/></g>`)}
+    <rect x="271" y="298" width="18" height="70" class="gap"/><path d="M276 300A66 66 0 0 0 210 366" class="swing"/><path d="M276 366H212" class="door"/><g><rect x="292" y="308" width="24" height="50" rx="3" class="mat"/><path d="M298 314v38M304 314v38M310 314v38" class="matl"/></g>
+  </g>`;
+}
+function FloorMap({plan, f, meId, pick, onArea, onTable, edit, onMove, sel, onSel}){
+  const ref = useRef(), mv = useRef(null);
+  const pt = e => { const m = ref.current.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [q.x, q.y]; };
+  const move = e => { const d = mv.current; if(!d) return; const [x,y] = pt(e); d.moved = true; onMove(d.id, Math.round((x-d.dx)/5)*5, Math.round((y-d.dy)/5)*5, false); };
+  const up = () => { const d = mv.current; if(!d) return; mv.current = null; const t = plan.tables.find(q=>q.id===d.id); if(d.moved && t) onMove(d.id, t.x, t.y, d); };
+  const first = id => empName(id).split(' ')[0];
+  return html`<div class="fl-wrap"><svg ref=${ref} class=${'fl'+(edit?' edit':'')} viewBox="0 0 1000 620" role="group" aria-label="סקיצה של בית הקפה" onPointerMove=${edit?move:null} onPointerUp=${edit?up:null} onPointerLeave=${edit?up:null}>
+    <defs>
+      <pattern id="fl-wood" width="96" height="32" patternUnits="userSpaceOnUse"><path d="M0 .5H96M0 16.5H96M30 0V16M78 16V32" class="pt"/></pattern>
+      <pattern id="fl-deck" width="18" height="120" patternUnits="userSpaceOnUse"><path d="M.5 0V120M0 60H18" class="pt"/></pattern>
+      <pattern id="fl-tile" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 .5H20M.5 0V20" class="pt"/></pattern>
+    </defs>
+    <rect x="10" y="10" width="270" height="600" rx="12" class="fo"/><rect x="280" y="10" width="710" height="600" rx="10" class="fw"/>
+    ${plan.areas.map(a => { const who = f.areas[a.id]||[], act = !edit && !!onArea, is = pick && who.includes(pick), low = !TABLE_AREAS.includes(a.id), tw = a.name.length*9.6+26;
+      return html`<g class=${'fa'+(act?' can':'')+(is?' on':'')+(meId && who.includes(meId)?' mine':'')} role=${act?'button':'img'} tabindex=${act?0:null} aria-label=${`אזור ${a.name}: ${who.map(first).join(', ') || 'אין שיבוץ'}`}
+        onClick=${act?()=>onArea(a.id):null} onKeyDown=${act ? e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onArea(a.id); } } : null}>
+        <rect x=${a.x} y=${a.y} width=${a.w} height=${a.h} rx="12" class=${'fr k-'+a.id}/>
+        <rect x=${a.x} y=${a.y} width=${a.w} height=${a.h} rx="12" fill=${`url(#${a.id==='patio'?'fl-deck':low?'fl-tile':'fl-wood'})`} class="frp"/>
+        <rect x=${a.x+a.w-tw-9} y=${a.y+9} width=${tw} height="28" rx="14" class="ftp"/><text x=${a.x+a.w-9-tw/2} y=${a.y+29} class="ft-n">${a.name}</text>
+        ${who.length ? html`<${FloorChips} who=${who} x=${low ? a.x+a.w/2 : a.x+12} y=${low ? a.y+52 : a.y+10} max=${low ? 3 : a.id==='patio' ? 1 : 4} mid=${low}/>` : edit ? null : html`<text x=${low ? a.x+a.w/2 : a.x+16} y=${low ? a.y+70 : a.y+29} class=${'ft-w none'+(low?' mid':'')}>לא משובץ</text>`}
+      </g>`; })}
+    <${FloorDecor}/>
+    <text x="380" y="68" class="ft-w mid">שירותים</text><text x="266" y="391" class="ft-d">כניסה</text>
+    ${plan.tables.map(t => { const o = f.tables[t.id]; return html`<${TableShape} key=${t.id} t=${t} out=${areaAt(t.x,t.y)?.id==='patio'} color=${!edit && o ? empColor(o) : null} name=${!edit && o ? first(o) : ''} mine=${!edit && meId && o===meId} sel=${edit && sel===t.id}
+      on=${!edit && onTable ? () => onTable(t) : null} drag=${edit ? e => { e.preventDefault(); const [x,y] = pt(e); mv.current = {id:t.id, dx:x-t.x, dy:y-t.y, x0:t.x, y0:t.y}; onSel(t.id); } : null}/>`; })}
+  </svg></div>`;
+}
+function PlanEditor({onClose}){
+  const [p, setP] = useState(() => clone(planOf())), [sel, setSel] = useState(null), [busy, setBusy] = useState(false);
+  const t = p.tables.find(q => q.id===sel), upd = (id, ch) => setP(q => ({...q, tables:q.tables.map(z => z.id===id ? {...z, ...ch} : z)}));
+  const okAt = (x, y) => TABLE_AREAS.includes(areaAt(x, y)?.id);
+  const onMove = (id, x, y, end) => { x = Math.max(45, Math.min(955, x)); y = Math.max(75, Math.min(575, y)); if(end && !okAt(x, y)){ toast('שולחן אפשר להציב באולם, ליד החלון או במרפסת'); return upd(id, {x:end.x0, y:end.y0}); } upd(id, {x, y}); };
+  const add = () => { const n = Math.max(0, ...p.tables.map(q=>q.n))+1, id = 't'+uid(); setP({...p, tables:[...p.tables, {id, n, x:635, y:372, seats:2}]}); setSel(id); };
+  const bad = () => { const ns = p.tables.map(q=>q.n); return ns.some(n => !(n>0)) ? 'לכל שולחן צריך מספר' : new Set(ns).size!==ns.length ? 'יש שני שולחנות עם אותו מספר' : p.areas.some(a => !a.name.trim()) ? 'לכל אזור צריך שם' : ''; };
+  const save = async () => { const b = bad(); if(b) return toast(b); setBusy(true); try { await setDoc('meta/floor', {names:Object.fromEntries(p.areas.map(a=>[a.id,a.name.trim()])), tables:p.tables}); toast('הסקיצה נשמרה'); onClose(); } catch {} setBusy(false); };
+  return html`<div class="card"><div class="card-h"><div><h2>עריכת הסקיצה</h2><p>גררו שולחנות למקום הנכון. לחיצה על שולחן פותחת את הפרטים שלו.</p></div>
+      <div class="row"><button class="btn sm out" onClick=${add}><${Ic} n="plus" s=${15}/>שולחן</button><button class="btn sm" disabled=${busy} onClick=${save}>שמירה</button><button class="btn sm ghost" onClick=${onClose}>ביטול</button></div></div>
+    <div class="card-b stack">
+      ${t ? html`<div class="row" style="flex-wrap:wrap;background:var(--muted);border-radius:var(--r-sm);padding:10px 12px"><b>שולחן ${t.n}</b>
+        <label class="row small">מספר<input class="i" id="fl-n" type="number" min="1" style="width:76px;height:34px" value=${t.n} onInput=${e=>upd(t.id,{n:Number(e.target.value)})}/></label>
+        <label class="row small">מקומות<select class="i" id="fl-s" style="width:76px;height:34px" value=${t.seats} onChange=${e=>upd(t.id,{seats:Number(e.target.value)})}>${[2,4,6].map(n=>html`<option value=${n}>${n}</option>`)}</select></label>
+        <button class="btn sm ghost" onClick=${()=>{ setP({...p, tables:p.tables.filter(q=>q.id!==t.id)}); setSel(null); }}><${Ic} n="trash" s=${15}/>מחיקת השולחן</button></div>` : null}
+      <${FloorMap} plan=${p} f=${{areas:{},tables:{}}} edit onMove=${onMove} sel=${sel} onSel=${setSel}/>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${p.areas.map(a => html`<label class="f" key=${a.id}>שם האזור<input class="i" maxlength="18" value=${a.name} onInput=${e=>setP({...p, areas:p.areas.map(q=>q.id===a.id?{...q,name:e.target.value}:q)})}/></label>`)}</div>
+    </div></div>`;
+}
+function Floor(){
+  const s = useStore();
+  const me = myEmp(), all = allShifts(), from = iso(addDays(new Date(),-7));
+  const list = all.filter(x => x.date>=from && (s.isMgr || (me && (x.assignees||[]).includes(me.id))));
+  const next = list.find(x => !shiftEnded(x)) || list[list.length-1];
+  const [id, setId] = useState(null), [pick, setPick] = useState(null), [edit, setEdit] = useState(false), [undo, setUndo] = useState(null);
+  const x = list.find(q => q.id===id) || next, i = list.indexOf(x);
+  const head = desc => html`<${PageHead} title="מפת בית הקפה" desc=${desc}>${s.isMgr && !edit ? html`<button class="btn sm out" onClick=${()=>setEdit(true)}><${Ic} n="pencil" s=${15}/>עריכת הסקיצה</button>` : null}</${PageHead}>`;
+  if(edit && s.isMgr) return html`<div>${head('שמות האזורים ומיקום השולחנות')}<${PlanEditor} onClose=${()=>setEdit(false)}/></div>`;
+  if(!x) return html`<div>${head('מי נמצא באיזה אזור ועל אילו שולחנות')}<${Empty}>אין משמרות קרובות</${Empty}></div>`;
+  const plan = planOf(), f = floorOf(x), can = canFloor(x), crew = x.assignees||[], sel = can && crew.includes(pick) ? pick : null;
+  const free = plan.tables.filter(t => !f.tables[t.id]), noArea = crew.filter(e => !placesOf(f, e).length);
+  const step = k => { setId(list[i+k].id); setPick(null); setUndo(null); };
+  const save = n => saveFloor(x, n).catch(()=>{});
+  const need = () => toast('בחרו קודם עובד/ת מהרשימה');
+  const onArea = aid => sel ? save(togglePerson(f, aid, sel)) : need();
+  const onTable = t => sel ? save(toggleTable(f, t, sel)) : need();
+  const isLead = me && x.lead===me.id;
+  return html`<div>${head(s.isMgr ? 'אחראי/ת כל משמרת מחלק/ת את הצוות לאזורים ולשולחנות. גם אפשר לשנות מכאן.' : isLead ? 'חלוקת הצוות שלך לאזורים ולשולחנות' : 'איפה עובדים במשמרת ועל אילו שולחנות אחראים')}
+    <div class="row" style="justify-content:space-between;margin-bottom:14px;flex-wrap:wrap">
+      <div class="row"><button class="iconbtn" disabled=${i<=0} onClick=${()=>step(-1)} aria-label="המשמרת הקודמת"><${Ic} n="right" s=${18}/></button>
+        <div><b>${shiftLabel(x)}</b><div class="muted small">${x.lead ? `אחראי/ת: ${empName(x.lead)}` : 'אין אחראי/ת'}${x.date===iso(new Date()) ? ' · היום' : ''}${shiftEnded(x) ? ' · הסתיימה' : ''}</div></div>
+        <button class="iconbtn" disabled=${i>=list.length-1} onClick=${()=>step(1)} aria-label="המשמרת הבאה"><${Ic} n="left" s=${18}/></button></div>
+      ${can && crew.length ? html`<div class="row">${undo && undo.id===x.id ? html`<button class="btn sm ghost" onClick=${()=>{ save(undo.f); setUndo(null); }}>ביטול ההצעה</button>` : null}
+        <button class="btn sm out" onClick=${()=>{ setUndo({id:x.id, f}); save(suggestFloor(x)); }}><${Ic} n="wand" s=${15}/>הצעת חלוקה</button>
+        ${floorEmpty(f) ? null : html`<${ConfirmBtn} label="ניקוי" confirmLabel="לנקות? לחצו שוב" onConfirm=${()=>{ setUndo(null); save({areas:Object.fromEntries(AREAS.map(a=>[a.id,[]])), tables:{}}); }}/>`}</div>` : null}
+    </div>
+    <div class="fl-grid"><div class="card fl-side"><div class="card-b stack">
+        <div><b style="color:var(--head)">הצוות במשמרת</b>${can ? html`<div class="muted small">${sel ? `לחצו על אזור או על שולחן כדי לשבץ את ${empName(sel).split(' ')[0]}. לחיצה נוספת מבטלת.` : 'בוחרים עובד/ת, ואז לוחצים על אזור או שולחן במפה.'}</div>` : null}</div>
+        ${crew.length===0 ? html`<${Empty}>אין עובדים במשמרת</${Empty}>` : crew.map(e => { const pl = placesOf(f, e);
+          return html`<button key=${e} class=${'fl-p'+(sel===e?' on':'')+(me && me.id===e?' me':'')} disabled=${!can} aria-pressed=${can ? sel===e : null} onClick=${()=>setPick(sel===e ? null : e)}><span class="cdot" style=${{background:empColor(e)}}></span>
+            <span style="flex:1;min-width:0"><b>${empName(e)}</b>${x.lead===e ? html` <span class="lead-tag"><${Ic} n="star" s=${11}/>אחראי/ת</span>` : null}<span class="muted small" style="display:block">${s.team[e]?.position||''}</span>
+              ${pl.length ? pl.map(p => html`<span class="fl-pl">${placeText(p)}</span>`) : html`<span class="fl-pl none">בלי אזור</span>`}</span></button>`; })}
+        ${!floorEmpty(f) && free.length ? html`<div class="note" style="background:var(--warn-soft);color:var(--fg)">בלי אחראי/ת: ${free.length===1?'שולחן':'שולחנות'} ${numRanges(free.map(t=>t.n))}</div>` : null}
+        ${floorEmpty(f) && !can ? html`<div class="note">${shiftEnded(x) ? 'לא נשמרה חלוקה למשמרת הזו.' : 'האחראי/ת עוד לא חילק/ה אזורים למשמרת הזו.'}</div>` : null}
+        ${can && noArea.length && !floorEmpty(f) ? html`<div class="muted small">בלי אזור: ${noArea.map(empName).join(', ')}</div>` : null}
+      </div></div>
+      <div class="card" style="min-width:0"><div class="card-b"><div class="fl-hint muted small">אפשר לגלול את המפה הצידה</div><${FloorMap} plan=${plan} f=${f} meId=${me?.id} pick=${sel} onArea=${can?onArea:null} onTable=${can?onTable:null}/></div></div></div>
+  </div>`;
+}
+
 /* ---------------- documents page ---------------- */
 const SAMPLE = 'לדוגמה בלבד';
 const SLIP_CUTS = [['מס הכנסה',3],['ביטוח לאומי ובריאות',4],['פנסיה',6]]; // made-up round rates, not real payroll rules
@@ -2829,7 +3121,7 @@ function DocsManager(){
 /* ---------------- sign-in screen ---------------- */
 const CAN = {
   mgr: ['בניית סידור המשמרות, משימות ושליחה לצוות', 'זמינות לכל עובד, אישור החלפות ועובדים חדשים', 'שכר, הכנסות ועלות עבודה, תלושים לדוגמה וטופסי 101', 'הודעות ודוחות משמרת מכל הצוות'],
-  lead: ['המשמרות והשעות שלך', 'שינוי שיבוצים ואישור החלפות במשמרות שלך', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'בקשות החלפה והודעות למנהל'],
+  lead: ['המשמרות והשעות שלך', 'שינוי שיבוצים ואישור החלפות במשמרות שלך', 'חלוקת הצוות לאזורים ולשולחנות במפה', 'הודעות לצוות ולעובדי המשמרת שלך', 'דוח סוף משמרת במשמרות שאת/ה אחראי/ת עליהן', 'בקשות החלפה והודעות למנהל'],
   emp: ['המשמרות, המשימות והשעות שלך', 'בקשות להחלפת משמרת', 'הודעות מהמנהל ומאחראי המשמרת'],
 };
 function LoginScreen(){
@@ -2888,7 +3180,7 @@ function App(){
   if(!s.isMgr && !myEmp()) return html`<${JoinScreen}/>`;
   const r = ROUTES.find(x=>x.id===route);
   const page = (r && !canSee(r)) ? 'dashboard' : route;
-  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis, docs:Docs}[page];
+  const Page = {dashboard:Dashboard, schedule:Schedule, tasks:Tasks, swaps:Swaps, messages:Messages, reports:Reports, employees:Employees, kpis:Kpis, docs:Docs, floor:Floor}[page];
   return html`<${Header} route=${page}/><main><${Page}/></main>${s.toast && html`<div class="toast" role="status">${s.toast}</div>`}`;
 }
 render(html`<${App}/>`, document.getElementById('app'));

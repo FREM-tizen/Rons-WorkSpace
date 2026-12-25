@@ -1,6 +1,6 @@
 # Cafe Ron: a shift management system for a small cafe
 
-A full shift management system for a cafe with 11 employees: scheduling, availability, shift swaps, tasks with reminders, end-of-shift reports, labor cost, exports and sample payslips, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
+A full shift management system for a cafe with 11 employees: scheduling, availability, shift swaps, a floor map of areas and tables, tasks with reminders, end-of-shift reports, labor cost, exports and sample payslips, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
 
 ## What it looks like
 
@@ -13,6 +13,10 @@ All names and numbers in the screenshots are made up.
 **A swap waiting for the shift lead.** The lead approves it, the schedule updates and the manager gets a message.
 
 ![Swap request in the shift lead's view with approve and decline buttons](images/swap-approval.png)
+
+**The floor map.** Each shift, the lead decides who works in which area and who is responsible for which tables.
+
+![Floor map of the cafe with the kitchen, counter, hall, window area and patio, and each table marked with the employee responsible for it](images/floor-map.png)
 
 **The manager's dashboard.** Labor cost against revenue by day, with export to Excel, Word and PDF.
 
@@ -39,8 +43,8 @@ One place where the manager builds and publishes the schedule, employees send th
 | User | What they need | What they see and do |
 | --- | --- | --- |
 | Manager | A schedule with no gaps, and control over costs | Everything: schedule, each employee's availability, exceptions, wages, reports, labor cost dashboard, exports and documents |
-| Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, opening and closing tasks, end-of-shift report, team announcements |
-| Employee | To know when they work and to ask for changes | Their own shifts and tasks, swap requests, their own payslips, team messages, a direct line to the manager |
+| Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, who covers which area and tables, opening and closing tasks, end-of-shift report, team announcements |
+| Employee | To know when and where they work, and to ask for changes | Their own shifts, area, tables and tasks, swap requests, their own payslips, team messages, a direct line to the manager |
 
 ## What it does
 
@@ -48,6 +52,7 @@ One place where the manager builds and publishes the schedule, employees send th
 - **Availability in each employee's card:** the manager sets the days and hours each person can work. Auto-fill staffs open shifts from it, keeps to weekly hour limits and one shift a day, and spreads weekend shifts fairly.
 - **Swaps handled by the shift lead:** a request goes to the lead of that shift, who approves it or changes the staffing directly. The schedule updates, and the manager gets an automatic message and can undo the change.
 - **Exceptions go to the manager:** a replacement who is unavailable, over their hour limit or already working that day, a lead's own request, or a request left unanswered for 24 hours.
+- **Floor map:** the lead picks a person, then an area or a single table, or starts from a suggested split and adjusts it. Tables no one is covering are listed, and each employee sees their own area and tables. The manager can move, add or remove tables and rename areas.
 - **Publishing the schedule** to the team, and copying last week's schedule in one click.
 - **Shift tasks with due times:** fixed checklists for morning and evening, and one-off tasks. If something is still open 20 minutes before the shift ends, the shift lead gets a reminder in the app.
 - **End-of-shift report:** attendance, late arrivals, revenue, tips and incidents.
@@ -67,7 +72,7 @@ One place where the manager builds and publishes the schedule, employees send th
 ## How I worked
 
 - I wrote a requirements document and built the system in rounds with Claude: I defined what was needed, tested each version and fixed what didn't work.
-- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports, lead-managed swaps and documents.
+- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports, lead-managed swaps, documents and the floor map.
 - Claude wrote the code. I defined the product, made the decisions and checked the result.
 
 ## Connection to ERP work
@@ -82,6 +87,7 @@ A working system tested with eight months of demo data: 11 employees, 36 weeks o
 
 - Reminders appear inside the app. It can't send push notifications to a phone.
 - The weekly hour limit is a number the manager sets. The system doesn't check labor law, such as overtime or rest between shifts.
+- The floor map has a fixed set of five areas in a made-up layout. Tables can be moved, but the areas can only be renamed.
 - Payslips are samples with made-up deduction rates, and are marked that way. The app should not hold real payslips, ID numbers or bank details.
 
 ## About the code
