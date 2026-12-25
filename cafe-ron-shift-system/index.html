@@ -278,7 +278,7 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl{--leaf:#5c7a4a;--leaf2:#75935f;--wood:#8a6442;--wood2:#a27a54;--steel:#8d9498;--ink:#17110d;--glass:#5f8494;--cream:#e9dcc8}}
 .fl .fw{fill:var(--surface);stroke:var(--head);stroke-width:9}.fl .fo{fill:var(--sage-soft);stroke:var(--sage);stroke-width:3;stroke-dasharray:14 6}
 .fl .fr{fill:var(--muted);stroke:transparent;stroke-width:3}.fl .frp{pointer-events:none}
-.fl .k-patio{fill:var(--sage-soft)}.fl .k-bar{fill:var(--accent-soft)}.fl .k-window{fill:var(--warn-soft)}
+.fl .k-entry{fill:var(--accent-soft)}.fl .k-patio{fill:var(--sage-soft)}.fl .k-bar{fill:var(--accent-soft)}.fl .k-window{fill:var(--warn-soft)}
 .fl .pt{stroke:var(--head);stroke-opacity:.11;stroke-width:1;fill:none}
 .fl .fa.can,.fl .ft.can{cursor:pointer;outline:none}
 .fl .fa.can:hover .fr,.fl .fa.can:focus-visible .fr{stroke:var(--accent)}.fl .fa.on .fr,.fl .fa.mine .fr{stroke:var(--accent)}
@@ -306,7 +306,16 @@ input.i:focus,select.i:focus,textarea.i:focus{outline:2px solid var(--accent);ou
 .dec .wc{fill:var(--bg);stroke:var(--head);stroke-width:5}.dec .wall{fill:none;stroke:var(--head);stroke-width:5}.dec .wcw{fill:#fff;stroke:#b9b4ad;stroke-width:1.4}
 .dec .win{fill:var(--glass);stroke:var(--cream);stroke-width:2}.dec .winl{stroke:var(--cream);stroke-width:2}
 .dec .gap{fill:var(--wood2)}.dec .swing{fill:none;stroke:var(--fg2);stroke-width:1.3;stroke-dasharray:4 4}.dec .door{stroke:var(--wood);stroke-width:6;stroke-linecap:round}
+.dec .awn{fill:var(--accent);opacity:.9}.dec .awnl{fill:none;stroke:var(--cream);stroke-width:4}.dec .bk{fill:none;stroke:#8b7a68;stroke-width:1}.dec .bell{fill:#e0b13c}
 .dec .mat{fill:var(--wood);opacity:.8}.dec .matl{stroke:var(--cream);stroke-opacity:.5;stroke-width:1.5}
+.fl-col{display:grid;gap:16px;min-width:0}
+.frs{pointer-events:none}.frs rect{fill:var(--head);stroke:var(--surface);stroke-width:2}.frs text{fill:var(--bg);font-size:14px;font-weight:700;text-anchor:middle}.frs circle,.frs path{fill:var(--bg)}
+.frs circle.m{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}.frs text.m{font-size:10.5px;fill:var(--accent-fg)}
+.rsv{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:10px 12px}.rsv.me{border-color:var(--accent)}
+.rsv .t{font-weight:800;color:var(--accent);font-size:15px;line-height:1.5}.rsv .cdot{width:9px;height:9px}.rsv-n{background:var(--warn-soft);border-radius:6px;padding:2px 7px;margin:3px 0;width:fit-content}
+.rs-ts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.rs-t{display:grid;justify-items:center;min-width:66px;padding:5px 8px;border:1px solid var(--input);background:var(--surface);color:var(--fg);border-radius:var(--r-sm);cursor:pointer;line-height:1.25}
+.rs-t span{font-size:11px;color:var(--fg2)}.rs-t.busy{border-style:dashed}.rs-t.busy span{color:var(--warn)}.rs-t.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.rs-t.on span{color:var(--accent-fg)}
+.res-sum{border-bottom:1px solid var(--line);padding-bottom:10px;line-height:1.6}.res-sum:last-child{border:0;padding:0}
 .fl-p{display:flex;gap:10px;align-items:flex-start;text-align:right;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;color:var(--fg)}
 .fl-p:disabled{cursor:default;opacity:1}.fl-p .cdot{margin-top:6px}
 .fl-p.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}.fl-p.me{border-color:var(--accent)}
@@ -489,7 +498,7 @@ const Ic = ({n,s=18}) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fi
 /* ---------------- store ---------------- */
 const S = {
   status:'loading', db:null, user:null, me:null, isMgr:false,
-  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, pay:{}, paySeen:{}, floor:{}, floorPlan:null, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
+  team:{}, weeks:{}, raw:{weeks:{}, swaps:{}, leadops:{}}, pay:{}, paySeen:{}, floor:{}, res:{}, floorPlan:null, avail:{}, demo:null, repByKey:{}, board:{}, boardSeen:{}, ownerUid:null, taskTpl:{}, checks:{}, swaps:{}, details:{}, finance:{}, joins:{}, myJoin:null,
   threads:{}, notes:[], loaded:{}, toast:null,
 };
 const listeners = new Set();
@@ -701,6 +710,7 @@ const slipsDue = () => { const m = prevMonth(); return teamList().some(e => S.pa
    Only that lead and the manager can write there, so a lead can only place people in their own shifts. */
 const AREAS = [
   {id:'patio', name:'מרפסת', x:20, y:20, w:250, h:580},
+  {id:'entry', name:'כניסה', x:290, y:102, w:172, h:98},
   {id:'bar', name:'דלפק וקופה', x:470, y:20, w:255, h:180},
   {id:'kitchen', name:'מטבח', x:735, y:20, w:245, h:180},
   {id:'hall', name:'אולם מרכזי', x:290, y:210, w:690, h:210},
@@ -719,6 +729,7 @@ const floorSubs = {};
 function subFloor(key){
   if(floorSubs[key] || !key || !S.db) return;
   floorSubs[key] = S.db.collection(`floor/${key}/shifts`).onSnapshot(snap => { S.floor[key] = docsToMap(snap); emit(); }, () => {});
+  S.db.collection(`floor/${key}/res`).onSnapshot(snap => { S.res[key] = docsToMap(snap); emit(); }, () => {});
 }
 function syncFloor(){ if(!S.db) return; teamList().filter(isLeadEmp).forEach(e => subFloor(empKey(e))); subFloor(S.ownerUid); }
 const floorKey = x => x.lead && S.team[x.lead] ? empKey(empById(x.lead)) : S.ownerUid;
@@ -736,6 +747,33 @@ async function saveFloor(x, f){
   await setDoc(`floor/${key}/shifts/${x.id}`, doc);
   S.floor[key] = {...(S.floor[key]||{}), [x.id]:doc}; subFloor(key); emit();
 }
+/* ---------------- table reservations ----------------
+   floor/<writer's key>/res/<shiftId>: {items:{<id>:{name, guests, time, tables:[ids], note, at, gone?}}, week, date}.
+   Everyone writes only in their own folder. The app counts the manager's folder and the shift leads' folders;
+   when the same reservation appears in more than one, the latest change wins, so a lead can update what the manager entered. */
+function resOf(x){
+  const keys = new Set([S.ownerUid, ...teamList().filter(e => e.isLead || e.id===x.lead).map(empKey)]), by = {};
+  keys.forEach(k => Object.entries(S.res[k]?.[x.id]?.items||{}).forEach(([id,q]) => { if(!by[id] || (q.at||0) > (by[id].at||0)) by[id] = {...q, id}; }));
+  const known = new Set(planOf().tables.map(t=>t.id));
+  return Object.values(by).filter(q => !q.gone && q.time).map(q => ({...q, guests:Number(q.guests)||0, tables:(q.tables||[]).filter(t=>known.has(t))})).sort((a,b) => a.time.localeCompare(b.time) || (a.at||0)-(b.at||0));
+}
+const canRes = x => { if(shiftEnded(x)) return false; if(S.isMgr) return true; const e = myEmp(); return !!e && (!!e.isLead || x.lead===e.id); };
+async function saveRes(x, id, item){
+  const key = S.isMgr ? S.ownerUid : meKey(), path = `floor/${key}/res/${x.id}`; if(!key) return;
+  let doc;
+  await write(path, async () => { const d = await S.db.doc(path).get(); doc = {items:{...(d.exists ? d.data().items : {}), [id]:{...item, at:Date.now()}}, week:x.week || weekId(x.date), date:x.date}; await S.db.doc(path).set(doc); });
+  S.res[key] = {...(S.res[key]||{}), [x.id]:doc}; subFloor(key); emit();
+}
+const guestsN = n => n===1 ? 'סועד אחד' : `${n} סועדים`;
+const resN = n => n===1 ? 'הזמנה אחת' : `${n} הזמנות`;
+const resTables = q => { const ns = planOf().tables.filter(t => q.tables.includes(t.id)).map(t=>t.n); return ns.length ? `${ns.length===1?'שולחן':'שולחנות'} ${numRanges(ns)}` : 'בלי שולחן'; };
+const resSum = l => `${resN(l.length)}, ${guestsN(l.reduce((a,q)=>a+q.guests,0))}`;
+/* shifts today and tomorrow that have reservations; for an employee only their own */
+function resSoon(emp){
+  const to = iso(addDays(new Date(),1));
+  return allShifts().filter(x => x.date<=to && !shiftEnded(x) && (!emp || (x.assignees||[]).includes(emp.id))).map(x => ({x, l:resOf(x)})).filter(q => q.l.length);
+}
+const myRes = (x, l, e) => { const f = floorOf(x); return l.filter(q => q.tables.some(t => f.tables[t]===e.id)); };
 const tablesIn = aid => planOf().tables.filter(t => areaAt(t.x, t.y)?.id===aid);
 function togglePerson(f, aid, e){
   const n = clone(f), l = n.areas[aid], ts = tablesIn(aid);
@@ -749,13 +787,16 @@ function toggleTable(f, t, e){
   else { n.tables[t.id] = e; if(!n.areas[aid].includes(e)) n.areas[aid].push(e); }
   return n;
 }
-/* first draft: cooks to the kitchen, baristas and cashiers to the counter, table areas split by seats among the rest */
+const HOST = /מארח/;
+/* first draft: hosts to the entrance, cooks to the kitchen, baristas and cashiers to the counter, table areas split by seats among the rest */
 function suggestFloor(x){
   let f = {areas:Object.fromEntries(AREAS.map(a=>[a.id,[]])), tables:{}};
-  const crew = (x.assignees||[]).filter(a => S.team[a]), pos = a => S.team[a].position||'', left = new Set(crew), load = Object.fromEntries(crew.map(a=>[a,0]));
+  const pos = a => S.team[a].position||'', all = (x.assignees||[]).filter(a => S.team[a]), hosts = all.filter(a => a!==x.lead && HOST.test(pos(a)));
+  f.areas.entry = hosts;
+  const crew = all.filter(a => !hosts.includes(a)), left = new Set(crew), load = Object.fromEntries(crew.map(a=>[a,0]));
   if(!crew.length) return f;
   const take = re => { const a = [...left].find(q => q!==x.lead && re.test(pos(q))); if(a) left.delete(a); return a; };
-  const cook = take(/טבח|מטבח/) || (crew.length>3 ? [...left].find(q => q!==x.lead && !/בריסטה|קופא|מלצר/.test(pos(q))) : null);
+  const cook = take(COOK) || (crew.length>3 ? [...left].find(q => q!==x.lead && !/בריסטה|קופא|מלצר/.test(pos(q))) : null);
   if(cook) left.delete(cook);
   const bar = take(/בריסטה|קופא/) || (left.size>1 ? x.lead : null);
   if(bar) left.delete(bar);
@@ -1096,6 +1137,10 @@ function weekHoursOf(empId, list){ return list.filter(x=>(x.assignees||[]).inclu
 function overQuota(empId, list){ const max = Number(S.team[empId]?.maxHours||0); const h = weekHoursOf(empId, list); return max && h > max ? {h, max} : null; }
 const DEFAULT_NEED = 3;
 const needOf = x => Number(x.need ?? DEFAULT_NEED);
+/* a cook in every shift, unless the shift is marked as not needing one (noCook) or the team has no cooks at all */
+const COOK = /טבח|מטבח|(^|\s)שף|שפית/;
+const isCook = id => COOK.test(S.team[id]?.position||'');
+const lacksCook = x => !x.noCook && !(x.assignees||[]).some(isCook) && Object.keys(S.team).some(isCook);
 /* every warning in one week, for the dashboard summary */
 function weekWarnings(wid){
   const list = S.weeks[wid]?.shifts || [];
@@ -1106,11 +1151,13 @@ function weekWarnings(wid){
   const noLead = list.filter(x => x.date>=today && !x.lead).length;
   const shortList = list.filter(x => x.date>=today && (x.assignees||[]).length < needOf(x));
   const short = shortList.reduce((a,x)=>a + needOf(x) - (x.assignees||[]).length, 0);
-  return {outside, overlap, over, noLead, short, shortShifts:shortList.length};
+  const cook = list.filter(x => x.date>=today && lacksCook(x)).length;
+  return {outside, overlap, over, noLead, short, cook, shortShifts:shortList.length};
 }
 /* ---------------- planning: auto-fill, copy, publish ---------------- */
 const covers = (e, x) => isAvailable(e, x); // people without availability in their card are never auto-assigned
-/* Fill each future shift: a lead first, then people up to the shift's need.
+/* Fill each future shift: a lead and a cook first, in all shifts, then people up to the shift's need.
+   A second cook joins a shift only when nobody else can.
    Rules: inside the hours set in the employee card, one shift per day per person, never over the weekly quota.
    Fairness: whoever has the fewest hours (relative to quota) goes first; Friday/Saturday shifts are spread out. */
 function planWeek(wid, mode){
@@ -1136,18 +1183,25 @@ function planWeek(wid, mode){
       if(already) x.lead = already;
       else if(pick){ x.assignees.push(pick.id); x.lead = pick.id; count(pick.id, x, 1); }
     }
+    if(lacksCook(x) && x.assignees.length < needOf(x)){
+      const pick = best(team.filter(e=>!e.isLead && isCook(e.id)), x);
+      if(pick){ x.assignees.push(pick.id); count(pick.id, x, 1); }
+    }
+  }
+  for(const x of order){
     while(x.assignees.length < needOf(x)){
-      const pick = best(team.filter(e=>!e.isLead), x) || best(team.filter(e=>e.isLead), x);
+      const pick = best(team.filter(e=>!e.isLead && !isCook(e.id)), x) || best(team.filter(e=>e.isLead), x) || best(team.filter(e=>!e.isLead), x);
       if(!pick) break;
       x.assignees.push(pick.id); count(pick.id, x, 1);
     }
     const miss = needOf(x) - x.assignees.length;
     if(miss > 0 || !x.lead) short.push({x, miss: Math.max(0, miss), noLead: !x.lead});
   }
+  const noCook = order.filter(lacksCook);
   const added = [];
   shifts.forEach(x => x.assignees.forEach(a => { if(!before[x.id].includes(a)) added.push({x, a, lead: x.lead===a}); }));
   const removed = shifts.reduce((n,x) => n + before[x.id].filter(a => !x.assignees.includes(a)).length, 0);
-  return {shifts, added, removed, short};
+  return {shifts, added, removed, short, noCook};
 }
 async function copyWeek(fromWid, withPeople){
   const toWid = iso(addDays(parse(fromWid), 7));
@@ -1155,7 +1209,7 @@ async function copyWeek(fromWid, withPeople){
   const next = src.map(x => {
     const as = withPeople ? (x.assignees||[]).filter(a => S.team[a]) : [];
     return {id:uid(), date:iso(addDays(parse(x.date),7)), title:x.title, start:x.start, end:x.end, notes:x.notes||'',
-      need: needOf(x), assignees: as, lead: withPeople && as.includes(x.lead) ? x.lead : null};
+      need: needOf(x), ...(x.noCook ? {noCook:true} : {}), assignees: as, lead: withPeople && as.includes(x.lead) ? x.lead : null};
   });
   await setDoc('weeks/'+toWid, {shifts: next});
   return toWid;
@@ -1262,6 +1316,8 @@ function Bell(){
       allShifts().filter(x => x.date===td && !shiftEnded(x) && (x.assignees||[]).includes(me.id)).forEach(x => {
         const f = floorOf(x), pl = placesOf(f, me.id);
         if(pl.length) items.unshift({body:`האזור שלך היום (${x.title}): ${pl.map(placeText).join(' · ')}`, page:'floor', unread:true});
+        const rl = resOf(x), mr2 = myRes(x, rl, me);
+        if(rl.length) items.unshift({body:`הזמנות היום (${x.title}): ${resSum(rl)}${mr2.length ? '. אצלך: '+mr2.map(q=>`${resTables(q)} ב-${q.time} (${q.guests})`).join(', ') : ''}`, page:'floor', unread:true});
         if(x.lead===me.id && floorEmpty(f)) items.unshift({body:`עוד לא חילקת אזורים למשמרת ${x.title} היום`, page:'floor', unread:true});
       });
       const ns = slipsOf(me).filter(d => !seenAt(me, d.month));
@@ -1377,6 +1433,7 @@ function Dashboard(){
         <button class="card stat" style="text-align:right;cursor:pointer" onClick=${()=>go('messages')}><div class="l">הודעות שלא נקראו</div><div class="v" style=${{color:unreadMsgs?'var(--accent)':''}}>${unreadMsgs}</div><div class="s">מהצוות</div></button>
       </div>
       <${MgrAlerts} wid=${wFrom}/>
+      <${ResSoon}/>
       ${openTasksEnded() ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <span>${openTasksEnded()} משימות לא סומנו כבוצעו במשמרות שהסתיימו השבוע.</span><button class="btn sm" onClick=${()=>go('tasks')}>למשימות</button></div>` : null}
       ${missingReports().length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
@@ -1395,7 +1452,8 @@ function Dashboard(){
       ${emp && missingReports(emp.id).length ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--warn-soft);color:var(--fg)">
         <span><b style="color:var(--warn)">דוח סוף משמרת:</b> יש לך ${missingReports(emp.id).length} דוחות למילוי.</span><button class="btn sm" onClick=${()=>go('reports')}>למילוי</button></div>` : null}
       ${emp && allShifts().some(x => x.lead===emp.id && x.date===today && !shiftEnded(x)) ? html`<div class="note" style="margin-top:16px">את/ה אחראי/ת משמרת היום. בסוף המשמרת מלאו דוח קצר בדף "דוחות משמרת".</div>` : null}
-      ${emp && html`<${MyArea} emp=${emp}/>`}
+      ${emp && html`<${MyArea} emp=${emp}/>
+      ${emp ? html`<${ResSoon} emp=${emp}/>` : null}`}
       ${emp && html`<${MyTodayTasks} emp=${emp}/>`}
       <div class="card" style="margin-top:16px">
         <div class="card-h"><h2>המשמרות הקרובות שלי</h2><button class="btn sm out" onClick=${()=>go('schedule')}><${Ic} n="cal" s=${15}/>ללוח המשמרות</button></div>
@@ -1415,6 +1473,7 @@ function MgrAlerts({wid}){
   if(w.overlap) parts.push(`${w.overlap} שיבוצים במשמרות חופפות`);
   if(w.over.length) parts.push(`מעל מכסת השעות: ${w.over.join(', ')}`);
   if(w.noLead) parts.push(`${w.noLead} משמרות בלי אחראי/ת`);
+  if(w.cook) parts.push(w.cook===1 ? 'משמרת אחת בלי טבח/ית' : `${w.cook} משמרות בלי טבח/ית`);
   if(w.short) parts.push(`חסרים ${w.short} אנשים ב-${w.shortShifts} משמרות`);
   const em = eomDue();
   return html`${em ? html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--accent-soft);color:var(--fg)">
@@ -1571,6 +1630,7 @@ function Schedule(){
                     ${!s.isMgr && !as.length && html`<span class="muted small">לא מאויש</span>`}
                   </div>
                   ${canLeadEdit(x) ? html`<button class="btn sm out" style="margin-top:8px;width:100%;justify-content:center" onClick=${()=>setLeadEdit({...x, week:wid})}><${Ic} n="swap" s=${14}/>שינוי שיבוץ</button>` : null}
+                  ${s.isMgr && future && as.length && lacksCook(x) ? html`<div class="shift-warn">⚠ אין טבח/ית במשמרת</div>` : null}
                   ${s.isMgr && as.some(a=>iss[a].length) ? html`<div class="shift-warn">${['מחוץ לזמינות','משמרת חופפת'].map(k => { const who = as.filter(a=>iss[a].includes(k)).map(a=>empName(a).split(' ')[0]); return who.length ? html`<div>⚠ ${k}: ${who.join(', ')}</div>` : null; })}</div>` : null}
                 </div>`; })}
             </div></section>`; })}
@@ -1601,7 +1661,7 @@ function AutoFillDialog({wid, onClose, onApplied}){
   plan.added.forEach(a => (byShift[a.x.id] ??= {x:a.x, people:[]}).people.push(a));
   return html`<${Modal} onClose=${onClose} wide>
     <h2>מילוי אוטומטי</h2>
-    <p class="muted" style="margin:0 0 14px">שבוע ${dm(ws)}–${dm(addDays(ws,6))} · רק משמרות מהיום והלאה. המערכת משבצת לפי הימים והשעות שבכרטיס של כל עובד, ושומרת על מכסת שעות, משמרת אחת ביום לכל עובד, אחראי/ת בכל משמרת וחלוקה הוגנת של סופי שבוע.</p>
+    <p class="muted" style="margin:0 0 14px">שבוע ${dm(ws)}–${dm(addDays(ws,6))} · רק משמרות מהיום והלאה. המערכת משבצת לפי הימים והשעות שבכרטיס של כל עובד, ושומרת על מכסת שעות, משמרת אחת ביום לכל עובד, אחראי/ת וטבח/ית בכל משמרת וחלוקה הוגנת של סופי שבוע.</p>
     <div class="stack" style="gap:8px">
       <label class=${'radio'+(mode==='fill'?' on':'')}><input type="radio" name="am" checked=${mode==='fill'} onChange=${()=>setMode('fill')}/><span><b>השלמת חוסרים</b><br/><span class="muted small">השיבוצים הקיימים נשארים, ממלאים רק מקומות פנויים</span></span></label>
       <label class=${'radio'+(mode==='rebuild'?' on':'')}><input type="radio" name="am" checked=${mode==='rebuild'} onChange=${()=>setMode('rebuild')}/><span><b>בנייה מחדש</b><br/><span class="muted small">מנקה את השיבוצים מהיום והלאה ובונה סידור חדש</span></span></label>
@@ -1609,6 +1669,7 @@ function AutoFillDialog({wid, onClose, onApplied}){
     <h3 style="font-size:15px;margin:16px 0 8px">${plan.added.length ? `ישובצו ${plan.added.length} אנשים${plan.removed ? `, יוסרו ${plan.removed}` : ''}` : plan.removed ? `יוסרו ${plan.removed} שיבוצים שלא עומדים בכללים (מחוץ לזמינות, כפל ביום או מעל המכסה)` : 'אין את מי להוסיף'}</h3>
     ${plan.added.length ? html`<div class="plan-list">${Object.values(byShift).map(g => html`<div><b>${WEEKDAYS[parse(g.x.date).getDay()]} ${dm(g.x.date)} · ${g.x.title}:</b> ${g.people.map(p => (p.lead ? '★ ' : '') + empName(p.a)).join(', ')}</div>`)}</div>` : null}
     ${plan.short.length ? html`<div class="note" style="margin-top:12px;background:var(--warn-soft);color:var(--fg)"><b style="color:var(--warn)">לא נמצאו מספיק אנשים:</b> ${plan.short.map(sh => `${WEEKDAYS[parse(sh.x.date).getDay()]} ${sh.x.title} (${[sh.miss ? `חסרים ${sh.miss}` : '', sh.noLead ? 'בלי אחראי/ת' : ''].filter(Boolean).join(', ')})`).join(' · ')}</div>` : null}
+    ${plan.noCook.length ? html`<div class="note" style="margin-top:12px;background:var(--warn-soft);color:var(--fg)"><b style="color:var(--warn)">יישארו בלי טבח/ית:</b> ${plan.noCook.map(x => `${WEEKDAYS[parse(x.date).getDay()]} ${x.title}`).join(' · ')}<div class="muted small" style="margin-top:4px">אין טבח/ית פנוי/ה, או שהמשמרת כבר מלאה. אם לא צריך מטבח במשמרת, אפשר לסמן את זה בעריכת המשמרת.</div></div>` : null}
     ${noAvail.length ? html`<p class="muted small" style="margin:10px 0 0">לא ישובצו כי לא הוגדרה להם זמינות בכרטיס העובד: ${noAvail.join(', ')}</p>` : null}
     <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy || (!plan.added.length && !plan.removed)} onClick=${apply}>החלת הסידור</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
   </${Modal}>`;
@@ -1640,12 +1701,12 @@ function PublishDialog({wid, onClose}){
     <p class="muted" style="margin:0 0 12px">כל עובד מחובר יקבל התראה עם מספר המשמרות והשעות שלו בשבוע ${dm(parse(wid))}–${dm(addDays(parse(wid),6))}.</p>
     <div class="note">${linked.length ? `יישלח ל-${linked.length} עובדים מחוברים.` : 'אף עובד עוד לא מחובר לאפליקציה, כך שאין למי לשלוח. הסידור יסומן כפורסם.'}
       ${teamList().length > linked.length ? ` ${teamList().length - linked.length} עובדים לא מחוברים ולא יקבלו התראה.` : ''}</div>
-    ${(w.short || w.noLead) ? html`<div class="err" style="margin-top:10px">שימו לב: ${[w.short ? `חסרים ${w.short} אנשים` : '', w.noLead ? `${w.noLead} משמרות בלי אחראי/ת` : ''].filter(Boolean).join(', ')}.</div>` : null}
+    ${(w.short || w.noLead || w.cook) ? html`<div class="err" style="margin-top:10px">שימו לב: ${[w.short ? `חסרים ${w.short} אנשים` : '', w.noLead ? `${w.noLead} משמרות בלי אחראי/ת` : '', w.cook ? (w.cook===1 ? 'משמרת אחת בלי טבח/ית' : `${w.cook} משמרות בלי טבח/ית`) : ''].filter(Boolean).join(', ')}.</div>` : null}
     <div class="row" style="margin-top:16px"><button class="btn" disabled=${busy} onClick=${send}><${Ic} n="send" s=${15}/>שליחה</button><button class="btn ghost" onClick=${onClose}>ביטול</button></div>
   </${Modal}>`;
 }
 function ShiftDialog({date, shift, onClose}){
-  const [f, setF] = useState({title:shift?.title||'בוקר', start:shift?.start||'07:00', end:shift?.end||'15:00', notes:shift?.notes||'', date:shift?.date||date, need: shift ? needOf(shift) : DEFAULT_NEED});
+  const [f, setF] = useState({title:shift?.title||'בוקר', start:shift?.start||'07:00', end:shift?.end||'15:00', notes:shift?.notes||'', date:shift?.date||date, need: shift ? needOf(shift) : DEFAULT_NEED, cook: !shift?.noCook});
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const set = k => e => setF({...f, [k]:e.target.value});
@@ -1655,7 +1716,7 @@ function ShiftDialog({date, shift, onClose}){
     if(f.end <= f.start) return setErr('שעת הסיום חייבת להיות אחרי שעת ההתחלה');
     setBusy(true);
     const need = Math.max(1, Math.min(20, Math.round(Number(f.need)||DEFAULT_NEED)));
-    const row = {title:f.title.trim()||'משמרת', start:f.start, end:f.end, notes:f.notes.trim(), date:f.date, need};
+    const row = {title:f.title.trim()||'משמרת', start:f.start, end:f.end, notes:f.notes.trim(), date:f.date, need, noCook: !f.cook};
     const newWid = weekId(f.date);
     try {
       if(shift){
@@ -1680,6 +1741,7 @@ function ShiftDialog({date, shift, onClose}){
         <label class="f">סיום<input class="i" id="sh-end" type="time" value=${f.end} onInput=${set('end')} required/></label>
         <label class="f">אנשים נדרשים<input class="i" id="sh-need" type="number" min="1" max="20" value=${f.need} onInput=${set('need')} required/></label>
       </div>
+      <label class="check"><input type="checkbox" id="sh-cook" checked=${f.cook} onChange=${e=>setF({...f, cook:e.target.checked})}/>צריך טבח/ית במשמרת</label>
       <label class="f">הערות<textarea class="i" id="sh-notes" value=${f.notes} onInput=${set('notes')} placeholder="לא חובה"></textarea></label>
       ${err && html`<div class="err">${err}</div>`}
       <div class="row" style="justify-content:space-between">
@@ -1698,6 +1760,14 @@ function MyArea({emp}){
   return html`<div class="note" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
     <span>${lead ? html`<b>${shiftLabel(x)}:</b> עוד לא חילקת אזורים ושולחנות.` : html`<b>האזור שלך במשמרת הקרובה:</b> ${pl.map(placeText).join(' · ')}`}</span>
     <button class="btn sm" onClick=${()=>go('floor')}>${lead ? 'לחלוקה' : 'למפה'}</button></div>`;
+}
+function ResSoon({emp}){
+  const list = resSoon(emp); if(!list.length) return null;
+  return html`<div class="card" style="margin-top:16px"><div class="card-h"><div><h2>הזמנות למשמרות הקרובות</h2><p>היום ומחר</p></div><button class="btn sm out" onClick=${()=>go('floor')}><${Ic} n="map" s=${15}/>למפה</button></div>
+    <div class="card-b stack">${list.map(({x,l}) => { const mine = emp ? myRes(x, l, emp) : [], big = Math.max(...l.map(q=>q.guests)), notes = l.filter(q=>q.note);
+      return html`<div class="res-sum" key=${x.id}><b>${shiftLabel(x)}</b><div>${resSum(l)} · הראשונה ב-<span class="num">${l[0].time}</span>${l.length>1 ? ` · הגדולה ל-${big}` : ''}</div>
+        ${mine.length ? html`<div><b style="color:var(--accent)">אצלך:</b> ${mine.map(q => `${resTables(q)} ב-${q.time} (${guestsN(q.guests)})`).join(' · ')}</div>` : null}
+        ${notes.length ? html`<div class="muted small">להכין: ${notes.map(q => `${q.time} ${q.note}`).join(' · ')}</div>` : null}</div>`; })}</div></div>`;
 }
 function MyTodayTasks({emp}){
   const today = iso(new Date());
@@ -2411,7 +2481,9 @@ async function resetDemo(){
     if(S.swaps[id]) await write('swaps/'+id, () => db.doc('swaps/'+id).delete());
     const flr = await db.collection(`floor/${id}/shifts`).get();
     for(const d of flr.docs) await write(`floor/${id}/shifts/${d.id}`, () => db.doc(`floor/${id}/shifts/${d.id}`).delete());
-    delete S.floor[id];
+    const rsv = await db.collection(`floor/${id}/res`).get();
+    for(const d of rsv.docs) await write(`floor/${id}/res/${d.id}`, () => db.doc(`floor/${id}/res/${d.id}`).delete());
+    delete S.floor[id]; delete S.res[id];
     const chk = await db.collection(`checks/${id}/shifts`).get();
     for(const d of chk.docs) await write(`checks/${id}/shifts/${d.id}`, () => db.doc(`checks/${id}/shifts/${d.id}`).delete());
     delete S.checks[id];
@@ -2868,19 +2940,21 @@ function RevenueEditor(){
 }
 
 /* ---------------- floor map page ---------------- */
-function TableShape({t, color, name, mine, on, drag, sel, out}){
+function TableShape({t, color, name, mine, on, drag, sel, out, res}){
   const r = t.seats>4 ? 40 : t.seats>2 ? 34 : 28, sq = t.seats>2, g = r+11;
   // each chair: position and the way its back faces
   const ch = t.seats>4 ? [[-23,-g,0],[0,-g,0],[23,-g,0],[-23,g,180],[0,g,180],[23,g,180]] : t.seats>2 ? [[0,-g,0],[g,0,90],[0,g,180],[-g,0,270]] : [[0,-g,0],[0,g,180]];
   const fg = color ? readable(color) : 'var(--fg)', shape = (d, cls, st) => sq ? html`<rect x=${t.x-r+d} y=${t.y-r+d} width=${2*(r-d)} height=${2*(r-d)} rx=${10-d/2} class=${cls} style=${st||{}}/>` : html`<circle cx=${t.x} cy=${t.y} r=${r-d} class=${cls} style=${st||{}}/>`;
-  return html`<g class=${'ft'+(on?' can':'')+(mine?' mine':'')+(sel?' sel':'')} data-t=${t.id} role=${on||drag?'button':'img'} tabindex=${on?0:null} aria-label=${`שולחן ${t.n}, ${t.seats} מקומות, ${name || 'פנוי'}`}
+  return html`<g class=${'ft'+(on?' can':'')+(mine?' mine':'')+(sel?' sel':'')} data-t=${t.id} role=${on||drag?'button':'img'} tabindex=${on?0:null} aria-label=${`שולחן ${t.n}, ${t.seats} מקומות, ${name || 'פנוי'}${res ? ', שמור: '+res.map(q=>`${q.time} ל-${q.guests}`).join(', ') : ''}`}
       onKeyDown=${on ? e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); on(e); } } : null} onClick=${on ? e => { e.stopPropagation(); on(e); } : null} onPointerDown=${drag||null}>
     ${out ? html`<g class="fum">${[0,1,2,3,4,5,6,7].map(k => { const a = k*Math.PI/4+Math.PI/8, b = a+Math.PI/4, R = 54; return html`<path class=${k%2?'a':'b'} d=${`M${t.x} ${t.y}L${t.x+Math.cos(a)*R} ${t.y+Math.sin(a)*R}Q${t.x+Math.cos((a+b)/2)*R*.98} ${t.y+Math.sin((a+b)/2)*R*.98} ${t.x+Math.cos(b)*R} ${t.y+Math.sin(b)*R}Z`}/>`; })}</g>` : null}
     ${ch.map(([x,y,a]) => html`<g transform=${`translate(${t.x+x} ${t.y+y}) rotate(${a})`}><rect x="-9" y="-6" width="18" height="16" rx="5" class="fc"/><rect x="-10" y="-9" width="20" height="6" rx="3" class="fcb"/></g>`)}
     <ellipse cx=${t.x} cy=${t.y+5} rx=${r+2} ry=${r+1} class="fsh"/>
     ${shape(0, 'fb'+(color?' has':''), color ? {fill:color} : null)}${shape(4, 'fbi')}
     <text x=${t.x} y=${t.y+(name?-1:7)} class="fn" style=${{fill:fg}}>${t.n}</text>
-    ${name ? html`<text x=${t.x} y=${t.y+16} class="fp" style=${{fill:fg}}>${name}</text>` : null}</g>`;
+    ${name ? html`<text x=${t.x} y=${t.y+16} class="fp" style=${{fill:fg}}>${name}</text>` : null}
+    ${res ? html`<g class="frs" transform=${`translate(${t.x} ${t.y+r+5})`}><rect x="-45" y="-11" width="90" height="23" rx="11.5"/><text x="20" y="5">${res[0].time}</text>
+      <circle cx="-29" cy="-3.5" r="3.4"/><path d="M-35.5 6.5a6.5 5.5 0 0 1 13 0z"/><text x="-13" y="5">${res[0].guests}</text>${res.length>1 ? html`<circle cx="43" cy="-11" r="9" class="m"/><text x="43" y="-7" class="m">+${res.length-1}</text>` : null}</g>` : null}</g>`;
 }
 /* people chips; from = the left edge, or centred on it */
 function FloorChips({who, x, y, max, mid}){
@@ -2913,13 +2987,15 @@ function FloorDecor(){
       <rect x="3" y="3" width="32" height="34" rx="3" class="steel"/><path d="M19 5v30M15 16v8M23 16v8" class="ln"/>
     </g>
     <g transform="translate(752 168)"><rect x="50" y="0" width="112" height="22" rx="4" class="board"/>${[68,92,116,140].map(x=>html`<circle cx=${x} cy="11" r="7" class="cup"/><circle cx=${x} cy="11" r="4" class="plate"/>`)}</g>
-    <g><rect x="298" y="28" width="164" height="164" rx="8" class="wc"/><rect x="298" y="28" width="164" height="164" rx="8" fill="url(#fl-tile)"/><path d="M380 92V192M298 92H326M354 92H406M434 92H462" class="wall"/>
-      ${[339,421].map(x=>html`<rect x=${x-13} y="168" width="26" height="13" rx="3" class="wcw"/><ellipse cx=${x} cy="154" rx="11" ry="14" class="wcw"/><ellipse cx=${x} cy="153" rx="6.5" ry="9" class="water"/><rect x=${x+(x<380?-37:22)} y="112" width="15" height="22" rx="4" class="wcw"/><circle cx=${x+(x<380?-29.5:29.5)} cy="123" r="5" class="water"/>`)}</g>
+    <g><rect x="298" y="28" width="164" height="64" rx="8" class="wc"/><rect x="298" y="28" width="164" height="64" rx="8" fill="url(#fl-tile)"/>
+      ${[1,-1].map(d => html`<g transform=${`translate(${d>0?301:459} 60) scale(${d} 1)`}><rect x="0" y="-13" width="11" height="26" rx="3" class="wcw"/><ellipse cx="22" cy="0" rx="13" ry="10.5" class="wcw"/><ellipse cx="23" cy="0" rx="8.5" ry="6.5" class="water"/></g>`)}</g>
     ${[330,500,670,840].map(x => html`<g key=${x}><rect x=${x} y="603" width="110" height="13" rx="2" class="win"/><path d=${`M${x+37} 603v13M${x+73} 603v13`} class="winl"/></g>`)}
-    <rect x="271" y="298" width="18" height="70" class="gap"/><path d="M276 300A66 66 0 0 0 210 366" class="swing"/><path d="M276 366H212" class="door"/><g><rect x="292" y="308" width="24" height="50" rx="3" class="mat"/><path d="M298 314v38M304 314v38M310 314v38" class="matl"/></g>
+    <rect x="271" y="122" width="18" height="66" class="gap"/><path d="M262 118q-20 5-20 12v50q0 7 20 12z" class="awn"/><path d="M243 139l19-3M242 155h20M243 171l19 3" class="awnl"/>
+    <g><rect x="292" y="132" width="17" height="46" rx="3" class="mat"/><path d="M297 138v34M304 138v34" class="matl"/></g>
+    <g transform="translate(318 110)"><rect x="0" y="3" width="50" height="25" rx="6" class="fsh"/><rect x="0" y="0" width="50" height="25" rx="6" class="cnt"/><rect x="3" y="3" width="44" height="19" rx="4" class="cnt-i"/><rect x="8" y="6" width="19" height="13" rx="1.5" class="cup"/><path d="M17.5 6v13M10.5 10h4.5M10.5 14h4.5M20 10h4.5M20 14h4.5" class="bk"/><circle cx="37" cy="12.5" r="5" class="bell"/><circle cx="37" cy="12.5" r="1.5" class="dk"/></g>
   </g>`;
 }
-function FloorMap({plan, f, meId, pick, onArea, onTable, edit, onMove, sel, onSel}){
+function FloorMap({plan, f, res=[], meId, pick, onArea, onTable, edit, onMove, sel, onSel}){
   const ref = useRef(), mv = useRef(null);
   const pt = e => { const m = ref.current.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [q.x, q.y]; };
   const move = e => { const d = mv.current; if(!d) return; const [x,y] = pt(e); d.moved = true; onMove(d.id, Math.round((x-d.dx)/5)*5, Math.round((y-d.dy)/5)*5, false); };
@@ -2941,8 +3017,8 @@ function FloorMap({plan, f, meId, pick, onArea, onTable, edit, onMove, sel, onSe
         ${who.length ? html`<${FloorChips} who=${who} x=${low ? a.x+a.w/2 : a.x+12} y=${low ? a.y+52 : a.y+10} max=${low ? 3 : a.id==='patio' ? 1 : 4} mid=${low}/>` : edit ? null : html`<text x=${low ? a.x+a.w/2 : a.x+16} y=${low ? a.y+70 : a.y+29} class=${'ft-w none'+(low?' mid':'')}>לא משובץ</text>`}
       </g>`; })}
     <${FloorDecor}/>
-    <text x="380" y="68" class="ft-w mid">שירותים</text><text x="266" y="391" class="ft-d">כניסה</text>
-    ${plan.tables.map(t => { const o = f.tables[t.id]; return html`<${TableShape} key=${t.id} t=${t} out=${areaAt(t.x,t.y)?.id==='patio'} color=${!edit && o ? empColor(o) : null} name=${!edit && o ? first(o) : ''} mine=${!edit && meId && o===meId} sel=${edit && sel===t.id}
+    <text x="380" y="65" class="ft-w mid">שירותים</text>
+    ${plan.tables.map(t => { const o = f.tables[t.id]; const rs = res.filter(q => q.tables.includes(t.id)); return html`<${TableShape} key=${t.id} t=${t} res=${rs.length ? rs : null} out=${areaAt(t.x,t.y)?.id==='patio'} color=${!edit && o ? empColor(o) : null} name=${!edit && o ? first(o) : ''} mine=${!edit && meId && o===meId} sel=${edit && sel===t.id}
       on=${!edit && onTable ? () => onTable(t) : null} drag=${edit ? e => { e.preventDefault(); const [x,y] = pt(e); mv.current = {id:t.id, dx:x-t.x, dy:y-t.y, x0:t.x, y0:t.y}; onSel(t.id); } : null}/>`; })}
   </svg></div>`;
 }
@@ -2964,6 +3040,47 @@ function PlanEditor({onClose}){
       <${FloorMap} plan=${p} f=${{areas:{},tables:{}}} edit onMove=${onMove} sel=${sel} onSel=${setSel}/>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">${p.areas.map(a => html`<label class="f" key=${a.id}>שם האזור<input class="i" maxlength="18" value=${a.name} onInput=${e=>setP({...p, areas:p.areas.map(q=>q.id===a.id?{...q,name:e.target.value}:q)})}/></label>`)}</div>
     </div></div>`;
+}
+function ResPanel({x, f, me}){
+  const l = resOf(x), can = canRes(x), [edit, setEdit] = useState(null);
+  return html`<div class="card"><div class="card-b stack">
+    <div class="row" style="justify-content:space-between;align-items:flex-start"><div><b style="color:var(--head)">שולחנות שמורים</b><div class="muted small">${l.length ? resSum(l) : 'אין הזמנות למשמרת הזו'}</div></div>
+      ${can ? html`<button class="btn sm" onClick=${()=>setEdit({})}><${Ic} n="plus" s=${15}/>הזמנה</button>` : null}</div>
+    ${l.map(q => { const who = [...new Set(q.tables.map(t => f.tables[t]).filter(Boolean))], mine = me && who.includes(me.id);
+      return html`<div class=${'rsv'+(mine?' me':'')} key=${q.id}><span class="t num">${q.time}</span><div style="flex:1;min-width:0"><b>${q.name}</b><div class="small">${guestsN(q.guests)} · ${resTables(q)}</div>
+        ${q.note ? html`<div class="small rsv-n">${q.note}</div>` : null}
+        <div class="muted small">${who.length ? html`${who.map(e => html`<span class="row" style="gap:5px;display:inline-flex;margin-left:8px"><span class="cdot" style=${{background:empColor(e)}}></span>${empName(e).split(' ')[0]}</span>`)}` : 'עוד אין אחראי/ת לשולחן'}</div></div>
+        ${can ? html`<button class="iconbtn" style="width:30px;height:30px" onClick=${()=>setEdit(q)} aria-label=${`עריכת ההזמנה של ${q.name}`}><${Ic} n="pencil" s=${15}/></button>` : null}</div>`; })}
+    ${edit ? html`<${ResDialog} x=${x} item=${edit.id ? edit : null} others=${l.filter(q=>q.id!==edit.id)} onClose=${()=>setEdit(null)}/>` : null}</div></div>`;
+}
+const RES_MIN = 120; // two reservations on one table closer than this get a warning
+function ResDialog({x, item, others, onClose}){
+  const mins = t => Number(t.slice(0,2))*60+Number(t.slice(3,5)), plan = planOf();
+  const [g, setG] = useState({name:item?.name||'', guests:item?.guests||2, time:item?.time||'', tables:item?.tables||[], note:item?.note||''}), [err, setErr] = useState(''), [busy, setBusy] = useState(false);
+  useEffect(() => { setErr(''); }, [g]);
+  const clash = id => g.time ? others.find(q => q.tables.includes(id) && Math.abs(mins(q.time)-mins(g.time)) < RES_MIN) : null;
+  const n = Number(g.guests)||0, picked = plan.tables.filter(t => g.tables.includes(t.id)), seats = picked.reduce((a,t)=>a+t.seats,0), hits = picked.map(t => ({t, q:clash(t.id)})).filter(h => h.q);
+  const flip = id => setG({...g, tables: g.tables.includes(id) ? g.tables.filter(t=>t!==id) : [...g.tables, id]});
+  const save = async e => { e.preventDefault();
+    if(!g.name.trim()) return setErr('על שם מי ההזמנה?');
+    if(!(n>=1 && n<=60)) return setErr('מספר הסועדים צריך להיות בין 1 ל-60');
+    if(!g.time || g.time<x.start || g.time>=x.end) return setErr(`השעה צריכה להיות בתוך המשמרת, בין ${x.start} ל-${x.end}`);
+    if(!g.tables.length) return setErr('בחרו לפחות שולחן אחד');
+    setBusy(true); try { await saveRes(x, item?.id || uid(), {name:g.name.trim(), guests:Math.round(n), time:g.time, tables:g.tables, note:g.note.trim()}); toast('ההזמנה נשמרה'); onClose(); } catch { setBusy(false); } };
+  const drop = async () => { const {id, ...q} = item; setBusy(true); try { await saveRes(x, id, {...q, gone:true}); toast('ההזמנה בוטלה'); onClose(); } catch { setBusy(false); } };
+  return html`<${Modal} onClose=${onClose}><h2>${item ? 'עריכת הזמנה' : 'הזמנה חדשה'}</h2><p class="muted" style="margin:0 0 14px">${shiftLabel(x)}</p>
+    <form class="stack" style="gap:14px" onSubmit=${save}>
+      <label class="f">שם<input class="i" id="rs-name" maxlength="40" value=${g.name} onInput=${e=>setG({...g,name:e.target.value})}/></label>
+      <div class="fgrid" style="grid-template-columns:1fr 1fr"><label class="f">שעה<input class="i" id="rs-time" type="time" value=${g.time} onInput=${e=>setG({...g,time:e.target.value})}/></label>
+        <label class="f">סועדים<input class="i" id="rs-n" type="number" min="1" max="60" value=${g.guests} onInput=${e=>setG({...g,guests:e.target.value})}/></label></div>
+      <div class="f">שולחנות${plan.areas.filter(a => tablesIn(a.id).length).map(a => html`<div key=${a.id}><div class="muted small" style="font-weight:400;margin-bottom:4px">${a.name}</div><div class="rs-ts">${tablesIn(a.id).slice().sort((p,q)=>p.n-q.n).map(t => { const c = clash(t.id), on = g.tables.includes(t.id);
+        return html`<button type="button" key=${t.id} class=${'rs-t'+(on?' on':'')+(c?' busy':'')} aria-pressed=${on} aria-label=${`שולחן ${t.n}, ${t.seats} מקומות${c ? `, שמור ב-${c.time}` : ''}`} onClick=${()=>flip(t.id)}><b>${t.n}</b><span>${c ? `שמור ${c.time}` : `${t.seats} מקומות`}</span></button>`; })}</div></div>`)}</div>
+      ${picked.length && seats<n ? html`<div class="note" style="background:var(--warn-soft);color:var(--fg)">בשולחנות שנבחרו יש ${seats} מקומות, וההזמנה ל-${n}. אפשר להוסיף שולחן.</div>` : null}
+      ${hits.length ? html`<div class="note" style="background:var(--warn-soft);color:var(--fg)">${hits.map(h => `שולחן ${h.t.n} שמור גם ב-${h.q.time} (${h.q.name})`).join(' · ')}. בדקו שיש מספיק זמן ביניהם.</div>` : null}
+      <label class="f">מה להכין מראש<input class="i" id="rs-note" maxlength="90" value=${g.note} onInput=${e=>setG({...g,note:e.target.value})} placeholder="כיסא תינוק, עוגת יום הולדת…"/></label>
+      ${err ? html`<div class="err">${err}</div>` : null}
+      <div class="row" style="justify-content:space-between"><button class="btn" type="submit" disabled=${busy}>שמירה</button>${item ? html`<${ConfirmBtn} label="ביטול ההזמנה" confirmLabel="לבטל? לחצו שוב" icon="trash" cls="btn sm textdanger" onConfirm=${drop}/>` : null}</div>
+    </form></${Modal}>`;
 }
 function Floor(){
   const s = useStore();
@@ -2992,7 +3109,7 @@ function Floor(){
         <button class="btn sm out" onClick=${()=>{ setUndo({id:x.id, f}); save(suggestFloor(x)); }}><${Ic} n="wand" s=${15}/>הצעת חלוקה</button>
         ${floorEmpty(f) ? null : html`<${ConfirmBtn} label="ניקוי" confirmLabel="לנקות? לחצו שוב" onConfirm=${()=>{ setUndo(null); save({areas:Object.fromEntries(AREAS.map(a=>[a.id,[]])), tables:{}}); }}/>`}</div>` : null}
     </div>
-    <div class="fl-grid"><div class="card fl-side"><div class="card-b stack">
+    <div class="fl-grid"><div class="fl-col"><div class="card fl-side"><div class="card-b stack">
         <div><b style="color:var(--head)">הצוות במשמרת</b>${can ? html`<div class="muted small">${sel ? `לחצו על אזור או על שולחן כדי לשבץ את ${empName(sel).split(' ')[0]}. לחיצה נוספת מבטלת.` : 'בוחרים עובד/ת, ואז לוחצים על אזור או שולחן במפה.'}</div>` : null}</div>
         ${crew.length===0 ? html`<${Empty}>אין עובדים במשמרת</${Empty}>` : crew.map(e => { const pl = placesOf(f, e);
           return html`<button key=${e} class=${'fl-p'+(sel===e?' on':'')+(me && me.id===e?' me':'')} disabled=${!can} aria-pressed=${can ? sel===e : null} onClick=${()=>setPick(sel===e ? null : e)}><span class="cdot" style=${{background:empColor(e)}}></span>
@@ -3001,8 +3118,8 @@ function Floor(){
         ${!floorEmpty(f) && free.length ? html`<div class="note" style="background:var(--warn-soft);color:var(--fg)">בלי אחראי/ת: ${free.length===1?'שולחן':'שולחנות'} ${numRanges(free.map(t=>t.n))}</div>` : null}
         ${floorEmpty(f) && !can ? html`<div class="note">${shiftEnded(x) ? 'לא נשמרה חלוקה למשמרת הזו.' : 'האחראי/ת עוד לא חילק/ה אזורים למשמרת הזו.'}</div>` : null}
         ${can && noArea.length && !floorEmpty(f) ? html`<div class="muted small">בלי אזור: ${noArea.map(empName).join(', ')}</div>` : null}
-      </div></div>
-      <div class="card" style="min-width:0"><div class="card-b"><div class="fl-hint muted small">אפשר לגלול את המפה הצידה</div><${FloorMap} plan=${plan} f=${f} meId=${me?.id} pick=${sel} onArea=${can?onArea:null} onTable=${can?onTable:null}/></div></div></div>
+      </div></div><${ResPanel} key=${x.id} x=${x} f=${f} me=${me}/></div>
+      <div class="card" style="min-width:0"><div class="card-b"><div class="fl-hint muted small">אפשר לגלול את המפה הצידה</div><${FloorMap} plan=${plan} f=${f} res=${resOf(x)} meId=${me?.id} pick=${sel} onArea=${can?onArea:null} onTable=${can?onTable:null}/></div></div></div>
   </div>`;
 }
 

@@ -1,12 +1,12 @@
 # Cafe Ron: a shift management system for a small cafe
 
-A full shift management system for a cafe with 11 employees: scheduling, availability, shift swaps, a floor map of areas and tables, tasks with reminders, end-of-shift reports, labor cost, exports and sample payslips, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
+A full shift management system for a cafe with 14 employees: scheduling, availability, shift swaps, a floor map with table reservations, tasks with reminders, end-of-shift reports, labor cost, exports and sample payslips, with separate permissions for the manager, the shift lead and employees. I defined and designed the product and built it with Claude, which wrote the code. The interface is in Hebrew, right to left, and works on phones and computers.
 
 ## What it looks like
 
 All names and numbers in the screenshots are made up.
 
-**The manager's schedule.** Drag and drop, with warnings for missing staff, availability and hour limits.
+**The manager's schedule.** Drag and drop, with warnings for missing staff, shifts without a cook, availability and hour limits.
 
 ![Weekly schedule with morning and evening shifts, color-coded employees and warnings](images/schedule.png)
 
@@ -14,9 +14,9 @@ All names and numbers in the screenshots are made up.
 
 ![Swap request in the shift lead's view with approve and decline buttons](images/swap-approval.png)
 
-**The floor map.** Each shift, the lead decides who works in which area and who is responsible for which tables.
+**The floor map.** Each shift, the lead decides who works in which area and who is responsible for which tables. Reserved tables show the time and the number of guests.
 
-![Floor map of the cafe with the kitchen, counter, hall, window area and patio, and each table marked with the employee responsible for it](images/floor-map.png)
+![Floor map of the cafe with the entrance, kitchen, counter, hall, window area and patio, the employee responsible for each table, and a list of reservations](images/floor-map.png)
 
 **The manager's dashboard.** Labor cost against revenue by day, with export to Excel, Word and PDF.
 
@@ -43,8 +43,8 @@ One place where the manager builds and publishes the schedule, employees send th
 | User | What they need | What they see and do |
 | --- | --- | --- |
 | Manager | A schedule with no gaps, and control over costs | Everything: schedule, each employee's availability, exceptions, wages, reports, labor cost dashboard, exports and documents |
-| Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, who covers which area and tables, opening and closing tasks, end-of-shift report, team announcements |
-| Employee | To know when and where they work, and to ask for changes | Their own shifts, area, tables and tasks, swap requests, their own payslips, team messages, a direct line to the manager |
+| Shift lead | A well-run shift | Swap approvals and staffing changes in the shifts they lead, who covers which area and tables, reservations, opening and closing tasks, end-of-shift report, team announcements |
+| Employee | To know when and where they work, and to ask for changes | Their own shifts, area, tables, reservations and tasks, swap requests, their own payslips, team messages, a direct line to the manager |
 
 ## What it does
 
@@ -53,6 +53,8 @@ One place where the manager builds and publishes the schedule, employees send th
 - **Swaps handled by the shift lead:** a request goes to the lead of that shift, who approves it or changes the staffing directly. The schedule updates, and the manager gets an automatic message and can undo the change.
 - **Exceptions go to the manager:** a replacement who is unavailable, over their hour limit or already working that day, a lead's own request, or a request left unanswered for 24 hours.
 - **Floor map:** the lead picks a person, then an area or a single table, or starts from a suggested split and adjusts it. Tables no one is covering are listed, and each employee sees their own area and tables. The manager can move, add or remove tables and rename areas.
+- **Table reservations:** the manager and shift leads enter the name, time, guests, tables and what to prepare. The app warns when there aren't enough seats or a table is booked twice within two hours. The home page sums up today and tomorrow, so the team can get ready.
+- **A cook in every shift:** auto-fill places a lead and a cook before anyone else, and the schedule warns about shifts left without one. The manager can mark a shift that doesn't need a kitchen.
 - **Publishing the schedule** to the team, and copying last week's schedule in one click.
 - **Shift tasks with due times:** fixed checklists for morning and evening, and one-off tasks. If something is still open 20 minutes before the shift ends, the shift lead gets a reminder in the app.
 - **End-of-shift report:** attendance, late arrivals, revenue, tips and incidents.
@@ -72,7 +74,7 @@ One place where the manager builds and publishes the schedule, employees send th
 ## How I worked
 
 - I wrote a requirements document and built the system in rounds with Claude: I defined what was needed, tested each version and fixed what didn't work.
-- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports, lead-managed swaps, documents and the floor map.
+- I added features as needs came up: the shift lead role, tasks, team announcements, the cost dashboard, and later task reminders, exports, lead-managed swaps, documents, the floor map and reservations.
 - Claude wrote the code. I defined the product, made the decisions and checked the result.
 
 ## Connection to ERP work
@@ -81,13 +83,14 @@ The same skills I use on SAP projects went into this one: mapping a business pro
 
 ## Result
 
-A working system tested with eight months of demo data: 11 employees, 36 weeks of schedules and about 140 shift reports. In the demo, labor cost comes to about 23% of revenue on the shifts that have a report. The data is made up, and the system hasn't been used in a real cafe yet.
+A working system tested with eight months of demo data: 14 employees, 36 weeks of schedules and about 140 shift reports. In the demo, labor cost comes to about 23% of revenue on the shifts that have a report. The data is made up, and the system hasn't been used in a real cafe yet.
 
 ## Known limits
 
 - Reminders appear inside the app. It can't send push notifications to a phone.
 - The weekly hour limit is a number the manager sets. The system doesn't check labor law, such as overtime or rest between shifts.
-- The floor map has a fixed set of five areas in a made-up layout. Tables can be moved, but the areas can only be renamed.
+- The floor map has a fixed set of six areas in a made-up layout. Tables can be moved, but the areas can only be renamed.
+- Reservations are typed in by the staff. There is no online booking for guests.
 - Payslips are samples with made-up deduction rates, and are marked that way. The app should not hold real payslips, ID numbers or bank details.
 
 ## About the code

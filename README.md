@@ -20,7 +20,7 @@
 | [s4hana-data-migration-validation](s4hana-data-migration-validation/) | Python and SQL checks for an ECC to S/4HANA vendor migration: duplicates, missing fields, unmigrated records and open-item reconciliation, run on made-up sample data. |
 | [is-problem-flowchart-stuck-invoice](is-problem-flowchart-stuck-invoice/) | A flowchart of a common information systems problem, an invoice that fails in the interface to SAP: how it starts, how it is found, the immediate fix and the path to a permanent fix through design, development, testing and go-live. |
 | [s4hana-procure-to-pay-walkthrough](s4hana-procure-to-pay-walkthrough/) | Procure-to-pay in S/4HANA from requisition to payment: the MM steps, the FI postings each one creates, and the controls I'd check on a rollout. |
-| [cafe-ron-shift-system](cafe-ron-shift-system/) | A shift management system for a small cafe that I defined and built with Claude: roles and permissions, scheduling, swaps approved by the shift lead, a floor map of areas and tables, tasks with reminders, end-of-shift reports and a labor cost dashboard with Excel, Word and PDF export, and sample payslips. |
+| [cafe-ron-shift-system](cafe-ron-shift-system/) | A shift management system for a small cafe that I defined and built with Claude: roles and permissions, scheduling, swaps approved by the shift lead, a floor map with table reservations, tasks with reminders, end-of-shift reports and a labor cost dashboard with Excel, Word and PDF export, and sample payslips. |
 | [sap-s4hana-market-israel-2026](sap-s4hana-market-israel-2026/) | A research brief on where SAP functional work stands in Israel in 2026, and why the move to S/4HANA keeps demand up. |
 
 I'll add more work here as I build it.
